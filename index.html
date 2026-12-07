@@ -30,12 +30,20 @@
     color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+  --paper: #10151b; --card: #18202a; --ink: #e5ebf2; --muted: #9ba7b6; --line: #2a3441;
+  --accent: #5fc1e6; --accent-soft: #14303c; --good: #5ccb8d; --good-soft: #15301f;
+  color-scheme: dark;
+}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
 .wrap { max-width: 740px; margin: 0 auto; padding-inline: 16px; }
 .bar { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: 12px; }
 .brand { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.bar-r { display: flex; align-items: center; gap: 8px; }
+.navbtn { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; color: var(--ink); cursor: pointer; font-family: inherit; white-space: nowrap; }
+.navbtn:hover { border-color: var(--accent); color: var(--accent); }
 .badge { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 main { padding-block: 24px 64px; }
 .crumb { font-size: 13px; color: var(--muted); margin: 0; }
@@ -77,7 +85,10 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="./">자격증 통합 기출 · 실습 모음</a>
-    <span class="badge" id="fieldBadge">4개 자격증</span>
+    <div class="bar-r">
+      <button class="navbtn" id="themeBtn" type="button" title="색상 반전 (라이트/다크 전환)">☾ 다크</button>
+      <span class="badge" id="fieldBadge">4개 자격증</span>
+    </div>
   </div>
 </header>
 
@@ -171,6 +182,36 @@ fetch("./certs.json", { cache: "no-cache" })
     }
   })
   .catch(() => {});
+
+/* 색상 반전 (라이트/다크 모드) 공통 동기화 */
+const THEME_LS = "cbt-theme-v1";
+function isDarkNow() {
+  const t = document.documentElement.dataset.theme;
+  if (t === "dark") return true;
+  if (t === "light") return false;
+  return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function syncThemeBtn() {
+  const b = document.getElementById("themeBtn");
+  if (!b) return;
+  const d = isDarkNow();
+  b.textContent = d ? "☀ 라이트" : "☾ 다크";
+  b.setAttribute("aria-pressed", String(d));
+}
+function applySavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_LS);
+    if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+  syncThemeBtn();
+}
+document.getElementById("themeBtn").onclick = () => {
+  const next = isDarkNow() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem(THEME_LS, next); } catch (e) {}
+  syncThemeBtn();
+};
+applySavedTheme();
 </script>
 </body>
 </html>
