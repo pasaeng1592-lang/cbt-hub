@@ -1,0 +1,13 @@
+# 국가기술자격증 통합 기출 풀기 모음 (`cbt-hub`)
+
+제작 · **이동현** · `pasaeng1592@gmail.com`
+
+각 자격증 기출 풀기 사이트 상단의 **분야 이동 바**가 공통으로 참조하는 목록(`certs.json`) 및 통합 포털 페이지입니다.
+
+## 수록 자격증
+- **기계**: https://pasaeng1592-lang.github.io/mechanical-engineer-quiz/
+- **전기**: https://pasaeng1592-lang.github.io/electric-cbt/
+- **가스**: https://pasaeng1592-lang.github.io/gas-cbt/
+
+## 새 자격증 추가 방법
+새로운 자격증 저장소를 만든 뒤 `certs.json`의 `certs` 배열에 항목 하나만 추가하면, 기존 모든 자격증 사이트 상단 이동 바에 새 자격증 버튼이 자동으로 표시됩니다.

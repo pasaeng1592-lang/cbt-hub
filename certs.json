@@ -1,0 +1,33 @@
+{
+  "hubUrl": "https://pasaeng1592-lang.github.io/cbt-hub/",
+  "updatedAt": "2026-12-07",
+  "certs": [
+    {
+      "id": "mech",
+      "name": "기계",
+      "title": "기계 자격증 통합 기출 풀기",
+      "sub": "일반기계기사 · 기계설계산업기사 · 전산응용기계제도",
+      "count": "5,260문항",
+      "questions": 5260,
+      "url": "https://pasaeng1592-lang.github.io/mechanical-engineer-quiz/"
+    },
+    {
+      "id": "elec",
+      "name": "전기",
+      "title": "전기 자격증 통합 기출 풀기",
+      "sub": "전기기능장 · 전기기사 · 전기산업기사 · 전기기능사",
+      "count": "8,200문항",
+      "questions": 8200,
+      "url": "https://pasaeng1592-lang.github.io/electric-cbt/"
+    },
+    {
+      "id": "gas",
+      "name": "가스",
+      "title": "가스 자격증 통합 기출 풀기",
+      "sub": "가스기사 · 가스산업기사 · 가스기능사",
+      "count": "8,680문항",
+      "questions": 8680,
+      "url": "https://pasaeng1592-lang.github.io/gas-cbt/"
+    }
+  ]
+}

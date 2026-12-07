@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>국가기술자격증 통합 기출 풀기 모음</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 자격증 기출 풀기 공통 교과서 테마 */
+:root {
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --ink: #1b2430;
+  --muted: #5a6677;
+  --line: #dce2ea;
+  --accent: #0e6a8c;
+  --accent-soft: #e2f0f6;
+  --good: #23784a;
+  --good-soft: #e3f3ea;
+  --font-display: "Gowun Batang", "Nanum Myeongjo", serif;
+  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10151b; --card: #18202a; --ink: #e5ebf2; --muted: #9ba7b6; --line: #2a3441;
+    --accent: #5fc1e6; --accent-soft: #14303c; --good: #5ccb8d; --good-soft: #15301f;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+.wrap { max-width: 740px; margin: 0 auto; padding-inline: 16px; }
+.bar { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: 12px; }
+.brand { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.badge { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+main { padding-block: 24px 64px; }
+.crumb { font-size: 13px; color: var(--muted); margin: 0; }
+h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-height: 1.35; }
+.credit { margin: 2px 0 12px; font-size: 13.5px; color: var(--muted); }
+.credit b { color: var(--ink); font-weight: 600; }
+.credit .mail { user-select: all; word-break: break-all; }
+.lead { color: var(--muted); margin: 0 0 18px; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0 22px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+.search { width: 100%; font: inherit; font-size: 15px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); margin-bottom: 14px; }
+.search:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.units { display: grid; gap: 10px; }
+.unit { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: inherit; transition: border-color .14s, transform .12s; }
+.unit:hover { border-color: var(--accent); transform: translateY(-1px); }
+.no { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--accent); text-align: center; background: var(--accent-soft); border-radius: 10px; padding: 8px 4px; line-height: 1.2; }
+.t { display: block; font-weight: 700; font-size: 17px; line-height: 1.4; }
+.s { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.chip { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.foot { color: var(--muted); font-size: 13px; padding: 28px 0 8px; display: grid; gap: 4px; }
+@media (max-width: 480px) {
+  h1 { font-size: 24px; }
+  .unit { grid-template-columns: 48px minmax(0, 1fr); }
+  .chip { grid-column: 2; justify-self: start; margin-top: 4px; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./">국가기술자격증 통합 기출 풀기</a>
+    <span class="badge" id="fieldBadge">3개 분야</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb">CBT 필기 공개 기출 · 복원 통합 학습장</p>
+  <h1>자격증 분야 선택</h1>
+  <p class="credit">제작 · <b>이동현</b> · <span class="mail">pasaeng1592@gmail.com</span></p>
+  <p class="lead">원하는 자격증 분야를 선택하면 회차별·과목별·실전 모의고사·오답 노트 화면으로 바로 이동합니다.</p>
+
+  <div class="stats">
+    <div class="stat"><b id="statFields">3</b><span>수록 자격증 분야</span></div>
+    <div class="stat"><b id="statQuestions">22,140</b><span>전체 수록 문항</span></div>
+  </div>
+
+  <input class="search" id="search" type="search" placeholder="자격증 분야 또는 종목 검색 (예: 전기, 기계, 가스, 기능장…)" aria-label="자격증 검색">
+
+  <div class="units" id="list"></div>
+
+  <footer class="foot">
+    <span>각 자격증 페이지 상단의 분야 이동 바에서도 언제든 다른 자격증으로 바로 이동할 수 있습니다.</span>
+    <span>학습 기록과 오답 노트는 브라우저 기기별로 자동 저장됩니다.</span>
+  </footer>
+</main>
+
+<script>
+/* 기본 내장 목록 (오프라인 대비) */
+const FALLBACK = [
+  { id: "mech", name: "기계", title: "기계 자격증 통합 기출 풀기", sub: "일반기계기사 · 기계설계산업기사 · 전산응용기계제도", count: "5,260문항", questions: 5260, url: "https://pasaeng1592-lang.github.io/mechanical-engineer-quiz/" },
+  { id: "elec", name: "전기", title: "전기 자격증 통합 기출 풀기", sub: "전기기능장 · 전기기사 · 전기산업기사 · 전기기능사", count: "8,200문항", questions: 8200, url: "https://pasaeng1592-lang.github.io/electric-cbt/" },
+  { id: "gas", name: "가스", title: "가스 자격증 통합 기출 풀기", sub: "가스기사 · 가스산업기사 · 가스기능사", count: "8,680문항", questions: 8680, url: "https://pasaeng1592-lang.github.io/gas-cbt/" }
+];
+
+let CERTS = FALLBACK.slice();
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function render(q) {
+  const kw = (q || "").trim().toLowerCase();
+  const filtered = kw
+    ? CERTS.filter(c => (c.name + " " + c.title + " " + c.sub).toLowerCase().includes(kw))
+    : CERTS;
+  const totalQ = CERTS.reduce((a, c) => a + (Number(c.questions) || 0), 0);
+  document.getElementById("fieldBadge").textContent = `${CERTS.length}개 분야`;
+  document.getElementById("statFields").textContent = CERTS.length.toLocaleString("ko-KR");
+  document.getElementById("statQuestions").textContent = totalQ.toLocaleString("ko-KR");
+  document.getElementById("list").innerHTML = filtered.map(c =>
+    `<a class="unit" href="${esc(c.url)}">` +
+      `<span class="no">${esc(c.name)}</span>` +
+      `<span><span class="t">${esc(c.title || (c.name + " 자격증 기출 풀기"))}</span><span class="s">${esc(c.sub)}</span></span>` +
+      `<span class="chip">${esc(c.count || "바로 풀기")} ›</span>` +
+    `</a>`
+  ).join("");
+}
+
+document.getElementById("search").addEventListener("input", e => render(e.target.value));
+render("");
+
+/* 최신 공통 목록 동기화 */
+fetch("./certs.json", { cache: "no-cache" })
+  .then(r => r.ok ? r.json() : null)
+  .then(d => {
+    if (d && Array.isArray(d.certs) && d.certs.length) {
+      CERTS = d.certs;
+      render(document.getElementById("search").value);
+    }
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
