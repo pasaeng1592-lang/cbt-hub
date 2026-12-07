@@ -1,9 +1,22 @@
 {
   "hubUrl": "https://pasaeng1592-lang.github.io/cbt-hub/",
   "updatedAt": "2026-12-07",
+  "groups": [
+    {
+      "id": "hrdk",
+      "name": "국가기술자격",
+      "desc": "한국산업인력공단 (큐넷) 필기 기출 · 복원"
+    },
+    {
+      "id": "etc",
+      "name": "기타 · AI 자격증",
+      "desc": "민간 · 공인 IT/AI 자격증 (비 산업인력공단)"
+    }
+  ],
   "certs": [
     {
       "id": "mech",
+      "group": "hrdk",
       "name": "기계",
       "title": "기계 자격증 통합 기출 풀기",
       "sub": "일반기계기사 · 기계설계산업기사 · 전산응용기계제도",
@@ -13,6 +26,7 @@
     },
     {
       "id": "elec",
+      "group": "hrdk",
       "name": "전기",
       "title": "전기 자격증 통합 기출 풀기",
       "sub": "전기기능장 · 전기기사 · 전기산업기사 · 전기기능사",
@@ -22,12 +36,23 @@
     },
     {
       "id": "gas",
+      "group": "hrdk",
       "name": "가스",
       "title": "가스 자격증 통합 기출 풀기",
       "sub": "가스기사 · 가스산업기사 · 가스기능사",
       "count": "8,680문항",
       "questions": 8680,
       "url": "https://pasaeng1592-lang.github.io/gas-cbt/"
+    },
+    {
+      "id": "aice",
+      "group": "etc",
+      "name": "AICE",
+      "title": "AICE Associate 기출 · 실전 코딩 실습",
+      "sub": "공식 회귀·분류 + 실전 모의 2종 (KT AI 활용능력 · 파이썬 실기)",
+      "count": "56문항",
+      "questions": 56,
+      "url": "https://pasaeng1592-lang.github.io/aice-associate/"
     }
   ]
 }
