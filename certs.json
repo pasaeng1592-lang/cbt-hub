@@ -45,6 +45,16 @@
       "url": "https://pasaeng1592-lang.github.io/gas-cbt/"
     },
     {
+      "id": "hazmat",
+      "group": "hrdk",
+      "name": "위험물",
+      "title": "위험물산업기사 기출 풀기",
+      "sub": "2011~2020년 공개 기출 29회차 · 물리·화학 · 화재예방·소화 · 위험물 성상·취급",
+      "count": "1,738문항",
+      "questions": 1738,
+      "url": "https://pasaeng1592-lang.github.io/hazmat-cbt/"
+    },
+    {
       "id": "aice",
       "group": "etc",
       "name": "AICE",

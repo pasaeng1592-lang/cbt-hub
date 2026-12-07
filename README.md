@@ -8,6 +8,7 @@
 - **기계**: https://pasaeng1592-lang.github.io/mechanical-engineer-quiz/
 - **전기**: https://pasaeng1592-lang.github.io/electric-cbt/
 - **가스**: https://pasaeng1592-lang.github.io/gas-cbt/
+- **위험물산업기사**: https://pasaeng1592-lang.github.io/hazmat-cbt/
 
 ## 기타 · AI 자격증 (비 산업인력공단)
 - **AICE Associate (KT AI 활용능력)**: https://pasaeng1592-lang.github.io/aice-associate/

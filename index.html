@@ -87,7 +87,7 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
     <a class="brand" href="./">자격증 통합 기출 · 실습 모음</a>
     <div class="bar-r">
       <button class="navbtn" id="themeBtn" type="button" title="색상 반전 (라이트/다크 전환)">☾ 다크</button>
-      <span class="badge" id="fieldBadge">4개 자격증</span>
+      <span class="badge" id="fieldBadge">5개 자격증</span>
     </div>
   </div>
 </header>
@@ -99,11 +99,11 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
   <p class="lead">한국산업인력공단 국가기술자격과 별도 IT·AI 자격증을 구분해 모았습니다. 원하는 항목을 누르면 바로 이동합니다.</p>
 
   <div class="stats">
-    <div class="stat"><b id="statFields">4</b><span>수록 자격증</span></div>
-    <div class="stat"><b id="statQuestions">22,196</b><span>전체 수록 문항</span></div>
+    <div class="stat"><b id="statFields">5</b><span>수록 자격증</span></div>
+    <div class="stat"><b id="statQuestions">23,934</b><span>전체 수록 문항</span></div>
   </div>
 
-  <input class="search" id="search" type="search" placeholder="자격증 분야 또는 종목 검색 (예: 전기, 기계, 가스, AICE…)" aria-label="자격증 검색">
+  <input class="search" id="search" type="search" placeholder="자격증 분야 또는 종목 검색 (예: 전기, 기계, 가스, 위험물, AICE…)" aria-label="자격증 검색">
 
   <div id="list"></div>
 
@@ -123,6 +123,7 @@ const FALLBACK = [
   { id: "mech", group: "hrdk", name: "기계", title: "기계 자격증 통합 기출 풀기", sub: "일반기계기사 · 기계설계산업기사 · 전산응용기계제도", count: "5,260문항", questions: 5260, url: "https://pasaeng1592-lang.github.io/mechanical-engineer-quiz/" },
   { id: "elec", group: "hrdk", name: "전기", title: "전기 자격증 통합 기출 풀기", sub: "전기기능장 · 전기기사 · 전기산업기사 · 전기기능사", count: "8,200문항", questions: 8200, url: "https://pasaeng1592-lang.github.io/electric-cbt/" },
   { id: "gas", group: "hrdk", name: "가스", title: "가스 자격증 통합 기출 풀기", sub: "가스기사 · 가스산업기사 · 가스기능사", count: "8,680문항", questions: 8680, url: "https://pasaeng1592-lang.github.io/gas-cbt/" },
+  { id: "hazmat", group: "hrdk", name: "위험물", title: "위험물산업기사 기출 풀기", sub: "2011~2020년 공개 기출 29회차 · 물리·화학 · 화재예방·소화 · 위험물 성상·취급", count: "1,738문항", questions: 1738, url: "https://pasaeng1592-lang.github.io/hazmat-cbt/" },
   { id: "aice", group: "etc", name: "AICE", title: "AICE Associate 기출 · 실전 코딩 실습", sub: "공식 회귀·분류 + 실전 모의 2종 (KT AI 활용능력 · 파이썬 실기)", count: "56문항", questions: 56, url: "https://pasaeng1592-lang.github.io/aice-associate/" }
 ];
 
