@@ -1,6 +1,6 @@
 {
   "hubUrl": "https://pasaeng1592-lang.github.io/cbt-hub/",
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "groups": [
     {
       "id": "hrdk",
@@ -29,9 +29,9 @@
       "group": "hrdk",
       "name": "전기",
       "title": "전기 자격증 통합 기출 풀기",
-      "sub": "전기기능장 · 전기기사 · 전기산업기사 · 전기기능사",
-      "count": "8,200문항",
-      "questions": 8200,
+      "sub": "전기기능장 · 전기기사(2003~2026) · 전기산업기사 · 전기기능사",
+      "count": "12,700문항",
+      "questions": 12700,
       "url": "https://pasaeng1592-lang.github.io/electric-cbt/"
     },
     {
