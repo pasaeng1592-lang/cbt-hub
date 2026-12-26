@@ -1,0 +1,2977 @@
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><title>지게차운전기능사 기출 풀기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Same look as the sister 기출 풀기 pages (industrial-safety and welding exams): a textbook column (~740px) under a sticky bar,
+   목차-style rows, one question card at a time with a verdict box. The bottom bar keeps 이전/번호/다음 in thumb reach. */
+:root {
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --ink: #1b2430;
+  --muted: #5a6677;
+  --line: #dce2ea;
+  --accent: #0e6a8c;
+  --accent-soft: #e2f0f6;
+  --mark: #fff0a3;
+  --good: #23784a;
+  --good-soft: #e3f3ea;
+  --bad: #b8402b;
+  --bad-soft: #fbe9e5;
+  --font-display: "Gowun Batang", "Nanum Myeongjo", serif;
+  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10151b; --card: #18202a; --ink: #e5ebf2; --muted: #9ba7b6; --line: #2a3441;
+    --accent: #5fc1e6; --accent-soft: #14303c; --mark: #4f4415;
+    --good: #5ccb8d; --good-soft: #15301f; --bad: #ff8f78; --bad-soft: #3a1d17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10151b; --card: #18202a; --ink: #e5ebf2; --muted: #9ba7b6; --line: #2a3441;
+  --accent: #5fc1e6; --accent-soft: #14303c; --mark: #4f4415;
+  --good: #5ccb8d; --good-soft: #15301f; --bad: #ff8f78; --bad-soft: #3a1d17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 740px; margin: 0 auto; padding-inline: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* top bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 8px 12px; min-height: 56px; flex-wrap: wrap; padding-block: 6px; }
+.brand { font-family: var(--font-display); font-size: 18px; font-weight: 700; background: none; border: 0; padding: 0; color: var(--ink); white-space: nowrap; }
+.bar nav { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+.navbtn { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+.navbtn[aria-current="page"] { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.save { width: 100%; display: flex; justify-content: flex-end; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: -4px; }
+.save i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.save[data-s="db"] i { background: var(--good); }
+.save[data-s="local"] i, .save[data-s="wait"] i, .save[data-s="connecting"] i { background: var(--accent); }
+.save[data-s="memory"] i, .save[data-s="full"] i { background: var(--bad); }
+
+main { padding-block: 20px 64px; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.35; }
+h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; }
+h2 { font-size: 20px; margin: 28px 0 10px; }
+h3 { font-size: 17px; margin: 0 0 4px; }
+.lead { color: var(--muted); margin: 0 0 16px; }
+.crumb { font-size: 13px; color: var(--muted); margin: 0; }
+
+/* home */
+.goal { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: 14px 0; }
+.goal b { color: var(--accent); }
+.goal ul { margin: 4px 0 0; padding-left: 20px; }
+.goal li { margin: 2px 0; font-size: 15px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 8px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+.stat.ng b { color: var(--bad); }
+.resume { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; margin: 12px 0 4px; flex-wrap: wrap; }
+.resume p { margin: 0; min-width: 0; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 18px 0 6px; }
+.step { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 8px 4px; text-align: center; font-weight: 700; font-size: 15px; color: var(--muted); line-height: 1.4; }
+.step[aria-selected="true"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.step small { display: block; font-weight: 500; font-size: 12px; }
+.pane-note { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+.part { font-size: 13px; color: var(--muted); font-weight: 700; letter-spacing: .02em; margin: 22px 0 8px; }
+.units { display: grid; gap: 8px; }
+.unit { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding-right: 14px; }
+.unit:hover { border-color: var(--accent); }
+.unit-main { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; background: none; border: 0; padding: 12px 0 12px 14px; min-width: 0; border-radius: 10px; }
+.unit .no { font-family: var(--font-display); font-size: 20px; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.unit .no.sm { font-size: 16px; }
+.unit .t { display: block; font-weight: 700; line-height: 1.4; }
+.unit .s { display: block; font-size: 13px; color: var(--muted); }
+.mini { display: flex; height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 6px; max-width: 240px; }
+.mini i { display: block; height: 100%; }
+.mini .g { background: var(--good); }
+.mini .r { background: var(--bad); }
+.unit .side { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; background: var(--paper); color: var(--muted); border: 1px solid var(--line); line-height: 1.6; }
+.chip.go { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.chip.ok { background: var(--good-soft); color: var(--good); border-color: transparent; }
+.chip.warn { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.chip.out { border-style: dashed; }
+button.chip { padding: 5px 11px; }
+button.chip:hover { border-color: currentColor; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.card p { margin: 6px 0; }
+.card .s { color: var(--muted); font-size: 14px; margin: 0; }
+.key { background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; margin: 10px 0 4px; font-size: 14.5px; }
+.key::before { content: attr(data-k); font-weight: 700; color: var(--accent); margin-right: 8px; }
+.empty { color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 18px; text-align: center; margin-top: 12px; }
+.foot { color: var(--muted); font-size: 13px; padding: 24px 0 8px; display: grid; gap: 4px; }
+.credit { margin: 2px 0 12px; font-size: 13.5px; color: var(--muted); }
+.credit b { color: var(--ink); font-weight: 600; }
+.credit .mail { user-select: all; word-break: break-all; }
+
+/* buttons */
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 0; }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--card); border-radius: 8px; padding: 10px 16px; font-weight: 700; }
+.btn.ghost { background: var(--card); color: var(--accent); }
+.btn.quiet { border-color: var(--line); background: var(--card); color: var(--ink); font-weight: 500; }
+.btn:disabled { opacity: .45; cursor: default; }
+
+/* play */
+#play { padding-bottom: 120px; }
+.phead { display: flex; align-items: center; gap: 10px; }
+.phead .ptxt { flex: 1; min-width: 0; display: grid; }
+.phead .ptxt b { font-family: var(--font-display); font-size: 21px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.timer { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 15px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.timer.low { background: var(--bad-soft); color: var(--bad); }
+.meter { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 12px 0 4px; }
+.meter i { display: block; height: 100%; width: 0; background: var(--accent); }
+.meter.good i { background: var(--good); }
+.pcount { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; margin: 0 0 12px; }
+.qcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.qmeta { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.qtext { font-size: 17px; font-weight: 500; margin: 10px 0 14px; line-height: 1.7; text-wrap: pretty; }
+.opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.opt { width: 100%; display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start; text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 10px 12px; line-height: 1.55; min-height: 46px; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .m { font-weight: 700; color: var(--muted); }
+.opt .tx { min-width: 0; }
+.opt.picked { border-color: var(--accent); background: var(--accent-soft); }
+.opt.picked .m { color: var(--accent); }
+.opt.right { border-color: var(--good); background: var(--good-soft); }
+.opt.right .m { color: var(--good); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.wrong .m { color: var(--bad); }
+.opt.dim { opacity: .6; }
+.opt:disabled { cursor: default; color: inherit; }
+.verdict { margin-top: 14px; border-radius: 10px; padding: 12px 14px; }
+.verdict.ok { background: var(--good-soft); }
+.verdict.ng { background: var(--bad-soft); }
+.verdict .v { font-weight: 700; }
+.verdict.ok .v { color: var(--good); }
+.verdict.ng .v { color: var(--bad); }
+.verdict p { margin: 4px 0 0; }
+.verdict .exp::before { content: "해설 "; font-weight: 700; }
+.verdict .src { font-size: 13px; color: var(--muted); }
+/* figures (redrawn from the exam) */
+.fig { margin: 0 0 14px; padding: 12px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); overflow-x: auto; text-align: center; color: var(--ink); }
+.fig svg { max-width: 100%; height: auto; vertical-align: middle; }
+.fig img, .opt .tx img, .review img, .verdict img { max-width: 100%; height: auto; vertical-align: middle; background: #fff; border-radius: 2px; }
+.opt .tx img { display: block; }
+.fig img + img { margin-left: 8px; }
+.fig .ln, .opt .ln { stroke: currentColor; stroke-width: 1.5; fill: none; }
+.fig .sh, .opt .sh { stroke: currentColor; stroke-width: 1.5; fill: var(--card); }
+.fig .tx, .opt .tx2, .opt svg .tx { fill: currentColor; font-family: var(--font-body); }
+.fig .dash, .opt .dash { stroke: currentColor; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.fig .fill, .opt .fill { fill: currentColor; stroke: none; }
+.fig .thick { stroke: currentColor; stroke-width: 7; fill: none; }
+.opt .optlab { margin-left: 10px; vertical-align: middle; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; line-height: 1.35; }
+.mat{display:inline-flex;flex-direction:column;vertical-align:middle;margin:2px 4px;padding:2px 6px;line-height:1.35;font-size:.95em}.mat-b{border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:3px}.mat-p{border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:8px}.mat-v{border-left:1.5px solid currentColor;border-right:1.5px solid currentColor}.mat-c{border-left:2px solid currentColor;border-radius:6px;padding-left:8px;text-align:left}.mr{display:flex;gap:10px;justify-content:center}.mr>span{min-width:1em;text-align:center}
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+.figbox.c { text-align: center; }
+.g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5em, max-content)); gap: 2px 22px; justify-content: center; text-align: left; }
+.figbox { word-break: keep-all; text-align: left; border: 1px solid var(--ink); padding: 10px 14px; position: relative; line-height: 1.7; }
+.figbox-t { display: block; text-align: center; font-weight: 700; margin-bottom: 4px; }
+.figtbl { overflow-x: auto; }
+.figtbl table { border-collapse: collapse; margin: 0 auto; font-size: 14px; }
+.figtbl th, .figtbl td { border: 1px solid var(--ink); padding: 5px 8px; text-align: center; word-break: keep-all; }
+.figtbl th { background: var(--paper); }
+.figtbl caption { caption-side: top; font-weight: 700; padding-bottom: 4px; }
+.opt .tx svg { max-width: 100%; height: auto; vertical-align: middle; color: var(--ink); }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.dot { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; padding: 0; }
+.dot.ok { background: var(--good); border-color: var(--good); color: var(--card); }
+.dot.ng { background: var(--bad); border-color: var(--bad); color: var(--card); }
+.dot.done { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.dot[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.confirm { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 12px; padding: 14px 16px; }
+.confirm p { margin: 0; }
+.navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--card); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.navbar .in { max-width: 740px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1.4fr; gap: 8px; }
+.navbar .btn { min-height: 46px; }
+
+/* result */
+.score { display: flex; align-items: baseline; gap: 10px; margin: 6px 0; flex-wrap: wrap; }
+.score b { font-size: 40px; font-family: var(--font-display); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.rlist { display: grid; gap: 6px; padding: 0; margin: 14px 0 0; list-style: none; }
+.rlist li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 15px; }
+.rlist .mark-ok { color: var(--good); font-weight: 700; }
+.rlist .mark-ng { color: var(--bad); font-weight: 700; }
+.rlist .s { color: var(--muted); font-size: 13px; }
+.review { margin-top: 24px; display: grid; gap: 8px; }
+.review h2 { margin: 0 0 2px; font-size: 18px; }
+.review details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.review summary { cursor: pointer; font-weight: 500; }
+.review summary .n { color: var(--bad); font-weight: 700; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.review .body { margin-top: 8px; display: grid; gap: 4px; font-size: 15px; }
+.review .body p { margin: 0; }
+.review .ans { color: var(--good); font-weight: 700; }
+.review .mine { color: var(--bad); }
+.review .exp::before { content: "해설 "; font-weight: 700; }
+.review .src { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 24px; }
+  .stats { gap: 6px; }
+  .stat { padding: 10px; }
+  .stat b { font-size: 19px; }
+  .bar { position: static; }
+  .brand-sub { display: none; }
+  .bar .wrap { min-height: 48px; gap: 8px; }
+  .steps { gap: 4px; }
+  .step { font-size: 14px; }
+  .unit { grid-template-columns: minmax(0, 1fr); padding: 0 0 12px; }
+  .unit .side { justify-content: flex-start; padding-left: 76px; padding-right: 14px; }
+  .qcard { padding: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .verdict { animation: rise .18s ease-out; }
+  @keyframes rise { from { transform: translateY(4px); opacity: .6; } to { transform: none; opacity: 1; } }
+}
+/* 다른 자격증 분야 이동 바 */
+.fieldbar { background: var(--paper); border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.fieldbar-in { display: flex; align-items: center; gap: 8px; min-height: 42px; padding-block: 5px; }
+.field-label { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.field-cur { display: inline-flex; align-items: center; gap: 4px; background: var(--accent); color: var(--card); border: 1px solid var(--accent); border-radius: 999px; padding: 3px 11px; font-size: 13px; font-weight: 700; white-space: nowrap; line-height: 1.5; }
+.field-cur::after { content: "▾"; font-size: 11px; opacity: .9; }
+.field-cur[aria-expanded="true"]::after { content: "▴"; }
+.field-sep { color: var(--muted); font-weight: 700; font-size: 14px; line-height: 1; user-select: none; }
+.field-links { display: flex; align-items: center; gap: 6px; overflow-x: auto; flex: 1; min-width: 0; scrollbar-width: thin; padding-block: 2px; }
+.field-links::-webkit-scrollbar { height: 3px; }
+.field-div { width: 1px; height: 16px; background: var(--line); flex-shrink: 0; margin-inline: 2px; }
+.field-tag { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.field-link { display: inline-flex; align-items: center; gap: 4px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; line-height: 1.5; transition: border-color .14s, color .14s, background .14s; }
+.field-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.field-link.etc { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.field-link.etc:hover { background: var(--accent); color: var(--card); }
+.field-link.hub { background: transparent; color: var(--muted); border-style: dashed; font-weight: 500; margin-left: auto; }
+.field-link.hub:hover { border-style: solid; color: var(--accent); border-color: var(--accent); }
+.field-menu { display: grid; gap: 12px; padding-top: 6px; padding-bottom: 14px; }
+.field-ghead { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; flex-wrap: wrap; }
+.field-ghead b { font-size: 12.5px; color: var(--ink); }
+.field-ghead span { font-size: 11.5px; color: var(--muted); }
+.field-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.field-card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; text-decoration: none; color: var(--ink); transition: border-color .14s, background .14s; }
+.field-card:hover { border-color: var(--accent); }
+.field-card[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.field-card b { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 14.5px; color: var(--ink); }
+.field-card[aria-current="true"] b { color: var(--accent); }
+.field-card small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+@media (max-width: 480px) {
+  .field-label { display: none; }
+  .fieldbar-in { gap: 6px; min-height: 38px; }
+  .field-cur, .field-link { font-size: 12.5px; padding: 3px 10px; }
+}
+/* 회차별 PDF 출력·텍스트 복사 및 시험지 미리보기 */
+button.chip.pdf { background: var(--card); color: var(--ink); border-color: var(--line); }
+button.chip.pdf:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+body.printing-open { overflow: hidden; }
+.print-sheet { position: fixed; inset: 0; z-index: 60; background: var(--paper); color: var(--ink); overflow-y: auto; padding: 0 12px 40px; }
+.print-bar { position: sticky; top: 0; z-index: 2; max-width: 960px; margin: 0 auto 16px; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.print-bar .pb-title { font-weight: 700; font-size: 14.5px; margin-right: auto; }
+.print-bar .pb-note { width: 100%; font-size: 12.5px; color: var(--muted); margin: -2px 0 0; }
+.print-bar .btn { padding: 6px 12px; font-size: 13.5px; }
+.print-bar .pb-toast { font-size: 13px; color: var(--good); font-weight: 700; }
+.print-paper { --paper: #f8fafc; --card: #ffffff; --ink: #111827; --muted: #4b5563; --line: #d1d5db; max-width: 960px; margin: 0 auto; background: #fff; color: #111827; border: 1px solid #d0d7de; border-radius: 12px; padding: 26px 28px; font-size: 14.5px; line-height: 1.65; }
+.print-paper .ps-head { border-bottom: 2px solid #111827; padding-bottom: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.print-paper .ps-head h2 { margin: 0; font-family: var(--font-display); font-size: 22px; color: #111827; }
+.print-paper .ps-head p { margin: 2px 0 0; font-size: 12.5px; color: #4b5563; }
+.ps-cols { column-count: 2; column-gap: 24px; column-rule: 1px solid #e5e7eb; }
+@media (max-width: 720px) { .ps-cols { column-count: 1; } .print-paper { padding: 18px 14px; } }
+.ps-subj { column-span: all; font-weight: 700; font-size: 14px; color: #0e6a8c; background: #f1f5f9; border-left: 4px solid #0e6a8c; padding: 4px 10px; margin: 14px 0 10px; border-radius: 4px; }
+.ps-q { break-inside: avoid; page-break-inside: avoid; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px dashed #e5e7eb; }
+.ps-qt { font-weight: 600; margin: 0 0 6px; color: #111827; }
+.ps-qt .ps-n { font-weight: 700; color: #0e6a8c; margin-right: 4px; }
+.ps-q .fig { background: #fff; border-color: #d1d5db; color: #111827; padding: 8px; margin: 6px 0; }
+.ps-q img { background: #fff; }
+.ps-opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 13.5px; color: #1f2937; }
+.ps-opts li.ok { font-weight: 700; color: #166534; }
+.ps-exp { margin-top: 6px; padding: 7px 9px; background: #f8fafc; border-left: 3px solid #0e6a8c; border-radius: 4px; font-size: 12.5px; color: #1f2937; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ps-ans-sheet { break-before: page; page-break-before: always; margin-top: 22px; padding-top: 14px; border-top: 2px solid #111827; }
+.ps-ans-sheet h3 { margin: 0 0 10px; font-size: 16px; color: #111827; }
+.ps-ans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 5px; font-size: 12.5px; }
+.ps-ans-grid span { border: 1px solid #d1d5db; border-radius: 4px; padding: 3px 6px; text-align: center; font-variant-numeric: tabular-nums; }
+/* 최신 필기 · 전체 기출 일괄 다운로드 영역 */
+.bulk-dl { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 14px 0 10px; display: grid; gap: 8px; }
+.bulk-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.bulk-meta b { color: var(--ink); font-size: 14px; }
+.bulk-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.bulk-btn { padding: 8px 6px; font-size: 13.5px; text-align: center; justify-content: center; border-radius: 8px; }
+.ps-round-head { column-span: all; font-family: var(--font-display); font-weight: 700; font-size: 16px; color: #111827; border-bottom: 2px solid #0e6a8c; padding: 8px 0 4px; margin: 20px 0 8px; }
+.ps-round-head:first-child { margin-top: 0; }
+.ps-ans-round { margin-top: 12px; }
+.ps-ans-round:first-of-type { margin-top: 4px; }
+.ps-ans-round h4 { margin: 0 0 6px; font-size: 13.5px; color: #0e6a8c; }
+@media (max-width: 560px) { .bulk-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media print {
+  .ps-round-head:not(:first-child) { break-before: page; page-break-before: always; margin-top: 0; }
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; color: #111 !important; }
+  body > :not(#printSheet) { display: none !important; }
+  #printSheet { display: block !important; position: static !important; inset: auto !important; overflow: visible !important; height: auto !important; background: #fff !important; color: #111 !important; padding: 0 !important; }
+  .print-bar { display: none !important; }
+  .print-paper { max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; background: #fff !important; color: #111 !important; font-size: 10.5pt !important; line-height: 1.55 !important; }
+  .ps-cols { column-count: 2; column-gap: 18px; column-rule: 1px solid #d0d7de; }
+  .ps-q { break-inside: avoid; page-break-inside: avoid; }
+  .ps-ans-sheet { break-before: page; page-break-before: always; }
+}
+</style>
+
+
+<style id="cbt-ai-concept-css">
+/* 5탭 확장 대응 */
+.steps { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 520px) {
+  .steps { gap: 4px; }
+  .step { font-size: 13px; padding: 7px 2px; }
+  .step small { font-size: 10.5px; }
+}
+
+/* AI 질문 모달 상세 스타일 (라이트/다크 공통) */
+.ai-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.btn-ai { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--accent); background: var(--card); color: var(--accent); border-radius: 8px; padding: 6px 12px; font-size: 13.5px; font-weight: 700; transition: background .14s, color .14s; }
+.btn-ai:hover { background: var(--accent); color: var(--card); }
+.btn-ai.subtle { border-color: var(--line); color: var(--muted); font-weight: 500; }
+.btn-ai.subtle:hover { border-color: var(--accent); color: var(--accent); background: var(--card); }
+.modal-bg { position: fixed; inset: 0; z-index: 55; background: rgba(10, 16, 24, .55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-bg[hidden] { display: none; }
+.modal { width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: 0 18px 44px rgba(0,0,0,.28); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.modal-head h3 { margin: 0; font-size: 18px; font-family: var(--font-display); }
+.modal-close { border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 4px 10px; font-size: 14px; }
+.modal-meta { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.modal label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
+.modal input[type="text"], .modal input[type="password"], .modal textarea { width: 100%; font: inherit; font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; line-height: 1.55; }
+.modal textarea { min-height: 160px; resize: vertical; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.modal-actions .btn { padding: 8px 12px; font-size: 13.5px; }
+.copy-toast { font-size: 13px; color: var(--good); font-weight: 700; margin-left: auto; align-self: center; }
+
+.ai-keybar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; font-size: 12.5px; }
+.ai-keybar span { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.ai-keybar input { flex: 1; min-width: 150px; padding: 5px 8px; font-size: 13px; }
+.ai-keybar a { font-size: 12.5px; color: var(--accent); text-decoration: none; white-space: nowrap; font-weight: 600; }
+.ai-keybar a:hover { text-decoration: underline; }
+.ai-chat { max-height: 280px; overflow-y: auto; display: grid; gap: 8px; padding: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; }
+.ai-msg { padding: 9px 12px; border-radius: 10px; font-size: 14px; line-height: 1.6; word-break: break-word; }
+.ai-msg.user { background: var(--accent-soft); color: var(--ink); justify-self: end; max-width: 88%; font-weight: 500; }
+.ai-msg.bot { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.ai-msg.err { background: var(--bad-soft); color: var(--bad); }
+.ai-msg code { background: var(--paper); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+.ai-input-row { display: flex; gap: 6px; align-items: center; }
+.ai-input-row input { flex: 1; }
+.ai-fallback { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.ai-fallback summary { cursor: pointer; font-weight: 600; }
+
+/* 필기 핵심개념서 */
+.concept-head { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 12px 0; display: grid; gap: 10px; }
+.concept-head-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.concept-head-top b { font-size: 16px; }
+.concept-head-top small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.concept-prog { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.concept-prog .meter { flex: 1; margin: 0; height: 8px; }
+.concept-tools { display: grid; gap: 8px; margin-bottom: 12px; }
+.concept-search { width: 100%; font: inherit; font-size: 14.5px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.concept-search:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.concept-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.c-filter { border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; font-weight: 600; transition: all .12s; }
+.c-filter:hover { border-color: var(--accent); color: var(--accent); }
+.c-filter[aria-pressed="true"] { background: var(--accent); color: var(--card); border-color: var(--accent); }
+.c-filter.toggle[aria-pressed="true"] { background: var(--good); border-color: var(--good); }
+.concept-list { display: grid; gap: 12px; }
+.concept-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; transition: border-color .14s; }
+.concept-card.done { border-left: 4px solid var(--good); }
+.concept-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.concept-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.chip.freq-high { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.concept-title { margin: 0; font-size: 17px; font-family: var(--font-display); line-height: 1.4; }
+.c-done-btn { border: 1px solid var(--line); background: var(--paper); color: var(--muted); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+.c-done-btn:hover { border-color: var(--good); color: var(--good); }
+.c-done-btn[aria-pressed="true"] { background: var(--good-soft); color: var(--good); border-color: var(--good); }
+.concept-sum { margin: 8px 0 10px; font-size: 14.5px; color: var(--muted); }
+.concept-pts { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14.5px; line-height: 1.65; }
+.concept-pts li::marker { color: var(--accent); }
+.concept-tbl { margin: 10px 0 4px; overflow-x: auto; }
+.concept-tbl table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.concept-tbl th, .concept-tbl td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; }
+.concept-tbl th { background: var(--paper); color: var(--ink); font-weight: 700; }
+.concept-trap { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--bad-soft); font-size: 13.5px; line-height: 1.55; }
+.concept-trap b { color: var(--bad); }
+.concept-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.concept-acts .btn { padding: 7px 13px; font-size: 13.5px; }
+
+/* 개념서 인쇄용 스타일 */
+.ps-concept { break-inside: avoid; page-break-inside: avoid; margin: 0 0 14px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
+.ps-concept h4 { margin: 0 0 4px; font-size: 14.5px; color: #111827; }
+.ps-concept .ps-csum { margin: 0 0 6px; font-size: 12.5px; color: #4b5563; }
+.ps-concept ul { margin: 0; padding-left: 17px; font-size: 12.5px; line-height: 1.55; color: #1f2937; }
+.ps-concept table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
+.ps-concept th, .ps-concept td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; }
+.ps-concept th { background: #f1f5f9; }
+.ps-concept .ps-ctrap { margin-top: 6px; padding: 5px 8px; background: #fef2f2; border-left: 3px solid #b8402b; font-size: 12px; color: #7f1d1d; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+</style>
+
+<nav class="fieldbar" id="fieldbar" aria-label="다른 자격증 분야 이동">
+  <div class="wrap fieldbar-in">
+    <span class="field-label">자격증 분야</span>
+    <button class="field-cur" id="fieldBtn" type="button" aria-expanded="false" aria-controls="fieldMenu">지게차</button>
+    <span class="field-sep" aria-hidden="true">›</span>
+    <div class="field-links" id="fieldLinks"></div>
+  </div>
+  <div class="wrap field-menu" id="fieldMenu" hidden></div>
+</nav>
+<header class="bar">
+  <div class="wrap">
+    <button class="brand" id="brand" type="button">지게차운전기능사<span class="brand-sub"> 기출 풀기</span></button>
+    <nav aria-label="주요 화면">
+      <button class="navbtn" id="nav-home" type="button">처음</button>
+      <button class="navbtn" id="nav-concept" type="button">개념서</button>
+      <button class="navbtn" id="nav-wrong" type="button">오답 노트</button>
+      <button class="navbtn" id="themeBtn" type="button" title="색상 반전 (라이트/다크 전환)">☾ 다크</button>
+    </nav>
+    <div class="save" id="save" data-s="memory" aria-live="polite"><i aria-hidden="true"></i><span id="saveText">저장 확인 중</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="home">
+  <p class="crumb">지게차운전기능사 필기 · 기출과 연습</p>
+  <h1>기출 풀기</h1>
+  <p class="credit">제작 · <b>이동현</b> · <span class="mail">pasaeng1592@gmail.com</span></p>
+  <p class="lead" id="lead"></p>
+  <div class="goal">
+    <b>지금 보는 시험</b>
+    <ul>
+      <li>필기 4지선다 60문항 · 60분 · 100점 만점 중 60점 이상 합격</li><li>학습 편의를 위해 연습문제를 세 영역으로 나눴습니다. 모의고사는 전체 정답 수로 채점합니다.</li>
+    </ul>
+  </div>
+  <div class="resume" id="resume" hidden>
+    <p id="resumeText"></p>
+    <div class="actions" style="margin:0"><button class="btn" id="resumeGo" type="button">이어서 풀기</button><button class="btn quiet" id="resumeDrop" type="button">지우기</button></div>
+  </div>
+  <div class="stats" id="totals"></div>
+  <div class="steps" role="tablist" aria-label="푸는 방식">
+    <button class="step" role="tab" id="tab-round" aria-controls="pane-round" aria-selected="true" type="button">회차별</button>
+    <button class="step" role="tab" id="tab-subj" aria-controls="pane-subj" aria-selected="false" type="button">영역별</button>
+    <button class="step" role="tab" id="tab-concept" aria-controls="pane-concept" aria-selected="false" type="button">개념서</button>
+    <button class="step" role="tab" id="tab-mock" aria-controls="pane-mock" aria-selected="false" type="button">모의고사</button>
+    <button class="step" role="tab" id="tab-wrong" aria-controls="pane-wrong" aria-selected="false" type="button">오답</button>
+  </div>
+  <section id="pane-round" role="tabpanel" aria-labelledby="tab-round"></section>
+  <section id="pane-subj" role="tabpanel" aria-labelledby="tab-subj" hidden></section>
+  <section id="pane-concept" role="tabpanel" aria-labelledby="tab-concept" hidden></section>
+  <section id="pane-mock" role="tabpanel" aria-labelledby="tab-mock" hidden></section>
+  <section id="pane-wrong" role="tabpanel" aria-labelledby="tab-wrong" hidden></section>
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<main class="wrap" id="play" hidden>
+  <div class="phead">
+    <div class="ptxt"><span class="crumb" id="pcrumb"></span><b id="ptitle"></b></div>
+    <span class="timer" id="timer" hidden></span>
+    <button class="btn quiet" id="quit" type="button">그만 풀기</button>
+  </div>
+  <div class="meter" aria-hidden="true"><i id="pfill"></i></div>
+  <p class="pcount" id="pcount"></p>
+  <article class="qcard" id="qcard" aria-live="polite">
+    <div class="qmeta" id="qmeta"></div>
+    <h2 class="qtext" id="qtext"></h2>
+    <div class="fig" id="qfig" hidden></div>
+    <ol class="opts" id="opts"></ol>
+    <div class="verdict" id="explain" hidden></div>
+  </article>
+  <div class="confirm" id="confirm" hidden>
+    <p id="confirmText"></p>
+    <div class="actions"><button class="btn" id="confirmYes" type="button">제출하고 채점</button><button class="btn quiet" id="confirmNo" type="button">계속 풀기</button></div>
+  </div>
+  <div class="dots" id="grid" hidden></div>
+  <nav class="navbar" aria-label="문제 이동">
+    <div class="in">
+      <button class="btn quiet" id="prev" type="button">이전</button>
+      <button class="btn quiet" id="gridBtn" type="button" aria-expanded="false" aria-controls="grid">번호</button>
+      <button class="btn quiet" id="calcBtn" type="button" aria-expanded="false" aria-controls="calcPanel" title="공학용 계산기 열기/닫기">🧮 계산기</button>
+      <button class="btn" id="next" type="button">다음</button>
+    </div>
+  </nav>
+</main>
+
+<main class="wrap" id="result" hidden></main>
+
+<div class="modal-bg" id="aiModal" hidden role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="aiModalTitle">✨ Gemini에게 바로 물어보기</h3>
+      <button class="modal-close" id="aiClose" type="button">닫기</button>
+    </div>
+    <p class="modal-meta" id="aiMeta"></p>
+    <div class="ai-keybar" id="aiKeyBar">
+      <span id="aiKeyStatus">Gemini API 키</span>
+      <input id="aiApiKey" type="password" placeholder="AQ... 또는 AIza... (이 기기에만 저장)" autocomplete="off">
+      <button class="btn quiet" id="aiSaveKey" type="button" style="padding:5px 10px;font-size:13px">저장</button>
+      <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">무료 키 발급</a>
+    </div>
+    <div class="ai-chat" id="aiChat"></div>
+    <div class="ai-input-row">
+      <input id="aiExtra" type="text" placeholder="궁금한 점을 입력하거나 바로 질문하세요 (예: 핵심 공식만 쉽게 설명해 줘)">
+      <button class="btn" id="aiSend" type="button" style="padding:8px 14px;font-size:14px;white-space:nowrap">Gemini 질문</button>
+    </div>
+    <div class="modal-actions" style="margin-top:10px">
+      <button class="btn ghost" id="aiCopy" type="button">프롬프트 복사</button>
+      <button class="btn quiet" id="aiGemini" type="button">Gemini 웹</button>
+      <button class="btn quiet" id="aiClaude" type="button">Claude 웹</button>
+      <button class="btn quiet" id="aiChatGPT" type="button">ChatGPT 웹</button>
+      <span class="copy-toast" id="aiToast" aria-live="polite"></span>
+    </div>
+    <details class="ai-fallback">
+      <summary>자동 생성된 질문 프롬프트 보기 / 수정</summary>
+      <textarea id="aiPrompt" style="margin-top:8px"></textarea>
+    </details>
+  </div>
+</div>
+
+<section class="print-sheet" id="printSheet" hidden role="dialog" aria-modal="true" aria-label="PDF 시험지 미리보기"></section>
+
+
+<script src="./calc.js"></script>
+<script>
+const ROUNDS = [
+  {
+    "id": "set1-01",
+    "note": "연습",
+    "label": "지게차 필기 종합 연습",
+    "qs": [
+      {
+        "n": 1,
+        "q": "같은 지게차에 길이가 긴 상자를 실어 하중 중심이 앞으로 이동했다. 허용하중은 보통 어떻게 되는가?",
+        "o": [
+          "항상 같다",
+          "상자 높이에만 비례한다",
+          "줄어든다",
+          "늘어난다"
+        ],
+        "a": 3,
+        "ex": "같은 무게라도 앞차축에서 멀수록 앞으로 기울이는 모멘트가 커진다."
+      },
+      {
+        "n": 2,
+        "q": "포크 수직면에 밀착한 길이 1.4 m의 균질한 화물에서 수평 하중 중심 거리는?",
+        "o": [
+          "2,800 mm",
+          "350 mm",
+          "700 mm",
+          "1,400 mm"
+        ],
+        "a": 3,
+        "ex": "길이 방향으로 질량이 고르면 중심은 1,400 mm의 절반이다."
+      },
+      {
+        "n": 3,
+        "q": "하중 중심 거리 0.5 m, 질량 1,600 kg인 짐의 질량과 거리의 곱은?",
+        "o": [
+          "3,200 kg·m",
+          "800 kg·m",
+          "1,600 kg·m",
+          "320 kg·m"
+        ],
+        "a": 2,
+        "ex": "1,600에 0.5를 곱한다. 실제 적재 가능 여부는 장비 하중표로 판단한다."
+      },
+      {
+        "n": 4,
+        "q": "클램프를 추가한 뒤 작업 가능 중량을 판단할 자료는?",
+        "o": [
+          "장비 출고 연도",
+          "기존 포크의 길이",
+          "부착물 반영 용량표",
+          "타이어의 지름"
+        ],
+        "a": 3,
+        "ex": "부착물의 무게와 돌출 길이가 잔여 인양 능력에 영향을 준다."
+      },
+      {
+        "n": 5,
+        "q": "카운터밸런스식 지게차에서 전방 전도의 회전축이 되는 곳은?",
+        "o": [
+          "조향 핸들 축",
+          "뒷차축",
+          "마스트 상단",
+          "앞차축"
+        ],
+        "a": 4,
+        "ex": "뒷바퀴가 들리기 시작할 때 앞바퀴 접지선을 중심으로 기울어진다."
+      },
+      {
+        "n": 6,
+        "q": "화물을 높이 든 채 회전하면 횡전도 위험이 커지는 이유는?",
+        "o": [
+          "화물 질량이 늘어난다",
+          "차륜 간격이 늘어난다",
+          "합성 무게중심이 높아진다",
+          "회전 반경이 사라진다"
+        ],
+        "a": 3,
+        "ex": "무게중심이 높으면 같은 횡력에도 차체를 기울이는 작용이 커진다."
+      },
+      {
+        "n": 7,
+        "q": "같은 반경의 커브를 두 배 속도로 돌 때 필요한 구심력은?",
+        "o": [
+          "동일",
+          "2배",
+          "4배",
+          "절반"
+        ],
+        "a": 3,
+        "ex": "질량과 반경이 같으면 구심력은 속력의 제곱에 비례한다."
+      },
+      {
+        "n": 8,
+        "q": "뒤바퀴로 조향하는 장비가 좌회전할 때 추가로 살필 곳은?",
+        "o": [
+          "포크 끝만",
+          "오른쪽 뒤 돌출부",
+          "계기판만",
+          "왼쪽 앞바퀴만"
+        ],
+        "a": 2,
+        "ex": "후륜 조향에서는 차체 뒤가 회전 반대쪽으로 크게 쓸고 지나간다."
+      },
+      {
+        "n": 9,
+        "q": "팔레트 진입 전 두 포크의 간격은 어떻게 맞추는가?",
+        "o": [
+          "두 날을 붙여서",
+          "왼쪽 끝에 몰아서",
+          "중심에 대칭으로 가능한 넓게",
+          "한쪽만 바깥으로"
+        ],
+        "a": 3,
+        "ex": "삽입구가 허용하는 범위에서 두 지지점이 넓고 대칭이면 좌우 흔들림이 줄어든다."
+      },
+      {
+        "n": 10,
+        "q": "팔레트에 포크를 넣을 때 적절한 접근은?",
+        "o": [
+          "주행하며 간격 변경",
+          "사선으로 한쪽부터 진입",
+          "정면에서 수평으로 진입",
+          "포크 끝을 높여 밀기"
+        ],
+        "a": 3,
+        "ex": "정렬한 뒤 충분히 삽입해야 두 날이 짐을 고르게 받친다."
+      },
+      {
+        "n": 11,
+        "q": "연속 배치된 팔레트에서 지나치게 긴 포크로 발생할 수 있는 사고는?",
+        "o": [
+          "마스트 체인 단축",
+          "제동액 변색",
+          "뒤쪽 화물까지 밀거나 들어 올림",
+          "배터리 과충전"
+        ],
+        "a": 3,
+        "ex": "포크 끝이 첫 팔레트를 관통해 인접한 화물과 접촉할 수 있다."
+      },
+      {
+        "n": 12,
+        "q": "적재 후 평지 주행에 적합한 자세는?",
+        "o": [
+          "노면 간섭 없이 낮게 들고 약간 후경",
+          "포크를 바닥에 끌기",
+          "최대 높이로 수직 유지",
+          "높이 들고 전경"
+        ],
+        "a": 1,
+        "ex": "낮은 위치는 안정성을 높이고 필요한 만큼 뒤로 기울이면 짐이 앞으로 빠지는 것을 줄인다."
+      },
+      {
+        "n": 13,
+        "q": "짐이 전방 시야를 가리는 평탄한 직선 통로에서 후방이 확보되었다. 적합한 운전은?",
+        "o": [
+          "경음기만 울리며 전진",
+          "몸을 마스트 밖으로 내밀기",
+          "진행 방향을 보며 저속 후진",
+          "짐을 눈 위로 들어 전진"
+        ],
+        "a": 3,
+        "ex": "진행 방향을 직접 확인해야 하며 계속 시야가 막히면 정지하고 유도 지원을 받는다."
+      },
+      {
+        "n": 14,
+        "q": "적재한 지게차로 직선 경사로를 내려갈 때 짐의 방향은?",
+        "o": [
+          "경사면과 직각",
+          "경사 아래쪽",
+          "회전하며 수시로 변경",
+          "경사 위쪽"
+        ],
+        "a": 4,
+        "ex": "적재물은 오르막 쪽에 둔다. 내려갈 때는 후방을 확인하며 후진한다."
+      },
+      {
+        "n": 15,
+        "q": "경사로 중간에서 방향을 바꿔야 한다면?",
+        "o": [
+          "짐을 높여 회전",
+          "평탄한 장소로 이동 후 선회",
+          "중간에서 급선회",
+          "비탈을 가로질러 선회"
+        ],
+        "a": 2,
+        "ex": "경사면 횡단이나 선회는 측면 전도 위험을 높인다."
+      },
+      {
+        "n": 16,
+        "q": "높은 선반에 짐을 놓기 위해 본격적으로 상승시킬 시점은?",
+        "o": [
+          "정위치에서 차체를 정지한 뒤",
+          "경사로 진입 직전",
+          "선반까지 가속할 때",
+          "커브에 진입할 때"
+        ],
+        "a": 1,
+        "ex": "주행과 고상 인양을 분리하면 장애물 충돌과 불안정한 움직임을 줄인다."
+      },
+      {
+        "n": 17,
+        "q": "적재대에서 포크를 뺄 때 먼저 확인할 사항은?",
+        "o": [
+          "포크가 짐을 계속 드는지",
+          "엔진 회전수가 최고인지",
+          "전조등이 꺼졌는지",
+          "짐이 받침에 안정적으로 놓였는지"
+        ],
+        "a": 4,
+        "ex": "하중이 완전히 옮겨져야 후진할 때 팔레트가 끌려오지 않는다."
+      },
+      {
+        "n": 18,
+        "q": "편중된 상자를 다시 배치할 수 있다면 무거운 쪽은 어디에 두는가?",
+        "o": [
+          "바깥쪽 날 너머",
+          "마스트 가까이",
+          "포크 맨 끝",
+          "한쪽 모서리에만"
+        ],
+        "a": 2,
+        "ex": "무거운 부분을 차체 가까이 두어 하중 중심 거리를 줄이고 좌우 중심도 맞춘다."
+      },
+      {
+        "n": 19,
+        "q": "화물이 운전자 쪽으로 넘어오는 것을 억제하는 구조물은?",
+        "o": [
+          "토크컨버터",
+          "구동 차축",
+          "백레스트",
+          "카운터웨이트"
+        ],
+        "a": 3,
+        "ex": "백레스트는 포크 뒤에서 화물의 후방 이동을 제한한다."
+      },
+      {
+        "n": 20,
+        "q": "차체 후방의 카운터웨이트가 하는 일은?",
+        "o": [
+          "포크 간격 고정",
+          "주행 속도 증폭",
+          "전방 하중과 균형 유지",
+          "유압유 여과"
+        ],
+        "a": 3,
+        "ex": "뒤쪽 중량으로 앞쪽 화물에 반대되는 모멘트를 만든다. 임의로 무게를 추가하면 안 된다."
+      },
+      {
+        "n": 21,
+        "q": "디젤엔진에서 연료가 타기 시작하는 주된 원리는?",
+        "o": [
+          "점화플러그의 불꽃",
+          "배기관의 역화",
+          "축전지 전해액의 반응",
+          "압축으로 뜨거워진 공기에 분사"
+        ],
+        "a": 4,
+        "ex": "공기만 먼저 압축한 뒤 연료를 미립자로 뿌려 자기착화시킨다."
+      },
+      {
+        "n": 22,
+        "q": "배기가스 에너지로 흡입 공기를 압축하는 장치는?",
+        "o": [
+          "거버너",
+          "오일 팬",
+          "터보차저",
+          "라디에이터"
+        ],
+        "a": 3,
+        "ex": "배기 터빈과 같은 축의 압축기가 실린더로 더 많은 공기를 보낸다."
+      },
+      {
+        "n": 23,
+        "q": "경유의 착화성을 비교하는 지표는?",
+        "o": [
+          "세탄가",
+          "비중량",
+          "옥탄가",
+          "점도지수"
+        ],
+        "a": 1,
+        "ex": "세탄가가 높은 경유일수록 일반적으로 착화 지연이 짧다."
+      },
+      {
+        "n": 24,
+        "q": "공기청정기가 심하게 막혀 연료량에 비해 공기가 부족하다. 예상되는 배기는?",
+        "o": [
+          "수증기만 발생",
+          "검은 매연",
+          "산소만 배출",
+          "배기 자체가 사라짐"
+        ],
+        "a": 2,
+        "ex": "산소 부족으로 불완전 연소하면 탄소 입자가 늘어난다."
+      },
+      {
+        "n": 25,
+        "q": "냉간 시 디젤엔진의 시동을 돕도록 연소실 쪽을 가열하는 부품은?",
+        "o": [
+          "예열플러그",
+          "인젝터 리턴관",
+          "압력조정기",
+          "발전기 풀리"
+        ],
+        "a": 1,
+        "ex": "예열로 냉간 압축착화에 필요한 온도 확보를 돕는다."
+      },
+      {
+        "n": 26,
+        "q": "냉각수의 라디에이터 통과량을 수온에 따라 조절하는 것은?",
+        "o": [
+          "토크컨버터",
+          "연료 필터",
+          "오일 스트레이너",
+          "서모스탯"
+        ],
+        "a": 4,
+        "ex": "저온에서는 큰 순환로를 제한하고 온도가 오르면 열어 냉각한다."
+      },
+      {
+        "n": 27,
+        "q": "물펌프를 돌리는 벨트가 느슨해 미끄러질 때 나타나기 쉬운 현상은?",
+        "o": [
+          "분사 압력의 영구 상승",
+          "엔진오일 양 증가",
+          "냉각수 비점 상승",
+          "냉각수 순환 부족에 따른 과열"
+        ],
+        "a": 4,
+        "ex": "벨트의 동력 전달이 약해지면 펌프 회전이 충분하지 않을 수 있다."
+      },
+      {
+        "n": 28,
+        "q": "같은 온도에서 지나치게 높은 점도의 오일을 쓰면 흐름 저항은?",
+        "o": [
+          "항상 0이다",
+          "작아진다",
+          "커진다",
+          "밀도와 무관하게 사라진다"
+        ],
+        "a": 3,
+        "ex": "점도가 높으면 같은 유로에 같은 유량을 보내는 데 더 큰 압력차가 필요하다."
+      },
+      {
+        "n": 29,
+        "q": "시동 전동기의 큰 전류가 부식된 단자를 통과할 때 문제가 되는 것은?",
+        "o": [
+          "충전 용량 증가",
+          "정격 전압의 증가",
+          "접촉 저항에 의한 전압 강하",
+          "전해액 자동 보충"
+        ],
+        "a": 3,
+        "ex": "저항이 작은 단자라도 전류가 크면 전압 손실과 발열이 커진다."
+      },
+      {
+        "n": 30,
+        "q": "12 V, 80 Ah 축전지 두 개를 같은 방향으로 직렬 연결한 정격은?",
+        "o": [
+          "6 V, 80 Ah",
+          "12 V, 160 Ah",
+          "24 V, 80 Ah",
+          "24 V, 160 Ah"
+        ],
+        "a": 3,
+        "ex": "직렬에서는 전압이 더해지고 동일한 전지의 Ah 용량은 유지된다."
+      },
+      {
+        "n": 31,
+        "q": "자동차용 교류발전기에서 교류 출력이 유도되는 권선은?",
+        "o": [
+          "예열 코일",
+          "시동기 전기자",
+          "고정자 권선",
+          "점화 코일"
+        ],
+        "a": 3,
+        "ex": "회전자의 자기장이 고정자 권선을 지나며 교류가 발생하고 정류기를 거쳐 직류로 공급된다."
+      },
+      {
+        "n": 32,
+        "q": "납축전지를 장기간 방전 상태로 둬 극판에 단단한 결정이 생기는 현상은?",
+        "o": [
+          "베이퍼 록",
+          "황산염화",
+          "노킹",
+          "공동현상"
+        ],
+        "a": 2,
+        "ex": "큰 황산납 결정은 충전으로 되돌리기 어려워 유효 용량을 감소시킨다."
+      },
+      {
+        "n": 33,
+        "q": "토크컨버터에서 터빈을 지난 오일의 방향을 바꿔 토크 증대에 기여하는 부품은?",
+        "o": [
+          "차동기어",
+          "스테이터",
+          "피스톤 링",
+          "플라이휠 링기어"
+        ],
+        "a": 2,
+        "ex": "스테이터는 되돌아오는 유체가 펌프 회전을 돕도록 유동 방향을 바꾼다."
+      },
+      {
+        "n": 34,
+        "q": "곡선 주행 중 좌우 구동륜의 이동 거리 차이를 허용하는 장치는?",
+        "o": [
+          "최종 필터",
+          "주차 브레이크",
+          "차동장치",
+          "인칭 페달"
+        ],
+        "a": 3,
+        "ex": "외측 바퀴가 내측보다 더 많이 회전할 수 있게 한다."
+      },
+      {
+        "n": 35,
+        "q": "밀폐 유체에 가한 압력 변화가 각 방향으로 전달되는 원리는?",
+        "o": [
+          "파스칼의 원리",
+          "옴의 법칙",
+          "전자기 유도",
+          "관성의 법칙"
+        ],
+        "a": 1,
+        "ex": "압력 변화가 전달되므로 단면적이 큰 피스톤에서는 더 큰 힘을 얻는다."
+      },
+      {
+        "n": 36,
+        "q": "손실을 무시할 때 압력 5 MPa가 면적 20 cm²인 피스톤에 내는 힘은?",
+        "o": [
+          "1 kN",
+          "10 kN",
+          "2.5 kN",
+          "100 kN"
+        ],
+        "a": 2,
+        "ex": "5 N/mm²에 2,000 mm²를 곱하면 10,000 N이다."
+      },
+      {
+        "n": 37,
+        "q": "피스톤 면적이 같고 실린더 유입 유량이 절반이 되면 이론 전진 속도는?",
+        "o": [
+          "절반",
+          "네 배",
+          "두 배",
+          "불변"
+        ],
+        "a": 1,
+        "ex": "속도는 유량을 유효 면적으로 나눈 값이다."
+      },
+      {
+        "n": 38,
+        "q": "고정 용량 기어펌프가 한 바퀴에 20 cm³를 보낸다. 분당 1,500회전의 이론 유량은?",
+        "o": [
+          "3 L/min",
+          "75 L/min",
+          "300 L/min",
+          "30 L/min"
+        ],
+        "a": 4,
+        "ex": "20에 1,500을 곱한 30,000 cm³는 30 L이다."
+      },
+      {
+        "n": 39,
+        "q": "회로 압력이 설정값을 넘을 때 오일을 탱크로 보내 과부하를 제한하는 밸브는?",
+        "o": [
+          "체크 밸브",
+          "셔틀 밸브",
+          "릴리프 밸브",
+          "수동 차단 밸브"
+        ],
+        "a": 3,
+        "ex": "압력이 설정 수준에 도달하면 우회 유로를 열어 최고 압력을 제한한다."
+      },
+      {
+        "n": 40,
+        "q": "유압유 온도가 과도하게 오르면 일반적으로 어떤 변화가 생기는가?",
+        "o": [
+          "점도가 높아져 굳는다",
+          "윤활막이 항상 두꺼워진다",
+          "모든 틈새가 밀봉된다",
+          "점도가 낮아져 내부 누설이 늘 수 있다"
+        ],
+        "a": 4,
+        "ex": "묽어진 오일은 부품 사이로 더 쉽게 빠지고 윤활막을 유지하기 어려워진다."
+      },
+      {
+        "n": 41,
+        "q": "작업 전 포크 굽힘부에서 가느다란 균열을 발견했다. 올바른 조치는?",
+        "o": [
+          "페인트로 덮어 둔다",
+          "가벼운 짐만 운반한다",
+          "한쪽 날만 사용한다",
+          "사용을 중지하고 점검을 요청한다"
+        ],
+        "a": 4,
+        "ex": "굽힘부는 하중이 집중되는 곳으로 작은 균열도 파단으로 이어질 수 있다."
+      },
+      {
+        "n": 42,
+        "q": "좌우 리프트 체인이 서로 다르게 늘어져 있다. 우려되는 현상은?",
+        "o": [
+          "인양 시 한쪽으로 기울어짐",
+          "냉각수 과다 순환",
+          "조향륜 지름 증가",
+          "연료 자동 차단"
+        ],
+        "a": 1,
+        "ex": "체인의 장력 차이는 불균등한 하중을 만든다. 운행 전 정비가 필요하다."
+      },
+      {
+        "n": 43,
+        "q": "고압 유압호스에서 미세한 분무가 보인다. 먼저 할 일은?",
+        "o": [
+          "접근을 막고 장비를 안전하게 정지한다",
+          "맨손으로 구멍을 찾는다",
+          "운전 중 연결부를 푼다",
+          "압력을 높여 확인한다"
+        ],
+        "a": 1,
+        "ex": "고압유는 피부를 관통할 수 있다. 잔압 처리는 정비 절차에 따른다."
+      },
+      {
+        "n": 44,
+        "q": "시동 후 브레이크 기능을 확인할 장소로 적절한 곳은?",
+        "o": [
+          "짐을 쌓아 둔 내리막",
+          "사람과 장애물이 없는 평지",
+          "하역장 끝부분",
+          "출입문 바로 앞"
+        ],
+        "a": 2,
+        "ex": "안전한 공간에서 저속으로 제동 반응을 확인한다."
+      },
+      {
+        "n": 45,
+        "q": "운전 중 엔진 윤활유 압력 경고등이 계속 켜져 있다. 적절한 대응은?",
+        "o": [
+          "냉각수만 보충한다",
+          "경고등 배선을 분리한다",
+          "고회전으로 계속 달린다",
+          "안전한 곳에 정차해 엔진을 끄고 점검한다"
+        ],
+        "a": 4,
+        "ex": "윤활 압력이 부족하면 베어링 등 마찰 부위가 손상될 수 있다."
+      },
+      {
+        "n": 46,
+        "q": "과열 직후 라디에이터 캡을 열지 않는 주된 이유는?",
+        "o": [
+          "고온 냉각수와 증기가 분출할 수 있다",
+          "타이어 공기압이 빠진다",
+          "연료가 역류한다",
+          "축전지가 즉시 방전된다"
+        ],
+        "a": 1,
+        "ex": "가압된 냉각계는 압력이 갑자기 떨어지면 끓어넘칠 수 있어 충분히 식혀야 한다."
+      },
+      {
+        "n": 47,
+        "q": "좌우 공기압 타이어의 압력이 크게 다르면 무엇이 문제인가?",
+        "o": [
+          "엔진 압축비가 낮아진다",
+          "인양 정격이 증가한다",
+          "차체가 기울어 안정성이 나빠진다",
+          "제동거리가 항상 짧아진다"
+        ],
+        "a": 3,
+        "ex": "같은 하중에서도 타이어가 눌리는 양이 달라진다. 지정 공기압을 확인한다."
+      },
+      {
+        "n": 48,
+        "q": "운전자가 올라타고 내릴 때 기본 자세는?",
+        "o": [
+          "짐을 양손에 들고 타기",
+          "핸들만 잡고 뛰어내리기",
+          "장비를 향해 손발 세 점으로 지지",
+          "포크를 발판으로 쓰기"
+        ],
+        "a": 3,
+        "ex": "손잡이와 발판을 이용해 세 곳을 지지하면 미끄러질 위험이 줄어든다."
+      },
+      {
+        "n": 49,
+        "q": "좌식 지게차의 안전띠를 매는 주된 목적은?",
+        "o": [
+          "전도 시 운전자가 보호공간 밖으로 튕기는 것을 줄인다",
+          "제동력을 키운다",
+          "차체 전도를 원천 차단한다",
+          "운전석 높이를 자동 조절한다"
+        ],
+        "a": 1,
+        "ex": "안전띠는 운전자의 이탈을 억제한다. 안정 운전도 함께 필요하다."
+      },
+      {
+        "n": 50,
+        "q": "시야가 막힌 창고 교차 통로에 접근 중이다. 적절한 행동은?",
+        "o": [
+          "앞차에 바짝 붙는다",
+          "가속해 빨리 통과한다",
+          "감속하고 경음기로 알린 뒤 안전을 확인한다",
+          "반대 차로로 크게 돈다"
+        ],
+        "a": 3,
+        "ex": "소리로 접근을 알리고 필요하면 멈춰 보행자와 다른 차량을 확인한다."
+      },
+      {
+        "n": 51,
+        "q": "유도자의 신호가 보이지 않게 되었다. 다음 행동은?",
+        "o": [
+          "정지 후 신호를 다시 확인한다",
+          "짐을 흔들어 알린다",
+          "마지막 신호대로 계속 간다",
+          "가속 후 유도자를 찾는다"
+        ],
+        "a": 1,
+        "ex": "신호가 불명확할 때는 작업을 멈추고 의사소통을 회복한다."
+      },
+      {
+        "n": 52,
+        "q": "들어 올린 빈 포크 아래로 작업자가 지나가려 한다. 적절한 대응은?",
+        "o": [
+          "통행을 막고 안전한 우회로를 안내한다",
+          "속보로 통과시킨다",
+          "빈 상태이므로 허용한다",
+          "마스트를 더 올려 준다"
+        ],
+        "a": 1,
+        "ex": "짐이 없어도 상승된 장치가 떨어질 수 있어 아래로 출입하지 않는다."
+      },
+      {
+        "n": 53,
+        "q": "일반 팔레트에 동료를 태워 선반 위 물건을 꺼내 달라는 요청을 받았다. 적절한 판단은?",
+        "o": [
+          "동료가 마스트를 잡으면 된다",
+          "작업에 적합한 고소작업 장비를 사용한다",
+          "빈 팔레트 두 장을 겹친다",
+          "서행 조건으로 허용한다"
+        ],
+        "a": 2,
+        "ex": "일반 팔레트에는 사람의 추락을 방지하는 설비가 없다."
+      },
+      {
+        "n": 54,
+        "q": "트럭 적재함에 진입하기 전 차량이 밀려나는 것을 막는 조치는?",
+        "o": [
+          "트럭 엔진 회전수 증가",
+          "적재함 문만 열기",
+          "제동 및 차량 고정장치 작동 확인",
+          "포크로 트럭을 밀어 두기"
+        ],
+        "a": 3,
+        "ex": "차량이 승강장과 분리되면 지게차가 틈으로 떨어질 수 있다."
+      },
+      {
+        "n": 55,
+        "q": "도크 연결판의 허용하중과 비교해야 하는 값은?",
+        "o": [
+          "운전자 무게만",
+          "지게차와 운전자 및 화물을 포함한 통과 총중량",
+          "화물 무게만",
+          "빈 팔레트 무게만"
+        ],
+        "a": 2,
+        "ex": "연결판은 통과 중 장비 자체와 그 위의 모든 무게를 지탱한다."
+      },
+      {
+        "n": 56,
+        "q": "젖은 바닥에서 제동거리 증가에 대비하는 방법은?",
+        "o": [
+          "앞차를 가까이 따른다",
+          "급선회로 감속한다",
+          "평소보다 늦게 제동한다",
+          "속도를 낮추고 간격을 넓힌다"
+        ],
+        "a": 4,
+        "ex": "노면 마찰력이 줄어들어 멈추는 데 더 긴 거리가 필요할 수 있다."
+      },
+      {
+        "n": 57,
+        "q": "개방형 납축전지 충전 구역에 환기가 필요한 이유는?",
+        "o": [
+          "극판 무게 감소",
+          "전압 자동 조정",
+          "가연성 수소의 축적 방지",
+          "전해액 농도 증가"
+        ],
+        "a": 3,
+        "ex": "충전 중 수소가 생길 수 있으므로 환기하고 불꽃과 화기를 차단한다."
+      },
+      {
+        "n": 58,
+        "q": "축전지 위에 금속 공구를 놓아두면 위험한 이유는?",
+        "o": [
+          "타이어가 마모된다",
+          "단자가 연결되어 단락될 수 있다",
+          "전해액이 얼어붙는다",
+          "증류수가 자동 배출된다"
+        ],
+        "a": 2,
+        "ex": "금속이 양극과 음극을 연결하면 매우 큰 전류와 열이 발생한다."
+      },
+      {
+        "n": 59,
+        "q": "평지에서 작업을 마치고 운전석을 떠날 때 올바른 상태는?",
+        "o": [
+          "포크 상승·후진 기어·동력 차단",
+          "포크 하강·전진 기어·제동 해제",
+          "포크 상승·중립·공회전",
+          "포크 완전 하강·중립·주차제동·동력 차단"
+        ],
+        "a": 4,
+        "ex": "지정된 장소에 세우고 돌출물과 의도치 않은 움직임에 의한 사고를 예방한다."
+      },
+      {
+        "n": 60,
+        "q": "주차 위치를 고를 때 반드시 피해야 하는 곳은?",
+        "o": [
+          "비상구와 소방설비 앞",
+          "차량별로 구획한 주차장 안",
+          "평탄한 전용 주차면",
+          "통행로 밖 지정 구역"
+        ],
+        "a": 1,
+        "ex": "피난과 긴급 대응에 필요한 통로는 항상 확보한다."
+      }
+    ]
+  }
+];
+window.CBT_CONCEPTS = {
+  "period": "종합 연습",
+  "items": [
+    {
+      "id": "fl0",
+      "s": 1,
+      "title": "하중 중심과 전도",
+      "tag": "하중 중심과 전도",
+      "summary": "같은 무게라도 앞차축에서 멀수록 앞으로 기울이는 모멘트가 커진다.",
+      "trap": "뒷바퀴가 들리기 시작할 때 앞바퀴 접지선을 중심으로 기울어진다.",
+      "points": [
+        "길이 방향으로 질량이 고르면 중심은 1,400 mm의 절반이다.",
+        "1,600에 0.5를 곱한다. 실제 적재 가능 여부는 장비 하중표로 판단한다.",
+        "부착물의 무게와 돌출 길이가 잔여 인양 능력에 영향을 준다."
+      ],
+      "keywords": [
+        "하중",
+        "중심",
+        "모멘트",
+        "전도"
+      ]
+    },
+    {
+      "id": "fl1",
+      "s": 1,
+      "title": "조향과 팔레트 진입",
+      "tag": "조향과 팔레트 진입",
+      "summary": "무게중심이 높으면 같은 횡력에도 차체를 기울이는 작용이 커진다.",
+      "trap": "정렬한 뒤 충분히 삽입해야 두 날이 짐을 고르게 받친다.",
+      "points": [
+        "질량과 반경이 같으면 구심력은 속력의 제곱에 비례한다.",
+        "후륜 조향에서는 차체 뒤가 회전 반대쪽으로 크게 쓸고 지나간다.",
+        "삽입구가 허용하는 범위에서 두 지지점이 넓고 대칭이면 좌우 흔들림이 줄어든다."
+      ],
+      "keywords": [
+        "조향",
+        "팔레트",
+        "삽입"
+      ]
+    },
+    {
+      "id": "fl2",
+      "s": 1,
+      "title": "주행과 경사로",
+      "tag": "주행과 경사로",
+      "summary": "포크 끝이 첫 팔레트를 관통해 인접한 화물과 접촉할 수 있다.",
+      "trap": "경사면 횡단이나 선회는 측면 전도 위험을 높인다.",
+      "points": [
+        "낮은 위치는 안정성을 높이고 필요한 만큼 뒤로 기울이면 짐이 앞으로 빠지는 것을 줄인다.",
+        "진행 방향을 직접 확인해야 하며 계속 시야가 막히면 정지하고 유도 지원을 받는다.",
+        "적재물은 오르막 쪽에 둔다. 내려갈 때는 후방을 확인하며 후진한다."
+      ],
+      "keywords": [
+        "경사로",
+        "후진",
+        "시야"
+      ]
+    },
+    {
+      "id": "fl3",
+      "s": 1,
+      "title": "적재와 균형",
+      "tag": "적재와 균형",
+      "summary": "주행과 고상 인양을 분리하면 장애물 충돌과 불안정한 움직임을 줄인다.",
+      "trap": "뒤쪽 중량으로 앞쪽 화물에 반대되는 모멘트를 만든다. 임의로 무게를 추가하면 안 된다.",
+      "points": [
+        "하중이 완전히 옮겨져야 후진할 때 팔레트가 끌려오지 않는다.",
+        "무거운 부분을 차체 가까이 두어 하중 중심 거리를 줄이고 좌우 중심도 맞춘다.",
+        "백레스트는 포크 뒤에서 화물의 후방 이동을 제한한다."
+      ],
+      "keywords": [
+        "선반",
+        "백레스트",
+        "카운터웨이트"
+      ]
+    },
+    {
+      "id": "fl4",
+      "s": 2,
+      "title": "디젤기관과 흡기",
+      "tag": "디젤기관과 흡기",
+      "summary": "공기만 먼저 압축한 뒤 연료를 미립자로 뿌려 자기착화시킨다.",
+      "trap": "예열로 냉간 압축착화에 필요한 온도 확보를 돕는다.",
+      "points": [
+        "배기 터빈과 같은 축의 압축기가 실린더로 더 많은 공기를 보낸다.",
+        "세탄가가 높은 경유일수록 일반적으로 착화 지연이 짧다.",
+        "산소 부족으로 불완전 연소하면 탄소 입자가 늘어난다."
+      ],
+      "keywords": [
+        "디젤",
+        "공기",
+        "착화"
+      ]
+    },
+    {
+      "id": "fl5",
+      "s": 2,
+      "title": "냉각과 시동",
+      "tag": "냉각과 시동",
+      "summary": "저온에서는 큰 순환로를 제한하고 온도가 오르면 열어 냉각한다.",
+      "trap": "직렬에서는 전압이 더해지고 동일한 전지의 Ah 용량은 유지된다.",
+      "points": [
+        "벨트의 동력 전달이 약해지면 펌프 회전이 충분하지 않을 수 있다.",
+        "점도가 높으면 같은 유로에 같은 유량을 보내는 데 더 큰 압력차가 필요하다.",
+        "저항이 작은 단자라도 전류가 크면 전압 손실과 발열이 커진다."
+      ],
+      "keywords": [
+        "냉각수",
+        "시동",
+        "축전지"
+      ]
+    },
+    {
+      "id": "fl6",
+      "s": 2,
+      "title": "전기와 동력전달",
+      "tag": "전기와 동력전달",
+      "summary": "회전자의 자기장이 고정자 권선을 지나며 교류가 발생하고 정류기를 거쳐 직류로 공급된다.",
+      "trap": "압력 변화가 전달되므로 단면적이 큰 피스톤에서는 더 큰 힘을 얻는다.",
+      "points": [
+        "큰 황산납 결정은 충전으로 되돌리기 어려워 유효 용량을 감소시킨다.",
+        "스테이터는 되돌아오는 유체가 펌프 회전을 돕도록 유동 방향을 바꾼다.",
+        "외측 바퀴가 내측보다 더 많이 회전할 수 있게 한다."
+      ],
+      "keywords": [
+        "발전기",
+        "차동",
+        "스테이터"
+      ]
+    },
+    {
+      "id": "fl7",
+      "s": 2,
+      "title": "유압과 유량",
+      "tag": "유압과 유량",
+      "summary": "5 N/mm²에 2,000 mm²를 곱하면 10,000 N이다.",
+      "trap": "묽어진 오일은 부품 사이로 더 쉽게 빠지고 윤활막을 유지하기 어려워진다.",
+      "points": [
+        "속도는 유량을 유효 면적으로 나눈 값이다.",
+        "20에 1,500을 곱한 30,000 cm³는 30 L이다.",
+        "압력이 설정 수준에 도달하면 우회 유로를 열어 최고 압력을 제한한다."
+      ],
+      "keywords": [
+        "피스톤",
+        "압력",
+        "유량"
+      ]
+    },
+    {
+      "id": "fl8",
+      "s": 3,
+      "title": "작업 전 점검",
+      "tag": "작업 전 점검",
+      "summary": "굽힘부는 하중이 집중되는 곳으로 작은 균열도 파단으로 이어질 수 있다.",
+      "trap": "윤활 압력이 부족하면 베어링 등 마찰 부위가 손상될 수 있다.",
+      "points": [
+        "체인의 장력 차이는 불균등한 하중을 만든다. 운행 전 정비가 필요하다.",
+        "고압유는 피부를 관통할 수 있다. 잔압 처리는 정비 절차에 따른다.",
+        "안전한 공간에서 저속으로 제동 반응을 확인한다."
+      ],
+      "keywords": [
+        "균열",
+        "체인",
+        "제동"
+      ]
+    },
+    {
+      "id": "fl9",
+      "s": 3,
+      "title": "운전 중 안전",
+      "tag": "운전 중 안전",
+      "summary": "가압된 냉각계는 압력이 갑자기 떨어지면 끓어넘칠 수 있어 충분히 식혀야 한다.",
+      "trap": "소리로 접근을 알리고 필요하면 멈춰 보행자와 다른 차량을 확인한다.",
+      "points": [
+        "같은 하중에서도 타이어가 눌리는 양이 달라진다. 지정 공기압을 확인한다.",
+        "손잡이와 발판을 이용해 세 곳을 지지하면 미끄러질 위험이 줄어든다.",
+        "안전띠는 운전자의 이탈을 억제한다. 안정 운전도 함께 필요하다."
+      ],
+      "keywords": [
+        "안전띠",
+        "경음기",
+        "타이어"
+      ]
+    },
+    {
+      "id": "fl10",
+      "s": 3,
+      "title": "출입 통제와 하역장",
+      "tag": "출입 통제와 하역장",
+      "summary": "신호가 불명확할 때는 작업을 멈추고 의사소통을 회복한다.",
+      "trap": "연결판은 통과 중 장비 자체와 그 위의 모든 무게를 지탱한다.",
+      "points": [
+        "짐이 없어도 상승된 장치가 떨어질 수 있어 아래로 출입하지 않는다.",
+        "일반 팔레트에는 사람의 추락을 방지하는 설비가 없다.",
+        "차량이 승강장과 분리되면 지게차가 틈으로 떨어질 수 있다."
+      ],
+      "keywords": [
+        "유도",
+        "팔레트",
+        "연결판"
+      ]
+    },
+    {
+      "id": "fl11",
+      "s": 3,
+      "title": "충전과 주차",
+      "tag": "충전과 주차",
+      "summary": "노면 마찰력이 줄어들어 멈추는 데 더 긴 거리가 필요할 수 있다.",
+      "trap": "피난과 긴급 대응에 필요한 통로는 항상 확보한다.",
+      "points": [
+        "충전 중 수소가 생길 수 있으므로 환기하고 불꽃과 화기를 차단한다.",
+        "금속이 양극과 음극을 연결하면 매우 큰 전류와 열이 발생한다.",
+        "지정된 장소에 세우고 돌출물과 의도치 않은 움직임에 의한 사고를 예방한다."
+      ],
+      "keywords": [
+        "충전",
+        "주차",
+        "제동"
+      ]
+    }
+  ]
+};
+
+/* ---------- static data ---------- */
+const SUBJ = {"1":{"name":"주행·화물 취급","short":"주행·화물 취급","tag":"주행·화물 취급","n":20},"2":{"name":"기관·전기·유압","short":"기관·전기·유압","tag":"기관·전기·유압","n":20},"3":{"name":"점검·안전관리","short":"점검·안전관리","tag":"점검·안전관리","n":20}};
+const SUBJS = [1, 2, 3];
+const PASS = 60;   // 평균 합격선
+const MARK = ["", "①", "②", "③", "④"];
+const subjOf = n => n <= 20 ? 1 : n <= 40 ? 2 : 3;
+/* 최신 회차부터 과거순으로 전체 목록을 구성한다 */
+ROUNDS.sort((a, b) => b.id.localeCompare(a.id));
+const Q = {}, ALL = [];
+for (const R of ROUNDS) {
+  R.qids = [];
+  for (const x of R.qs) {
+    const id = R.id + ":" + x.n;
+    const it = Object.assign({}, x, { id, rid: R.id, rlabel: R.label, s: x.s || subjOf(x.n) });
+    Q[id] = it; ALL.push(id); R.qids.push(id);
+  }
+}
+const chipFor = it => SUBJ[it.s].short;
+const fmt = n => n.toLocaleString("ko-KR");
+
+/* ---------- storage ---------- */
+let H = {};        // { roundId: { n: [tries, rights, last, ts] } }
+let MOCK = [];     // [{ ts, sc:[right per subject], tot:[asked per subject], pts:[score per subject], avg, pass, n }]
+const LS = { h: "forklift-quiz-h-v1", m: "forklift-quiz-mock-v1", s: "forklift-quiz-session-v1", t: "forklift-quiz-tab-v1" };
+let lsOK = false;
+try { localStorage.setItem("forklift-quiz-probe", "1"); localStorage.removeItem("forklift-quiz-probe"); lsOK = true; } catch (e) {}
+function lsGet(k) { if (!lsOK) return null; try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function lsSet(k, v) { if (!lsOK) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function lsDel(k) { if (!lsOK) return; try { localStorage.removeItem(k); } catch (e) {} }
+function cleanH(h) {
+  const out = {};
+  if (!h || typeof h !== "object") return out;
+  for (const n of Object.keys(h)) {
+    const v = h[n];
+    if (Array.isArray(v) && v.length >= 3) out[n] = [v[0] | 0, v[1] | 0, v[2] ? 1 : 0, +v[3] || 0];
+  }
+  return out;
+}
+H = {}; { const l = lsGet(LS.h); if (l && typeof l === "object") for (const r of Object.keys(l)) H[r] = cleanH(l[r]); }
+MOCK = Array.isArray(lsGet(LS.m)) ? lsGet(LS.m) : [];
+
+const sync = { mode: lsOK ? "local" : "memory", col: null, unsub: null, loaded: false, dirty: new Set(), timer: 0, inflight: {}, again: {}, retry: {} };
+const els = id => document.getElementById(id);
+function setSave(state) {
+  sync.state = state;
+  const t = {
+    connecting: "기록을 불러오는 중…", db: "계정에 저장됨", wait: "저장 다시 시도 중",
+    local: "이 기기에만 저장", memory: "저장 안 됨", full: "저장 공간 부족"
+  }[state] || "";
+  const sv = els("save"); sv.dataset.s = state; els("saveText").textContent = t;
+}
+function hEntry(id) { const it = Q[id]; const r = H[it.rid]; return r ? r[it.n] : null; }
+function record(id, ok) {
+  const it = Q[id];
+  const r = H[it.rid] || (H[it.rid] = {});
+  const e = r[it.n] || [0, 0, 0, 0];
+  r[it.n] = [e[0] + 1, e[1] + (ok ? 1 : 0), ok ? 1 : 0, Date.now()];
+  markDirty(it.rid);
+}
+function markDirty(docId) {
+  sync.dirty.add(docId);
+  lsSet(LS.h, H); lsSet(LS.m, MOCK);
+  if (sync.mode === "db" && sync.loaded) { clearTimeout(sync.timer); sync.timer = setTimeout(flushAll, 600); }
+}
+function flushAll() { for (const id of Array.from(sync.dirty)) flushOne(id); }
+async function flushOne(id) {
+  if (!sync.col || !sync.loaded) return;
+  if (sync.inflight[id]) { sync.again[id] = true; return; }
+  sync.inflight[id] = true;
+  sync.dirty.delete(id);
+  try {
+    const body = id === "mock" ? { list: MOCK.slice(-30), t: Date.now() } : { h: H[id] || {}, t: Date.now() };
+    await sync.col.doc(id).set(body);
+    sync.retry[id] = 0;
+    setSave("db");
+  } catch (err) {
+    sync.dirty.add(id);
+    const code = err && err.code;
+    const tries = sync.retry[id] || 0;
+    if ((code === "unavailable" || code === "resource_exhausted") && tries < 3) {
+      sync.retry[id] = tries + 1; setSave("wait");
+      setTimeout(() => flushOne(id), 1500 * (tries + 1) + Math.random() * 800);
+    } else { goLocal(code === "quota_exceeded" ? "full" : null); }
+  } finally {
+    delete sync.inflight[id];
+    if (sync.again[id] && sync.mode === "db") { delete sync.again[id]; flushOne(id); }
+  }
+}
+function goLocal(state) {
+  if (sync.unsub) { try { sync.unsub(); } catch (e) {} }
+  sync.unsub = null; sync.col = null;
+  sync.mode = lsOK ? "local" : "memory";
+  lsSet(LS.h, H); lsSet(LS.m, MOCK);
+  setSave(state || sync.mode);
+}
+function onRemote(snap) {
+  const definitive = !(snap.metadata && snap.metadata.fromCache);
+  if (!sync.loaded && !definitive) return;
+  const first = !sync.loaded;
+  const rH = {}; let rM = null;
+  for (const d of snap.docs) {
+    if (!d.exists) continue;
+    const data = d.data() || {};
+    if (d.id === "mock") rM = Array.isArray(data.list) ? data.list : [];
+    else rH[d.id] = cleanH(data.h);
+  }
+  if (first) {
+    // what this device kept before the account answered merges in: newer entry wins
+    const local = H;
+    const merged = {};
+    for (const r of new Set(Object.keys(local).concat(Object.keys(rH)))) {
+      const a = local[r] || {}, b = rH[r] || {};
+      const m = {};
+      let changed = false;
+      for (const n of new Set(Object.keys(a).concat(Object.keys(b)))) {
+        const la = a[n], rb = b[n];
+        if (la && (!rb || la[3] > rb[3])) { m[n] = la; changed = true; } else m[n] = rb;
+      }
+      merged[r] = m;
+      if (changed) sync.dirty.add(r);
+    }
+    H = merged;
+    const remoteM = rM || [];
+    const seen = new Set(remoteM.map(x => x.ts));
+    const extra = MOCK.filter(x => !seen.has(x.ts));
+    MOCK = remoteM.concat(extra).sort((x, y) => x.ts - y.ts).slice(-30);
+    if (extra.length) sync.dirty.add("mock");
+    sync.loaded = true;
+    setSave("db");
+    if (sync.dirty.size) flushAll();
+  } else {
+    for (const r of Object.keys(rH)) if (!sync.dirty.has(r) && !sync.inflight[r]) H[r] = rH[r];
+    if (rM && !sync.dirty.has("mock") && !sync.inflight.mock) MOCK = rM;
+  }
+  lsSet(LS.h, H); lsSet(LS.m, MOCK);
+  if (!els("home").hidden) renderHome();
+}
+async function connect() {
+  const cl = window.claude;
+  if (!cl || typeof cl.use !== "function") { setSave(sync.mode); return; }
+  setSave("connecting");
+  let db = null, user = null, uid = null;
+  try { [db, user] = await Promise.all([cl.use("db"), cl.use("user")]); } catch (e) {}
+  if (db && user) { try { uid = await user.id(); } catch (e) {} }
+  if (!uid) { setSave(sync.mode); return; }
+  try { sync.col = db.collection("data/users/" + uid); } catch (e) { sync.col = null; setSave(sync.mode); return; }
+  sync.mode = "db";
+  const guard = setTimeout(() => { if (!sync.loaded) goLocal(null); }, 10000);
+  try {
+    sync.unsub = sync.col.onSnapshot(s => { clearTimeout(guard); onRemote(s); }, () => { clearTimeout(guard); goLocal(null); });
+  } catch (e) { clearTimeout(guard); goLocal(null); }
+}
+
+/* ---------- stats ---------- */
+function statOf(ids) {
+  let g = 0, r = 0;
+  for (const id of ids) { const e = hEntry(id); if (!e) continue; if (e[2]) g++; else r++; }
+  return { n: ids.length, g, r, left: ids.length - g - r };
+}
+const wrongIds = () => ALL.filter(id => { const e = hEntry(id); return e && !e[2]; });
+const bySubj = (ids, s) => ids.filter(id => Q[id].s === s);
+
+/* ---------- home ---------- */
+let TAB = lsGet(LS.t) || "round";
+function setNav() {
+  const onHome = !els("home").hidden;
+  els("nav-home").setAttribute("aria-current", onHome && TAB !== "wrong" && TAB !== "concept" ? "page" : "false");
+  if (els("nav-concept")) els("nav-concept").setAttribute("aria-current", onHome && TAB === "concept" ? "page" : "false");
+  els("nav-wrong").setAttribute("aria-current", onHome && TAB === "wrong" ? "page" : "false");
+}
+function setTab(t) {
+  TAB = t; lsSet(LS.t, t);
+  for (const k of ["round", "subj", "concept", "mock", "wrong"]) {
+    els("tab-" + k).setAttribute("aria-selected", k === t ? "true" : "false");
+    els("pane-" + k).hidden = k !== t;
+  }
+  setNav();
+}
+function miniBar(st) {
+  const n = st.n || 1;
+  return `<span class="mini" aria-hidden="true"><i class="g" style="width:${st.g / n * 100}%"></i><i class="r" style="width:${st.r / n * 100}%"></i></span>`;
+}
+function statusChip(st) {
+  const done = st.g + st.r;
+  if (!done) return `<span class="chip">안 풂</span>`;
+  if (st.left) return `<span class="chip go">${Math.round(done / st.n * 100)}% 풂</span>`;
+  return `<span class="chip ok">정답 ${Math.round(st.g / done * 100)}%</span>`;
+}
+function unitRow(mainAttrs, no, title, sub, st, side, smallNo) {
+  return `<div class="unit"><button class="unit-main" type="button" ${mainAttrs}><span class="no${smallNo ? " sm" : ""}">${no}</span>` +
+    `<span><span class="t">${title}</span><span class="s">${sub}</span>${st ? miniBar(st) : ""}</span></button>` +
+    `<span class="side">${side}</span></div>`;
+}
+function renderHome() {
+  const all = statOf(ALL), wr = wrongIds();
+  const solved = all.g + all.r;
+  const years = [...new Set(ROUNDS.map(R => R.id.slice(0, 4)))].sort();
+  els("lead").textContent = "해설과 함께 60문항을 연습하거나, 아래에서 연도별 기출문제를 선택하세요.";
+  els("totals").innerHTML =
+    `<div class="stat"><b>${fmt(ALL.length)}</b><span>넣은 문제</span></div>` +
+    `<div class="stat"><b>${fmt(solved)}</b><span>푼 문제${solved ? ` · 정답 ${Math.round(all.g / solved * 100)}%` : ""}</span></div>` +
+    `<div class="stat ng"><b>${fmt(wr.length)}</b><span>남은 오답</span></div>`;
+  els("tab-round").innerHTML = `회차별<small>기출 32회</small>`;
+  els("tab-subj").innerHTML = `영역별<small>3영역</small>`;
+  els("tab-mock").innerHTML = `모의고사<small>60문항</small>`;
+  els("tab-wrong").innerHTML = `오답<small>${fmt(wr.length)}문제</small>`;
+
+  /* 최신 연도·최신 회차 → 과거순으로 표시 */
+  let h = `<p class="pane-note">이곳에서 푸는 문제는 기출 주제를 바탕으로 새로 작성한 연습문제입니다.</p>`;
+  for (const y of years.slice().reverse()) {
+    h += `<p class="part">바로 풀기</p><div class="units">`;
+    for (const R of ROUNDS.filter(x => x.id.startsWith(y)).sort((a, b) => b.id.localeCompare(a.id))) {
+      const st = statOf(R.qids);
+      const rw = R.qids.filter(id => { const e = hEntry(id); return e && !e[2]; });
+      const rowTitle = R.label;
+      const side = (R.restored ? `<span class="chip">복원</span>` : "") + statusChip(st) + (rw.length ? `<button class="chip warn" type="button" data-go="roundWrong" data-r="${R.id}">틀린 ${rw.length} 다시</button>` : "") + `<button class="chip pdf" type="button" data-pdf="q" data-r="${R.id}" title="문제지 PDF 저장 또는 텍스트 복사">문제 PDF</button><button class="chip pdf" type="button" data-pdf="qa" data-r="${R.id}" title="문제+해설 PDF 저장 또는 텍스트 복사">문제+해설 PDF</button>`;
+      h += unitRow(`data-go="round" data-r="${R.id}"`, R.note, rowTitle,
+        `${R.qids.length}문제 · 맞힘 ${st.g} · 틀림 ${st.r}`, st, side, R.note.length > 2);
+    }
+    h += `</div>`;
+  }
+  els("pane-round").innerHTML = h + `<h3 style="margin-top:24px">기출문제 32회 · CBT Korea ↗</h3><p class="pane-note">날짜를 누르면 새 창에서 열립니다. 과거 법령과 출제 범위는 현재와 다를 수 있습니다. 외부 풀이 기록은 이곳에 저장되지 않습니다.</p><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)"><b>2011년</b><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20111009.html">10월 9일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20110731.html">7월 31일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20110417.html">4월 17일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20110213.html">2월 13일</a></div><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)"><b>2010년</b><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20101003.html">10월 3일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20100711.html">7월 11일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20100328.html">3월 28일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20100131.html">1월 31일</a></div><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)"><b>2009년</b><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20090927.html">9월 27일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20090712.html">7월 12일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20090329.html">3월 29일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20090118.html">1월 18일</a></div><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)"><b>2008년</b><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20081005.html">10월 5일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20080713.html">7월 13일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20080330.html">3월 30일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20080203.html">2월 3일</a></div><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)"><b>2007년</b><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20070916.html">9월 16일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20070715.html">7월 15일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20070401.html">4월 1일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20070128.html">1월 28일</a></div><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)"><b>2006년</b><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20061001.html">10월 1일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20060716.html">7월 16일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20060402.html">4월 2일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20060122.html">1월 22일</a></div><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)"><b>2005년</b><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20051002.html">10월 2일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20050717.html">7월 17일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20050403.html">4월 3일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20050130.html">1월 30일</a></div><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)"><b>2004년</b><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20041010.html">10월 10일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20040718.html">7월 18일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20040404.html">4월 4일</a><a class="chip go" style="padding:8px" target="_blank" rel="noopener noreferrer" href="https://cbtkorea.kr/CBT/지게차운전기능사/jg20040201.html">2월 1일</a></div>`;
+
+  // subjects
+  h = `<p class="pane-note">넣은 회차 전체에서 영역별로 풀어요. 줄을 누르면 안 푼 문제부터 전부, '20문제 뽑기'는 무작위 20문제예요.</p><div class="units" style="margin-top:12px">`;
+  for (const s of SUBJS) {
+    const ids = bySubj(ALL, s);
+    const st = statOf(ids);
+    h += unitRow(`data-go="subjAll" data-s="${s}"`, s, SUBJ[s].name, `${fmt(ids.length)}문제 · 맞힘 ${st.g} · 틀림 ${st.r}`, st,
+      `<button class="chip go" type="button" data-go="subjRand" data-s="${s}">20문제 뽑기</button>`);
+  }
+  els("pane-subj").innerHTML = h + `</div>`;
+
+  // mock
+  h = `<div class="card" style="margin-top:12px"><h3>실전 모의고사</h3><p class="s">60문항 · 60분 · 영역당 20문항</p>` +
+    `<p>연습문제 60개를 섞어서 출제합니다. 36개 이상 맞히면 합격입니다.</p>` +
+    `<div class="key" data-k="뽑을 수 있는 문제">${mockPoolSizes()}</div>` +
+    `<div class="actions"><button class="btn" type="button" data-go="mock">모의고사 시작</button></div></div>`;
+  if (MOCK.length) {
+    h += `<p class="part">지난 결과</p><ul class="rlist" style="margin:0">` +
+      MOCK.slice().reverse().slice(0, 10).map(m => {
+        const d = new Date(m.ts);
+        const day = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+        const pts = m.pts || m.sc.map((g, k) => m.tot && m.tot[k] ? Math.round(g / m.tot[k] * 100) : 0);
+        const per = pts.map((p, k) => `${SUBJ[k + 1].tag} ${p}`).join(" · ");
+        return `<li><span class="${m.pass ? "mark-ok" : "mark-ng"}">${m.pass ? "○" : "✕"}</span><span>평균 <b class="num">${(+m.avg).toFixed(1)}</b>점 <span class="s num">${day} · ${per}</span></span><span class="chip ${m.pass ? "ok" : "warn"}">${m.pass ? "합격" : "불합격"}</span></li>`;
+      }).join("") + `</ul>`;
+  }
+  els("pane-mock").innerHTML = h;
+
+  // wrong
+  if (!wr.length) h = `<div class="empty">지금 틀린 채로 남은 문제가 없어요. 문제를 풀다 틀리면 여기 모여요.</div>`;
+  else {
+    h = `<p class="pane-note">마지막으로 풀었을 때 틀린 문제만 모았어요. 다시 맞히면 여기서 빠져요.</p><div class="units" style="margin-top:12px">`;
+    h += unitRow(`data-go="wrongAll"`, "✕", "틀린 문제 전부", `${fmt(wr.length)}문제`, null, `<span class="chip warn">${fmt(wr.length)}</span>`);
+    for (const s of SUBJS) {
+      const ids = bySubj(wr, s);
+      if (!ids.length) continue;
+      h += unitRow(`data-go="wrongSubj" data-s="${s}"`, s, SUBJ[s].name, `${ids.length}문제`, null, `<span class="chip warn">${ids.length}</span>`);
+    }
+    h += `</div>`;
+    h += `<div class="review" style="margin-top:18px"><h2>틀린 문제 바로 보기 (${wr.length})</h2>` +
+      wr.slice().reverse().slice(0, 50).map(id => {
+        const it = Q[id];
+        return `<details><summary><span class="n">${it.rlabel} ${it.n}번</span>${it.q}</summary><div class="body">` + (it.fig ? `<div class="fig">${it.fig}</div>` : "") +
+          `<p class="ans">정답 ${MARK[it.a]} ${it.o[it.a - 1]}</p>` +
+          `<p class="exp">${it.ex}</p>` +
+          `<div class="ai-row"><button class="btn-ai" type="button" data-ai="${id}" data-mine="0">✨ Gemini에게 물어보기</button></div>` +
+          `</div></details>`;
+      }).join("") + `</div>`;
+  }
+  els("pane-wrong").innerHTML = h;
+
+  renderConceptPane();
+
+  // resume banner
+  const ss = lsGet(LS.s);
+  if (ss && ss.list && ss.list.length && ss.list.every(id => Q[id])) {
+    els("resume").hidden = false;
+    const done = Object.keys(ss.ans || {}).length;
+    els("resumeText").textContent = `${ss.title} · ${ss.list.length}문제 중 ${done}문제 풀었어요.`;
+  } else els("resume").hidden = true;
+
+  els("foot").innerHTML = '<span>외부 기출은 CBT Korea 제공 · 해설과 오답 기록은 자체 연습문제에 적용됩니다.</span><a href="https://www.q-net.or.kr/crf005.do?id=crf00503&amp;jmCd=7875" target="_blank" rel="noopener">큐넷 종목 정보 ↗</a>';
+}
+function mockPoolSizes() {
+  const ok = ALL.filter(id => !Q[id].out);
+  return SUBJS.map(s => `${s}영역 ${fmt(bySubj(ok, s).length)}`).join(" · ");
+}
+
+/* ---------- sessions ---------- */
+let S = null;   // { kind, title, crumb, list, i, ans:{id:choice}, deadline, done }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function roundTitle(R) {
+  if (!R) return "";
+  const n = (R.note || "").trim();
+  return n && !String(R.label || "").includes(n) ? `${R.label} ${n}` : String(R.label || "");
+}
+function startSession(kind, crumb, title, list, i) {
+  if (!list.length) return;
+  S = { kind, crumb, title, list, i: i || 0, ans: {}, deadline: kind === "mock" ? Date.now() + 60 * 60000 : 0, done: false };
+  saveSession(); showPlay();
+}
+function saveSession() { if (S && !S.done) lsSet(LS.s, S); else lsDel(LS.s); }
+function firstUnsolved(ids) { const i = ids.findIndex(id => !hEntry(id)); return i < 0 ? 0 : i; }
+function onGo(btn) {
+  const go = btn.dataset.go;
+  if (go === "round") { const R = ROUNDS.find(x => x.id === btn.dataset.r); startSession("practice", "회차별", roundTitle(R), R.qids.slice(), firstUnsolved(R.qids)); }
+  else if (go === "roundWrong") { const R = ROUNDS.find(x => x.id === btn.dataset.r); startSession("practice", "회차별 · 틀린 문제", roundTitle(R), R.qids.filter(id => { const e = hEntry(id); return e && !e[2]; })); }
+  else if (go === "subjRand") { const s = +btn.dataset.s; startSession("practice", "영역별 · 무작위 20문제", SUBJ[s].short, shuffle(bySubj(ALL, s)).slice(0, 20)); }
+  else if (go === "subjAll") { const s = +btn.dataset.s; const ids = bySubj(ALL, s); startSession("practice", "영역별 · 전부", SUBJ[s].short, ids, firstUnsolved(ids)); }
+  else if (go === "wrongAll") startSession("practice", "오답 노트", "틀린 문제 다시", wrongIds());
+  else if (go === "wrongSubj") { const s = +btn.dataset.s; startSession("practice", "오답 노트", SUBJ[s].short, bySubj(wrongIds(), s)); }
+  else if (go === "mock") startSession("mock", "모의고사 · 60문항 60분", "실전 모의고사", buildMock());
+}
+function buildMock() {
+  const ok = ALL.filter(id => !Q[id].out);
+  const out = [];
+  for (const s of SUBJS) out.push(...shuffle(bySubj(ok, s)).slice(0, SUBJ[s].n));
+  return out;
+}
+
+/* ---------- play ---------- */
+let timerId = 0;
+let lastAns = {};
+function showPlay() {
+  els("home").hidden = true; els("result").hidden = true; els("play").hidden = false;
+  setNav();
+  els("grid").hidden = true; els("gridBtn").setAttribute("aria-expanded", "false");
+  els("confirm").hidden = true;
+  els("pcrumb").textContent = S.crumb || (S.kind === "mock" ? "모의고사" : "풀기");
+  els("ptitle").textContent = S.title;
+  clearInterval(timerId);
+  if (S.kind === "mock") { els("timer").hidden = false; tick(); timerId = setInterval(tick, 1000); }
+  else els("timer").hidden = true;
+  renderQ(); window.scrollTo(0, 0);
+}
+function tick() {
+  if (!S || S.kind !== "mock") return;
+  const left = Math.max(0, S.deadline - Date.now());
+  const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+  const t = els("timer");
+  t.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  t.classList.toggle("low", left < 10 * 60000);
+  if (left <= 0) { clearInterval(timerId); finishMock(); }
+}
+function renderQ() {
+  const id = S.list[S.i], it = Q[id];
+  const answered = S.ans[id] != null;
+  const reveal = S.kind === "practice" && answered;
+  els("pcount").textContent = `${S.i + 1} / ${S.list.length}` + (S.kind === "mock" ? ` · 푼 문제 ${Object.keys(S.ans).length}` : "");
+  els("pfill").style.width = ((S.i + 1) / S.list.length * 100) + "%";
+  let meta = `<span>${it.rlabel} · ${it.n}번</span><span class="chip">${chipFor(it)}</span>`;
+  if (it.r != null && S.kind === "practice") meta += `<span class="chip${it.r < 50 ? " warn" : ""}">정답률 ${it.r}%</span>`;
+  if (it.rev) meta += `<span class="chip go">${it.rev}</span>`;
+  if (it.out) meta += `<span class="chip out">출제 제외</span>`;
+  els("qmeta").innerHTML = meta;
+  els("qtext").innerHTML = it.q;
+  const fg = els("qfig");
+  if (it.fig) { fg.innerHTML = it.fig; fg.hidden = false; } else { fg.innerHTML = ""; fg.hidden = true; }
+  let oh = "";
+  it.o.forEach((o, k) => {
+    const c = k + 1;
+    let cls = "opt";
+    if (reveal) {
+      if (c === it.a) cls += " right";
+      else if (c === S.ans[id]) cls += " wrong";
+      else cls += " dim";
+    } else if (S.ans[id] === c) cls += " picked";
+    oh += `<li><button class="${cls}" type="button" data-c="${c}" aria-pressed="${S.ans[id] === c}"${reveal ? " disabled" : ""}><span class="m" aria-hidden="true">${MARK[c]}</span><span class="tx">${o}</span><span class="sr">${reveal && c === it.a ? " (정답)" : ""}</span></button></li>`;
+  });
+  els("opts").innerHTML = oh;
+  const ex = els("explain");
+  if (reveal) {
+    const ok = S.ans[id] === it.a;
+    ex.className = "verdict " + (ok ? "ok" : "ng");
+    ex.innerHTML = `<div class="v">${ok ? "맞았어요" : "틀렸어요"}</div>` +
+      `<p class="ans">정답 ${MARK[it.a]} ${it.o[it.a - 1]}</p><p class="exp">${it.ex}</p>` +
+      `<p class="src">${it.rlabel} ${it.n}번${it.r != null ? ` · 정답률 ${it.r}%` : ""}</p><div class="ai-row"><button class="btn-ai${ok ? " subtle" : ""}" type="button" data-ai="${id}" data-mine="${S.ans[id]}">✨ ${ok ? "이 문제 Gemini에게 더 물어보기" : "틀린 문제 Gemini에게 물어보기"}</button></div>`;
+    ex.hidden = false;
+  } else ex.hidden = true;
+  els("prev").disabled = S.i === 0;
+  const last = S.i === S.list.length - 1;
+  els("next").textContent = S.kind === "mock" ? (last ? "제출" : "다음") : (last ? (answered ? "결과 보기" : "건너뛰고 끝") : (answered ? "다음" : "건너뛰기"));
+  if (!els("grid").hidden) renderGrid();
+}
+function choose(c) {
+  const id = S.list[S.i], it = Q[id];
+  if (S.kind === "practice") {
+    if (S.ans[id] != null) return;
+    S.ans[id] = c;
+    record(id, c === it.a);
+  } else {
+    S.ans[id] = S.ans[id] === c ? undefined : c;
+    if (S.ans[id] === undefined) delete S.ans[id];
+  }
+  saveSession(); renderQ();
+  if (S.kind === "practice") els("explain").scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function go(d) {
+  const j = S.i + d;
+  if (j < 0) return;
+  if (j >= S.list.length) { if (S.kind === "mock") askSubmit(); else finishPractice(); return; }
+  S.i = j; saveSession(); renderQ(); window.scrollTo(0, 0);
+}
+function renderGrid() {
+  let h = "";
+  S.list.forEach((id, k) => {
+    let cls = "dot";
+    const a = S.ans[id];
+    if (a != null) cls += S.kind === "practice" ? (a === Q[id].a ? " ok" : " ng") : " done";
+    h += `<button class="${cls}" type="button" data-k="${k}" aria-current="${k === S.i}" aria-label="${k + 1}번${a != null ? " 풀었음" : ""}">${k + 1}</button>`;
+  });
+  els("grid").innerHTML = h;
+}
+function askSubmit() {
+  const left = S.list.length - Object.keys(S.ans).length;
+  els("confirmText").textContent = left ? `아직 안 푼 문제가 ${left}개 있어요. 안 푼 문제는 틀린 것으로 채점해요.` : "모두 풀었어요. 제출할까요?";
+  els("confirm").hidden = false;
+  els("confirm").scrollIntoView({ block: "center", behavior: "smooth" });
+}
+function quit() {
+  clearInterval(timerId);
+  if (S && S.kind === "practice" && Object.keys(S.ans).length) { finishPractice(); return; }
+  saveSession();
+  S = null; showHome();
+}
+function leave(tab) {
+  // the top bar: step out of a session without ending it, so 이어서 풀기 can pick it up
+  if (S && !els("play").hidden) { clearInterval(timerId); saveSession(); S = null; }
+  if (tab) TAB = tab;
+  showHome();
+}
+function showHome() {
+  els("play").hidden = true; if (window.CBTCalc) window.CBTCalc.close(); els("result").hidden = true; els("home").hidden = false;
+  setTab(TAB);
+  renderHome(); window.scrollTo(0, 0);
+}
+
+/* ---------- results ---------- */
+function finishPractice() {
+  clearInterval(timerId);
+  lastAns = Object.assign({}, S.ans);
+  const ids = S.list.filter(id => S.ans[id] != null);
+  const wrong = ids.filter(id => S.ans[id] !== Q[id].a);
+  const g = ids.length - wrong.length;
+  const title = S.title, crumb = S.crumb;
+  S.done = true; saveSession(); S = null;
+  const pct = ids.length ? Math.round(g / ids.length * 100) : 0;
+  let h = `<p class="crumb">${crumb} · ${title}</p><h1>${ids.length}문제 중 ${g}개 맞혔어요</h1>` +
+    `<div class="score"><b>${pct}</b><span>% · 틀린 문제는 오답 노트에 모여요</span></div><div class="meter good"><i style="width:${pct}%"></i></div><ul class="rlist">`;
+  for (const s of SUBJS) {
+    const x = ids.filter(id => Q[id].s === s);
+    if (!x.length) continue;
+    const gg = x.filter(id => lastAns[id] === Q[id].a).length;
+    h += `<li><span class="${gg === x.length ? "mark-ok" : "mark-ng"}">${s}</span><span>${SUBJ[s].name}</span><span class="num">${gg} / ${x.length}</span></li>`;
+  }
+  h += `</ul>` + reviewHTML(wrong, lastAns) +
+    `<div class="actions">` + (wrong.length ? `<button class="btn" id="againWrong" type="button">틀린 ${wrong.length}문제 다시</button>` : "") + `<button class="btn quiet" id="toHome" type="button">처음 화면</button></div>`;
+  showResult(h);
+  if (wrong.length) els("againWrong").onclick = () => startSession("practice", "오답 노트", title + " · 틀린 문제", wrong);
+}
+function reviewHTML(ids, ans) {
+  if (!ids.length) return "";
+  return `<div class="review"><h2>틀린 문제 해설</h2>` + ids.map(id => {
+    const it = Q[id];
+    const mine = ans[id];
+    return `<details><summary><span class="n">${it.n}번</span>${it.q}</summary><div class="body">` + (it.fig ? `<div class="fig">${it.fig}</div>` : "") +
+      `<p class="ans">정답 ${MARK[it.a]} ${it.o[it.a - 1]}</p>` +
+      `<p class="mine">${mine ? `내 답 ${MARK[mine]} ${it.o[mine - 1]}` : "안 풀었어요"}</p>` +
+      `<p class="exp">${it.ex}</p><p class="src">${it.rlabel} ${it.n}번</p><div class="ai-row"><button class="btn-ai" type="button" data-ai="${id}" data-mine="${mine || 0}">✨ Gemini에게 물어보기</button></div></div></details>`;
+  }).join("") + `</div>`;
+}
+function finishMock() {
+  clearInterval(timerId);
+  if (!S || S.done) return;
+  const ans = S.ans;
+  const sc = [], tot = [], pts = [];
+  for (const s of SUBJS) {
+    const x = S.list.filter(id => Q[id].s === s);
+    const gg = x.filter(id => ans[id] === Q[id].a).length;
+    const p = x.length ? Math.round(gg / x.length * 100) : 0;
+    sc.push(gg); tot.push(x.length); pts.push(p);
+  }
+  for (const id of S.list) if (ans[id] != null) record(id, ans[id] === Q[id].a);
+  const avg = sc.reduce((a,b) => a+b,0) * 100 / S.list.length;
+  const pass = avg >= PASS;
+  MOCK.push({ ts: Date.now(), sc, tot, pts, avg: Math.round(avg * 10) / 10, pass, n: S.list.length });
+  MOCK = MOCK.slice(-30);
+  markDirty("mock");
+  const wrong = S.list.filter(id => ans[id] !== Q[id].a);
+  lastAns = Object.assign({}, ans);
+  const list = S.list.slice();
+  S.done = true; saveSession(); S = null;
+  const g = sc.reduce((a, b) => a + b, 0);
+  let h = `<p class="crumb">실전 모의고사 · ${list.length}문항</p><h1>${pass ? "합격했어요" : "아직 합격선 아래예요"}</h1>` +
+    `<div class="score"><b>${avg.toFixed(1)}</b><span>점</span><span class="chip ${pass ? "ok" : "warn"}">${pass ? "합격" : "불합격"}</span></div>` +
+    `<p class="lead">${list.length}문제 중 ${g}문제 맞혔어요. ${pass ? "60점 이상으로 합격했어요." : "합격까지 " + (36-g) + "문제 남았어요."}</p><ul class="rlist">`;
+  SUBJS.forEach((s, k) => {
+    h += `<li><span class="${pts[k] >= PASS ? "mark-ok" : "mark-ng"}">${s}</span><span>${SUBJ[s].name}</span><span class="num">${pts[k]}점 <span class="s">(${sc[k]}/${tot[k]})</span></span></li>`;
+  });
+  h += `</ul>` + reviewHTML(wrong, ans) +
+    `<div class="actions">` + (wrong.length ? `<button class="btn" id="againWrong" type="button">틀린 ${wrong.length}문제 다시</button>` : "") + `<button class="btn quiet" id="toHome" type="button">처음 화면</button></div>`;
+  showResult(h);
+  if (wrong.length) els("againWrong").onclick = () => startSession("practice", "오답 노트", "모의고사 틀린 문제", wrong);
+}
+function showResult(h) {
+  els("play").hidden = true; if (window.CBTCalc) window.CBTCalc.close(); els("home").hidden = true;
+  const r = els("result"); r.hidden = false; r.innerHTML = h;
+  setNav();
+  els("toHome").onclick = showHome;
+  window.scrollTo(0, 0);
+}
+
+
+/* ---------- AI 질문 모달 (Gemini 직접 튜터 + 웹 AI 연동) ---------- */
+let aiTarget = null;
+let aiHistory = [];
+const AI_KEY_LS = "gas-gemini-api-key-v1";
+const _aiCertName = () => "지게차운전기능사";
+
+/* ---------- Gemini 답변 표시: 간단한 마크다운 + 수식 기호 변환 ---------- */
+const TEX_SYM = {
+  rightarrow: "→", to: "→", longrightarrow: "⟶", leftarrow: "←", gets: "←", Rightarrow: "⇒", Leftarrow: "⇐",
+  leftrightarrow: "↔", Leftrightarrow: "⇔", Longrightarrow: "⟹", uparrow: "↑", downarrow: "↓", mapsto: "↦",
+  times: "×", div: "÷", cdot: "·", pm: "±", mp: "∓", le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠",
+  approx: "≈", simeq: "≃", sim: "~", equiv: "≡", propto: "∝", infty: "∞", circ: "°", degree: "°", prime: "′",
+  in: "∈", notin: "∉", subset: "⊂", cup: "∪", cap: "∩", forall: "∀", exists: "∃", neg: "¬", land: "∧", lor: "∨",
+  therefore: "∴", because: "∵", sum: "Σ", prod: "Π", int: "∫", oint: "∮", partial: "∂", nabla: "∇",
+  angle: "∠", perp: "⊥", parallel: "∥", triangle: "△", square: "□", checkmark: "✓", star: "★", bullet: "•",
+  ldots: "…", cdots: "⋯", dots: "…", quad: " ", qquad: "  ", log: " log ", ln: " ln ", sin: " sin ", cos: " cos ", tan: " tan ",
+  alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε", zeta: "ζ", eta: "η", theta: "θ",
+  kappa: "κ", lambda: "λ", mu: "μ", nu: "ν", xi: "ξ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", phi: "φ",
+  varphi: "φ", chi: "χ", psi: "ψ", omega: "ω", Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Pi: "Π",
+  Sigma: "Σ", Phi: "Φ", Psi: "Ψ", Omega: "Ω"
+};
+function texToHtml(t) {
+  let s = escHtml(t).trim();
+  for (let k = 0; k < 3; k++) s = s.replace(/\\(?:text|mathrm|mathbf|textbf|mathit|textit|operatorname|boldsymbol|mbox)\s*\{([^{}]*)\}/g, "$1");
+  s = s.replace(/\\(?:displaystyle|left|right|bigg|Bigg|big|Big)(?![A-Za-z])/g, "");
+  const wrap = x => (/^[\w.°%′]+$/.test(x.trim()) ? x.trim() : "(" + x.trim() + ")");
+  for (let k = 0; k < 3; k++) s = s.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (m, a, b) => wrap(a) + "/" + wrap(b));
+  s = s.replace(/\\sqrt\s*\{([^{}]*)\}/g, (m, a) => "√" + wrap(a));
+  s = s.replace(/\^\s*\{?\s*\\circ\s*\}?/g, "°");
+  s = s.replace(/\\([A-Za-z]+)/g, (m, n) => (Object.prototype.hasOwnProperty.call(TEX_SYM, n) ? TEX_SYM[n] : n));
+  s = s.replace(/\\[,;:! ]/g, " ").replace(/\\([%#_{}$|]|&amp;)/g, "$1");
+  s = s.replace(/\^\{([^{}]*)\}/g, "<sup>$1</sup>").replace(/\^(-?[0-9A-Za-z+′])/g, "<sup>$1</sup>");
+  s = s.replace(/_\{([^{}]*)\}/g, "<sub>$1</sub>").replace(/_([0-9A-Za-z])/g, "<sub>$1</sub>");
+  return s.replace(/[{}]/g, "").replace(/ {2,}/g, " ").trim();
+}
+function renderMdLite(src) {
+  const math = [];
+  const keep = html => "\u0000" + (math.push(html) - 1) + "\u0000";
+  let s = String(src || "").replace(/\r\n?/g, "\n");
+  s = s.replace(/\$\$([\s\S]+?)\$\$/g, (m, t) => keep('<span style="display:block;text-align:center;margin:4px 0">' + texToHtml(t) + "</span>"))
+    .replace(/\\\[([\s\S]+?)\\\]/g, (m, t) => keep('<span style="display:block;text-align:center;margin:4px 0">' + texToHtml(t) + "</span>"))
+    .replace(/\\\(([\s\S]+?)\\\)/g, (m, t) => keep(texToHtml(t)))
+    .replace(/\$([^$\n]{1,300}?)\$/g, (m, t) => keep(texToHtml(t)))
+    .replace(/\\(rightarrow|leftarrow|Rightarrow|Leftarrow|leftrightarrow|times|div|cdot|pm|le|leq|ge|geq|neq|approx|therefore|because|infty|degree)(?![A-Za-z])/g, (m, n) => TEX_SYM[n]);
+  const inline = t => t
+    .replace(/`([^`\n]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*\n]+?)\*\*/g, "<b>$1</b>")
+    .replace(/__([^_\n]+?)__/g, "<b>$1</b>")
+    .replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)\*(?![*\w])/g, "$1<i>$2</i>")
+    .replace(/~~([^~\n]+)~~/g, "<s>$1</s>");
+  const cell = 'style="border:1px solid var(--line);padding:4px 6px;vertical-align:top;text-align:left"';
+  const isSep = r => /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/.test(r);
+  const cells = r => r.replace(/^\||\|$/g, "").split("|").map(c => inline(c.trim()));
+  let html = "", list = null, table = null;
+  const flushList = () => {
+    if (!list) return;
+    html += `<${list.type} style="margin:4px 0 6px;padding-left:20px">` + list.items.map(x => `<li style="margin:2px 0">${x}</li>`).join("") + `</${list.type}>`;
+    list = null;
+  };
+  const flushTable = () => {
+    if (!table) return;
+    const head = table.length > 1 && isSep(table[1]) ? cells(table[0]) : null;
+    const body = (head ? table.slice(2) : table).filter(r => !isSep(r));
+    html += '<div style="overflow-x:auto;margin:6px 0"><table style="border-collapse:collapse;font-size:13px;width:100%">' +
+      (head ? "<tr>" + head.map(c => `<th ${cell}>${c}</th>`).join("") + "</tr>" : "") +
+      body.map(r => "<tr>" + cells(r).map(c => `<td ${cell}>${c}</td>`).join("") + "</tr>").join("") + "</table></div>";
+    table = null;
+  };
+  for (const raw of escHtml(s).split("\n")) {
+    const line = raw.replace(/\s+$/, "");
+    let m;
+    if (/^\s*\|.*\|$/.test(line)) { flushList(); (table = table || []).push(line.trim()); continue; }
+    flushTable();
+    if ((m = line.match(/^\s*(#{1,6})\s+(.*)$/))) {
+      flushList();
+      html += `<div style="font-weight:700;font-size:${m[1].length <= 2 ? 16 : 15}px;margin:10px 0 4px">${inline(m[2].replace(/\s*#+$/, ""))}</div>`;
+      continue;
+    }
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { flushList(); html += '<hr style="border:0;border-top:1px solid var(--line);margin:8px 0">'; continue; }
+    if ((m = line.match(/^\s*[*\-•+]\s+(.*)$/))) {
+      if (!list || list.type !== "ul") { flushList(); list = { type: "ul", items: [] }; }
+      list.items.push(inline(m[1]));
+      continue;
+    }
+    if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) {
+      if (!list || list.type !== "ol") { flushList(); list = { type: "ol", items: [] }; }
+      list.items.push(inline(m[1]));
+      continue;
+    }
+    flushList();
+    if ((m = line.match(/^\s*&gt;\s?(.*)$/))) { html += `<div style="border-left:3px solid var(--line);padding-left:8px;margin:4px 0">${inline(m[1])}</div>`; continue; }
+    html += line.trim() ? `<div>${inline(line)}</div>` : '<div style="height:6px"></div>';
+  }
+  flushList();
+  flushTable();
+  return html.replace(/\u0000(\d+)\u0000/g, (m, i) => math[+i]);
+}
+function getQuestionImageParts(it) {
+  const parts = [];
+  const raw = (it.q || "") + " " + (it.fig || "") + " " + (it.o || []).join(" ") + " " + (it.ex || "");
+  const seen = new Set();
+  let m;
+  const reData = /data:(image\/[a-zA-Z0-9+.-]+);base64,([A-Za-z0-9+/=]+)/g;
+  while ((m = reData.exec(raw))) {
+    const sig = m[2].slice(0, 48);
+    if (seen.has(sig)) continue;
+    seen.add(sig);
+    parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
+  }
+  return parts;
+}
+function buildAIPrompt(it, mine, extra) {
+  const optsTxt = it.o.map((o, i) => `${MARK[i + 1]} ${htmlToPlain(o)}`).join("\n");
+  const mineLine = mine && mine >= 1 && mine <= 4 ? `내가 고른 답: ${MARK[mine]} ${htmlToPlain(it.o[mine - 1])}` : "내가 고른 답: (오답 복습 중)";
+  const subjTxt = typeof chipFor === "function" ? chipFor(it) : (SUBJ[it.s] ? SUBJ[it.s].short : `${it.s}영역`);
+  return [
+    `[${_aiCertName()} 필기 연습 질문]`,
+    `출제: ${it.rlabel} · ${it.n}번 · ${subjTxt}`,
+    ``,
+    `문제: ${htmlToPlain(it.q)}`,
+    optsTxt,
+    ``,
+    mineLine,
+    `정답: ${MARK[it.a]} ${htmlToPlain(it.o[it.a - 1])}`,
+    `기본 해설: ${htmlToPlain(it.ex)}`,
+    ``,
+    extra ? `추가 질문: ${extra}` : `왜 내가 고른 보기가 틀리고 정답이 맞는지, 관련 핵심 공식·법령 수치와 시험에 자주 나오는 암기 포인트를 알기 쉽게 설명해 줘.`
+  ].join("\n");
+}
+function appendAiMsg(cls, htmlContent) {
+  const d = document.createElement("div");
+  d.className = "ai-msg " + cls;
+  d.innerHTML = htmlContent;
+  els("aiChat").appendChild(d);
+  els("aiChat").scrollTop = els("aiChat").scrollHeight;
+  return d;
+}
+function refreshKeyUI() {
+  const k = lsGet(AI_KEY_LS) || "";
+  els("aiApiKey").value = k;
+  els("aiKeyStatus").textContent = k ? "Gemini 연결됨 ✓" : "Gemini API 키";
+}
+function openAIModal(qid, mine) {
+  const it = Q[qid];
+  if (!it) return;
+  aiTarget = { kind: "q", it, mine: +mine || 0 };
+  aiHistory = [];
+  const subjTxt = typeof chipFor === "function" ? chipFor(it) : "";
+  els("aiMeta").textContent = `${_aiCertName()} · ${it.rlabel} ${it.n}번${subjTxt ? " · " + subjTxt : ""}`;
+  els("aiExtra").value = "";
+  els("aiPrompt").value = buildAIPrompt(it, aiTarget.mine, "");
+  els("aiToast").textContent = "";
+  els("aiChat").innerHTML = "";
+  refreshKeyUI();
+  els("aiModal").hidden = false;
+  if (lsGet(AI_KEY_LS)) {
+    askGeminiNow("");
+  } else {
+    appendAiMsg("bot", "위 칸에 무료 <b>Gemini API 키</b>를 한 번만 저장하면 앱 안에서 바로 그림·수식까지 인식해 답변해 드려요. (키를 한 번 저장하면 다른 자격증 CBT 사이트에서도 그대로 쓸 수 있어요!)<br>키 없이 쓰시려면 아래 <b>프롬프트 복사</b> 후 Gemini/Claude/ChatGPT에 붙여넣기 하시면 됩니다.");
+    els("aiExtra").focus();
+  }
+}
+function closeAIModal() { els("aiModal").hidden = true; }
+async function copyText(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; }
+  catch (e) {
+    const ta = els("aiPrompt"); ta.select();
+    try { document.execCommand("copy"); return true; } catch (e2) { return false; }
+  }
+}
+async function askGeminiNow(customText) {
+  if (!aiTarget) return;
+  const apiKey = (els("aiApiKey").value || lsGet(AI_KEY_LS) || "").trim();
+  if (!apiKey) {
+    els("aiToast").textContent = "먼저 Gemini API 키를 입력하거나 프롬프트 복사를 이용해 주세요.";
+    els("aiApiKey").focus();
+    return;
+  }
+  lsSet(AI_KEY_LS, apiKey);
+  refreshKeyUI();
+  const isFirst = aiHistory.length === 0;
+  let userParts = [];
+  if (isFirst) {
+    const prompt = aiTarget.kind === "concept"
+      ? buildConceptAIPrompt(aiTarget.concept, customText)
+      : buildAIPrompt(aiTarget.it, aiTarget.mine, customText);
+    els("aiPrompt").value = prompt;
+    userParts.push({ text: `당신은 친절하고 정확한 한국 ${_aiCertName()} 자격증 전문 강사입니다. 핵심 공식·법령 수치·오답 함정·암기 포인트를 간결하고 이해하기 쉽게 한국어로 설명해 주세요. 답변은 제목(##)·글머리표(-)·굵게(**) 정도의 간단한 마크다운으로 쓰고, 수식은 LaTeX($…$) 대신 →, ×, ÷, ², √, ≤ 같은 일반 기호로 써 주세요.\n\n` + prompt });
+    if (aiTarget.kind === "q") userParts.push(...getQuestionImageParts(aiTarget.it));
+    appendAiMsg("user", escHtml(customText || (aiTarget.kind === "concept" ? "이 핵심 개념을 쉽게 풀어서 설명해 줘" : "이 문제를 쉽게 설명해 줘")));
+  } else {
+    if (!customText) return;
+    userParts.push({ text: customText });
+    appendAiMsg("user", escHtml(customText));
+  }
+  aiHistory.push({ role: "user", parts: userParts });
+  els("aiExtra").value = "";
+  els("aiSend").disabled = true;
+  const loadingEl = appendAiMsg("bot", "Gemini가 해설을 작성하는 중…");
+  try {
+    let reply = "";
+    if (window.CBTTools && typeof window.CBTTools.callGemini === "function") {
+      const out = await window.CBTTools.callGemini(apiKey, aiHistory);
+      reply = out.reply;
+    } else {
+      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({ contents: aiHistory })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error && data.error.message ? data.error.message : `HTTP ${res.status}`);
+      reply = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts)
+        ? data.candidates[0].content.parts.map(p => p.text || "").join("\n").trim()
+        : "답변을 불러오지 못했어요.";
+    }
+    aiHistory.push({ role: "model", parts: [{ text: reply }] });
+    loadingEl.innerHTML = renderMdLite(reply);
+  } catch (err) {
+    aiHistory.pop();
+    loadingEl.className = "ai-msg err";
+    loadingEl.textContent = "오류: " + (err && err.message ? err.message : "요청 실패") + " ";
+    if (window.CBTTools && typeof window.CBTTools.openApiGuide === "function") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ct-api-link";
+      btn.style.marginTop = "6px";
+      btn.textContent = "📖 오류 해결 안내 열기";
+      btn.onclick = () => window.CBTTools.openApiGuide((err && err.tab) || "trouble");
+      loadingEl.appendChild(document.createElement("br"));
+      loadingEl.appendChild(btn);
+    }
+  } finally {
+    els("aiSend").disabled = false;
+    els("aiChat").scrollTop = els("aiChat").scrollHeight;
+  }
+}
+
+els("aiSaveKey").onclick = () => {
+  const k = els("aiApiKey").value.trim();
+  if (k) { lsSet(AI_KEY_LS, k); els("aiToast").textContent = "API 키를 저장했어요! 바로 질문할 수 있어요."; }
+  else { lsDel(AI_KEY_LS); els("aiToast").textContent = "API 키를 지웠어요."; }
+  refreshKeyUI();
+};
+els("aiSend").onclick = () => askGeminiNow(els("aiExtra").value.trim());
+els("aiExtra").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); askGeminiNow(els("aiExtra").value.trim()); }
+});
+els("aiExtra").addEventListener("input", () => {
+  if (!aiTarget) return;
+  els("aiPrompt").value = aiTarget.kind === "concept"
+    ? buildConceptAIPrompt(aiTarget.concept, els("aiExtra").value.trim())
+    : buildAIPrompt(aiTarget.it, aiTarget.mine, els("aiExtra").value.trim());
+});
+els("aiClose").onclick = closeAIModal;
+els("aiModal").addEventListener("click", e => { if (e.target === els("aiModal")) closeAIModal(); });
+els("aiCopy").onclick = async () => {
+  const ok = await copyText(els("aiPrompt").value);
+  els("aiToast").textContent = ok ? "복사 완료! AI 채팅창에 붙여넣기 하세요." : "위 텍스트를 직접 복사해 주세요.";
+};
+els("aiGemini").onclick = async () => {
+  await copyText(els("aiPrompt").value);
+  els("aiToast").textContent = "복사 완료! 열린 Gemini 창에 붙여넣기(Ctrl+V) 하세요.";
+  window.open("https://gemini.google.com/app", "_blank", "noopener");
+};
+els("aiClaude").onclick = async () => {
+  const t = els("aiPrompt").value;
+  await copyText(t);
+  els("aiToast").textContent = "복사 완료! Claude로 이동합니다.";
+  window.open("https://claude.ai/new?q=" + encodeURIComponent(t.slice(0, 1800)), "_blank", "noopener");
+};
+els("aiChatGPT").onclick = async () => {
+  const t = els("aiPrompt").value;
+  await copyText(t);
+  els("aiToast").textContent = "복사 완료! ChatGPT로 이동합니다.";
+  window.open("https://chatgpt.com/?q=" + encodeURIComponent(t.slice(0, 1800)), "_blank", "noopener");
+};
+
+/* ---------- wiring ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.pdf) { openPrintSheet(b.dataset.r, b.dataset.pdf); return; }
+  if (b.dataset.ai) { openAIModal(b.dataset.ai, b.dataset.mine); return; }
+  if (b.dataset.aiConcept) { openAIConcept(b.dataset.aiConcept); return; }
+  if (b.dataset.conceptQuiz) { startConceptQuiz(b.dataset.conceptQuiz); return; }
+  if (b.dataset.conceptDone) { toggleConceptDone(b.dataset.conceptDone); return; }
+  if (b.dataset.go) { onGo(b); return; }
+  if (b.classList.contains("opt") && !b.disabled) { choose(+b.dataset.c); return; }
+  if (b.classList.contains("dot")) { S.i = +b.dataset.k; saveSession(); renderQ(); window.scrollTo(0, 0); return; }
+});
+for (const k of ["round", "subj", "concept", "mock", "wrong"]) els("tab-" + k).onclick = () => setTab(k);
+document.querySelector(".steps").addEventListener("keydown", e => {
+  const order = ["round", "subj", "concept", "mock", "wrong"];
+  const i = order.indexOf(TAB);
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    const j = (i + (e.key === "ArrowRight" ? 1 : 4)) % 5;
+    setTab(order[j]); els("tab-" + order[j]).focus(); e.preventDefault();
+  }
+});
+els("brand").onclick = () => leave(null);
+els("nav-home").onclick = () => leave((TAB === "wrong" || TAB === "concept") ? "round" : null);
+if (els("nav-concept")) els("nav-concept").onclick = () => leave("concept");
+els("nav-wrong").onclick = () => leave("wrong");
+els("prev").onclick = () => go(-1);
+els("next").onclick = () => {
+  if (S.kind === "mock" && S.i === S.list.length - 1) { askSubmit(); return; }
+  go(1);
+};
+els("gridBtn").onclick = () => {
+  const g = els("grid"); g.hidden = !g.hidden;
+  els("gridBtn").setAttribute("aria-expanded", g.hidden ? "false" : "true");
+  if (!g.hidden) { renderGrid(); g.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+};
+els("quit").onclick = quit;
+els("confirmYes").onclick = () => { els("confirm").hidden = true; finishMock(); };
+els("confirmNo").onclick = () => { els("confirm").hidden = true; };
+els("resumeGo").onclick = () => {
+  const ss = lsGet(LS.s);
+  if (!ss) return;
+  S = ss;
+  if (S.kind === "mock" && S.deadline <= Date.now()) { finishMock(); return; }
+  lastAns = {};
+  showPlay();
+};
+els("resumeDrop").onclick = () => { lsDel(LS.s); renderHome(); };
+document.addEventListener("keydown", e => {
+  if ((els("aiModal") && !els("aiModal").hidden) || (els("calcPanel") && !els("calcPanel").hidden) || (document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) return;
+  if (els("play").hidden || !S || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (/^[1-4]$/.test(e.key)) { choose(+e.key); e.preventDefault(); }
+  else if (e.key === "ArrowRight" || e.key === "Enter") {
+    if (e.key === "Enter" && document.activeElement && document.activeElement.tagName === "BUTTON") return;
+    els("next").click(); e.preventDefault();
+  }
+  else if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
+});
+/* ---------- HTML 이스케이프 헬퍼 ---------- */
+function escHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/* ---------- 다른 자격증 분야 이동 ---------- */
+const CBT_HUB_URL = "https://pasaeng1592-lang.github.io/cbt-hub/";
+const CUR_SITE_ID = "forklift";
+const DEFAULT_GROUPS = [
+  { id: "hrdk", name: "국가기술자격", desc: "한국산업인력공단 (큐넷) 필기 기출 · 복원" },
+  { id: "etc", name: "기타 · AI 자격증", desc: "민간 · 공인 IT/AI 자격증 (비 산업인력공단)" }
+];
+const DEFAULT_SITES = [{"id":"mech","group":"hrdk","name":"기계","title":"기계 자격증 통합 기출 풀기","sub":"일반기계기사(4영역) · 기계설계산업기사(3영역) · 전산응용기계제도","count":"5,260문항","questions":5260,"url":"https://pasaeng1592-lang.github.io/mechanical-engineer-quiz/"},{"id":"elec","group":"hrdk","name":"전기","title":"전기 자격증 통합 기출 풀기","sub":"전기기능장 · 전기기사(2003~2026) · 전기산업기사 · 전기기능사","count":"12,700문항","questions":12700,"url":"https://pasaeng1592-lang.github.io/electric-cbt/"},{"id":"gas","group":"hrdk","name":"가스","title":"가스 자격증 통합 기출 풀기","sub":"가스기사(2027 4영역) · 가스산업기사(2027 3영역) · 가스기능사","count":"8,680문항","questions":8680,"url":"https://pasaeng1592-lang.github.io/gas-cbt/"},{"id":"hazmat","group":"hrdk","name":"위험물","title":"지게차운전기능사 기출 풀기","sub":"2011~2026년 공개 기출·CBT 복원 45회차 · 물리·화학 · 화재예방·소화 · 위험물 성상·취급","count":"2,698문항","questions":2698,"url":"https://pasaeng1592-lang.github.io/hazmat-cbt/"},{"id":"weld","group":"hrdk","name":"용접","title":"용접 자격증 통합 기출 풀기","sub":"용접기사(2010~2021) · 피복아크용접기능사(2012~2026) · CO2용접기능사(2012~2016)","count":"5,677문항","questions":5677,"url":"https://pasaeng1592-lang.github.io/welding-cbt/"},{"id":"safety","group":"hrdk","name":"산업안전","title":"산업안전기사 기출 풀기","sub":"2010~2026년 공개 기출·CBT 복원 49회차 · 2027 5영역 개편 기준","count":"5,805문항","questions":5805,"url":"https://pasaeng1592-lang.github.io/safety-cbt/"},{"id":"forklift","group":"hrdk","name":"지게차","title":"지게차운전기능사 기출 풀기","sub":"2004~2011년 기출 32회 외부 링크 · 해설 포함 자체 연습 60문항","count":"60문항","questions":60,"url":"https://pasaeng1592-lang.github.io/cbt-hub/forklift-cbt/"},{"id":"aice","group":"etc","name":"AICE","title":"AICE Associate 기출 · 실전 코딩 실습","sub":"공식 회귀·분류 + 실전 모의 2종 (KT AI 활용능력 · 파이썬 실기)","count":"56문항","questions":56,"url":"https://pasaeng1592-lang.github.io/aice-associate/"}];
+
+function syncFieldBarVisibility() {
+  const fb = els("fieldbar");
+  if (!fb) return;
+  fb.hidden = !els("play").hidden;
+  if (fb.hidden) {
+    els("fieldMenu").hidden = true;
+    els("fieldBtn").setAttribute("aria-expanded", "false");
+  }
+}
+
+function renderFieldBar(sites, hubUrl, groups) {
+  const list = Array.isArray(sites) && sites.length ? sites : DEFAULT_SITES;
+  const gList = Array.isArray(groups) && groups.length ? groups : DEFAULT_GROUPS;
+  const cur = list.find(x => x.id === CUR_SITE_ID) || { id: CUR_SITE_ID, group: "hrdk", name: "지게차" };
+  const curGroup = cur.group || "hrdk";
+  const btn = els("fieldBtn"), links = els("fieldLinks"), menu = els("fieldMenu");
+  if (!btn || !links || !menu) return;
+  btn.textContent = cur.name;
+
+  /* 같은 그룹(국가기술자격)을 먼저 표시하고, 별도 자격증 그룹은 구분선 뒤에 표시 */
+  const orderedGroups = [
+    ...gList.filter(g => g.id === curGroup),
+    ...gList.filter(g => g.id !== curGroup)
+  ];
+  let linkParts = [];
+  for (const g of orderedGroups) {
+    const items = list.filter(x => (x.group || "hrdk") === g.id && x.id !== CUR_SITE_ID);
+    if (!items.length) continue;
+    if (linkParts.length) linkParts.push(`<span class="field-div" aria-hidden="true"></span>`);
+    if (g.id !== curGroup) {
+      const shortTag = g.id === "hrdk" ? "국가기술" : "별도·AI";
+      linkParts.push(`<span class="field-tag">${escHtml(shortTag)}</span>`);
+    }
+    for (const x of items) {
+      const cls = g.id === "hrdk" ? "field-link" : "field-link etc";
+      linkParts.push(`<a class="${cls}" href="${escHtml(x.url)}" title="${escHtml(x.sub || x.name)}">${escHtml(x.name)}</a>`);
+    }
+  }
+  linkParts.push(`<a class="field-link hub" href="${escHtml(hubUrl || CBT_HUB_URL)}">전체 목록</a>`);
+  links.innerHTML = linkParts.join("");
+
+  /* 펼침 메뉴는 산업인력공단 자격증과 별도 자격증을 그룹별로 구분 표시 */
+  menu.innerHTML = gList.map(g => {
+    const items = list.filter(x => (x.group || "hrdk") === g.id);
+    if (!items.length) return "";
+    const cards = items.map(x => {
+      const isCur = x.id === CUR_SITE_ID;
+      const label = x.title ? x.title.replace(/ 통합 기출 풀기| 기출 · 실전 코딩 실습/g, "") : (x.name + " 자격증");
+      return `<a class="field-card" href="${escHtml(x.url)}"${isCur ? ' aria-current="true"' : ""}>` +
+        `<b><span>${escHtml(label)}</span><span class="chip${isCur ? " go" : ""}">${isCur ? "현재" : escHtml(x.count || "이동")}</span></b>` +
+        `<small>${escHtml(x.sub || "")}</small></a>`;
+    }).join("");
+    return `<div class="field-group"><p class="field-ghead"><b>${escHtml(g.name)}</b><span>${escHtml(g.desc || "")}</span></p><div class="field-grid">${cards}</div></div>`;
+  }).join("");
+}
+
+els("fieldBtn").onclick = () => {
+  const m = els("fieldMenu");
+  m.hidden = !m.hidden;
+  els("fieldBtn").setAttribute("aria-expanded", String(!m.hidden));
+};
+els("fieldbar").addEventListener("click", e => {
+  const a = e.target.closest("a");
+  if (!a) return;
+  if (a.getAttribute("aria-current") === "true") {
+    e.preventDefault();
+    els("fieldMenu").hidden = true;
+    els("fieldBtn").setAttribute("aria-expanded", "false");
+    return;
+  }
+  if (S && !els("play").hidden) saveSession();
+});
+document.addEventListener("click", e => {
+  if (!els("fieldMenu").hidden && !e.target.closest("#fieldbar")) {
+    els("fieldMenu").hidden = true;
+    els("fieldBtn").setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !els("fieldMenu").hidden) {
+    els("fieldMenu").hidden = true;
+    els("fieldBtn").setAttribute("aria-expanded", "false");
+  }
+});
+
+const _origShowHome = showHome, _origShowPlay = showPlay, _origShowResult = showResult;
+showHome = function () { _origShowHome(); syncFieldBarVisibility(); };
+showPlay = function () { _origShowPlay(); syncFieldBarVisibility(); };
+showResult = function (h) { _origShowResult(h); syncFieldBarVisibility(); };
+
+renderFieldBar(DEFAULT_SITES, CBT_HUB_URL, DEFAULT_GROUPS);
+fetch(CBT_HUB_URL + "certs.json", { cache: "no-cache" })
+  .then(r => r.ok ? r.json() : null)
+  .then(d => { if (d && Array.isArray(d.certs) && d.certs.length) renderFieldBar(d.certs, d.hubUrl || CBT_HUB_URL, d.groups); })
+  .catch(() => {});
+
+/* ---------- 색상 반전 (라이트/다크 모드) 및 회차별 PDF 출력·텍스트 복사 ---------- */
+const THEME_LS = "cbt-theme-v1";
+function isDarkNow() {
+  const t = document.documentElement.dataset.theme;
+  if (t === "dark") return true;
+  if (t === "light") return false;
+  return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function syncThemeBtn() {
+  const b = els("themeBtn");
+  if (!b) return;
+  const d = isDarkNow();
+  b.textContent = d ? "☀ 라이트" : "☾ 다크";
+  b.setAttribute("aria-pressed", String(d));
+}
+function applySavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_LS);
+    if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+  syncThemeBtn();
+}
+els("themeBtn").onclick = () => {
+  const next = isDarkNow() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem(THEME_LS, next); } catch (e) {}
+  syncThemeBtn();
+};
+applySavedTheme();
+
+/* ---------- 일괄 기출 다운로드 및 시험지 미리보기 ---------- */
+let _printCtx = null, _savedDocTitle = "";
+const _certTitle = () => (typeof CERT !== "undefined" && CERT && CERT.name) ? CERT.name : '지게차운전기능사';
+const _renderMathHtml = s => (typeof M === "function") ? M(s) : String(s || "");
+function htmlToPlain(htmlStr) {
+  const d = document.createElement("div");
+  d.innerHTML = String(htmlStr || "")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<img\b[^>]*>/gi, " [그림] ")
+    .replace(/<svg[\s\S]*?<\/svg>/gi, " [도식] ");
+  return (d.textContent || "").replace(/\u00a0/g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+function getBulkRounds(scope) {
+  const sorted = ROUNDS.slice().sort((a, b) => b.id.localeCompare(a.id));
+  if (scope === "5y") {
+    const top5Years = [...new Set(sorted.map(r => r.id.slice(0, 4)))].slice(0, 5);
+    const ySet = new Set(top5Years);
+    return sorted.filter(r => ySet.has(r.id.slice(0, 4)));
+  }
+  return sorted;
+}
+function describeRoundSpan(list) {
+  if (!list.length) return "0회차 · 0문항";
+  const years = [...new Set(list.map(r => r.id.slice(0, 4)))].sort();
+  const ySpan = years[0] === years[years.length - 1] ? `${years[0]}년` : `${years[0]}~${years[years.length - 1]}년`;
+  const qTot = list.reduce((a, r) => a + r.qids.length, 0);
+  return `${ySpan} · ${list.length}회차 · ${fmt(qTot)}문항`;
+}
+function buildRoundsPlainText(rounds, scopeTitle, mode) {
+  const cname = _certTitle();
+  const totalQ = rounds.reduce((a, r) => a + r.qids.length, 0);
+  const out = [
+    `${cname} · ${scopeTitle} (${mode === "qa" ? "문제+해설" : "문제지"})`,
+    `총 ${rounds.length}회차 ${totalQ.toLocaleString("ko-KR")}문항 · 제작 이동현 (pasaeng1592@gmail.com)`,
+    "========================================",
+    ""
+  ];
+  for (const R of rounds) {
+    out.push(`### ${roundTitle(R)} · ${R.qids.length}문항 ###`);
+    let lastSubj = -1;
+    for (const id of R.qids) {
+      const it = Q[id];
+      if (it.s !== lastSubj) {
+        lastSubj = it.s;
+        out.push(`[${SUBJ[it.s] ? SUBJ[it.s].name : it.s + "영역"}]`);
+      }
+      out.push(`${it.n}. ${htmlToPlain(_renderMathHtml(it.q))}${it.fig ? " [그림]" : ""}`);
+      it.o.forEach((o, k) => {
+        out.push(`  ${MARK[k + 1]} ${htmlToPlain(_renderMathHtml(o))}`);
+      });
+      if (mode === "qa") {
+        out.push(`  ▶ 정답: ${MARK[it.a]}`);
+        out.push(`  ▶ 해설: ${htmlToPlain(_renderMathHtml(it.ex))}`);
+      }
+      out.push("");
+    }
+    if (mode === "q") {
+      out.push(`[${R.label} 빠른 정답표]`);
+      out.push(R.qids.map(id => `${Q[id].n}:${MARK[Q[id].a]}`).join("  "));
+      out.push("");
+    }
+  }
+  return out.join("\n");
+}
+function buildRoundPlainText(R, mode) {
+  return buildRoundsPlainText([R], roundTitle(R), mode);
+}
+function downloadBlobFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
+}
+function absolutizeImgSrc(htmlStr) {
+  return String(htmlStr || "").replace(/\bsrc=(["'])(?!data:|https?:|blob:)([^"']+)\1/gi, (_, q, rel) => {
+    try { return `src=${q}${new URL(rel, location.href).href}${q}`; }
+    catch (e) { return `src=${q}${rel}${q}`; }
+  });
+}
+function buildStandalonePrintHtml(paperHtml, docTitle) {
+  return `<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${escHtml(docTitle)}</title>\n<style>` +
+    `body{margin:0;padding:18px 14px;background:#f4f6f8;color:#111827;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65}` +
+    `.top-bar{max-width:960px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}` +
+    `.top-bar button{background:#0e6a8c;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}` +
+    `.print-paper{max-width:960px;margin:0 auto;background:#fff;border:1px solid #d0d7de;border-radius:12px;padding:24px 26px;font-size:14px}` +
+    `.ps-head{border-bottom:2px solid #111827;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}` +
+    `.ps-head h2{margin:0;font-size:21px}.ps-head p{margin:2px 0 0;font-size:12.5px;color:#4b5563}` +
+    `.ps-cols{column-count:2;column-gap:22px;column-rule:1px solid #e5e7eb}` +
+    `.ps-round-head{column-span:all;font-weight:700;font-size:16px;border-bottom:2px solid #0e6a8c;padding:8px 0 4px;margin:20px 0 8px}` +
+    `.ps-round-head:first-child{margin-top:0}` +
+    `.ps-subj{column-span:all;font-weight:700;font-size:13.5px;color:#0e6a8c;background:#f1f5f9;border-left:4px solid #0e6a8c;padding:4px 10px;margin:12px 0 8px;border-radius:4px}` +
+    `.ps-q{break-inside:avoid;page-break-inside:avoid;margin:0 0 12px;padding-bottom:9px;border-bottom:1px dashed #e5e7eb}` +
+    `.ps-qt{font-weight:600;margin:0 0 5px}.ps-qt .ps-n{font-weight:700;color:#0e6a8c;margin-right:4px}` +
+    `.ps-opts{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:13px}.ps-opts li.ok{font-weight:700;color:#166534}` +
+    `.ps-exp{margin-top:6px;padding:6px 9px;background:#f8fafc;border-left:3px solid #0e6a8c;font-size:12.5px}` +
+    `.fig{margin:6px 0;padding:8px;border:1px solid #d1d5db;border-radius:6px;text-align:center;overflow-x:auto}.fig svg{max-width:100%;height:auto}` +
+    `.qimg{max-width:100%;height:auto;vertical-align:middle;background:#fff}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.3}.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}` +
+    `.ps-ans-sheet{break-before:page;page-break-before:always;margin-top:20px;padding-top:14px;border-top:2px solid #111827}` +
+    `.ps-ans-round{margin-top:12px}.ps-ans-round h4{margin:0 0 6px;font-size:13px;color:#0e6a8c}` +
+    `.ps-ans-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:5px;font-size:12px}` +
+    `.ps-ans-grid span{border:1px solid #d1d5db;border-radius:4px;padding:3px 5px;text-align:center}` +
+    `@media (max-width:720px){.ps-cols{column-count:1}}` +
+    `@media print{@page{size:A4;margin:14mm 12mm}body{padding:0;background:#fff}.top-bar{display:none}.print-paper{max-width:none;border:0;padding:0;font-size:10.5pt}.ps-cols{column-count:2;column-gap:18px}.ps-round-head:not(:first-child){break-before:page;page-break-before:always;margin-top:0}}` +
+    `</style>\n</head>\n<body>\n<div class="top-bar"><span>인쇄 창에서 "PDF로 저장"을 선택하세요.</span><button type="button" onclick="window.print()">🖨️ PDF 저장 / 인쇄</button></div>\n<div class="print-paper">${absolutizeImgSrc(paperHtml)}</div>\n</body>\n</html>`;
+}
+function openPrintRounds(rounds, scopeTitle, mode, reopenFn) {
+  if (!rounds || !rounds.length) return;
+  mode = mode === "qa" ? "qa" : "q";
+  const cname = _certTitle();
+  const totalQ = rounds.reduce((a, r) => a + r.qids.length, 0);
+  const multi = rounds.length > 1;
+  _printCtx = { rounds, scopeTitle, mode };
+  if (!_savedDocTitle) _savedDocTitle = document.title;
+  const fileBase = `${cname}_${scopeTitle}_${mode === "qa" ? "문제해설" : "문제지"}`.replace(/\s+/g, "_");
+  document.title = fileBase;
+
+  const parts = [];
+  for (const R of rounds) {
+    if (multi) {
+      parts.push(`<div class="ps-round-head">${escHtml(roundTitle(R))} · ${R.qids.length}문항</div>`);
+    }
+    let lastSubj = -1;
+    for (const id of R.qids) {
+      const it = Q[id];
+      if (it.s !== lastSubj) {
+        lastSubj = it.s;
+        parts.push(`<div class="ps-subj">${escHtml(SUBJ[it.s] ? SUBJ[it.s].name : it.s + "영역")}</div>`);
+      }
+      const figHtml = it.fig ? `<div class="fig">${it.fig}</div>` : "";
+      const optsHtml = it.o.map((o, k) => {
+        const c = k + 1;
+        const okCls = (mode === "qa" && c === it.a) ? ' class="ok"' : "";
+        return `<li${okCls}>${MARK[c]} ${_renderMathHtml(o)}</li>`;
+      }).join("");
+      const expHtml = mode === "qa"
+        ? `<div class="ps-exp"><b>정답 ${MARK[it.a]}</b> · ${_renderMathHtml(it.ex)}</div>`
+        : "";
+      parts.push(`<article class="ps-q"><p class="ps-qt"><span class="ps-n">${it.n}.</span>${_renderMathHtml(it.q)}</p>${figHtml}<ol class="ps-opts">${optsHtml}</ol>${expHtml}</article>`);
+    }
+  }
+  let ansSheet = "";
+  if (mode === "q") {
+    const ansBlocks = rounds.map(R =>
+      `<div class="ps-ans-round">${multi ? `<h4>${escHtml(roundTitle(R))}</h4>` : ""}<div class="ps-ans-grid">${R.qids.map(id => `<span>${Q[id].n}. ${MARK[Q[id].a]}</span>`).join("")}</div></div>`
+    ).join("");
+    ansSheet = `<section class="ps-ans-sheet"><h3>빠른 정답표 · ${escHtml(scopeTitle)}</h3>${ansBlocks}</section>`;
+  }
+
+  const paperInner =
+    `<header class="ps-head"><div><h2>${escHtml(cname)} · ${escHtml(scopeTitle)}</h2><p>${mode === "qa" ? "문제 + 해설지" : "문제지 (하단 빠른 정답표 포함)"} · ${multi ? `${rounds.length}회차 ` : ""}총 ${fmt(totalQ)}문항</p></div><p>제작 · 이동현 · pasaeng1592@gmail.com</p></header>` +
+    `<div class="ps-cols">${parts.join("")}</div>${ansSheet}`;
+
+  const bulkHint = totalQ > 1500
+    ? ` <span style="color:var(--accent)">대용량(${fmt(totalQ)}문항)이므로 PDF 인쇄 대화상자 준비에 수 초가 걸릴 수 있습니다. 빠른 저장은 'TXT 파일' 또는 'HTML 시험지'를 이용하세요.</span>`
+    : "";
+
+  const sh = els("printSheet");
+  sh.innerHTML =
+    `<div class="print-bar">` +
+      `<span class="pb-title">${escHtml(cname)} · ${escHtml(scopeTitle)} (${mode === "qa" ? "문제+해설" : "문제지"})</span>` +
+      `<button class="btn quiet" id="psToggleMode" type="button">${mode === "qa" ? "문제만으로 보기" : "문제+해설로 보기"}</button>` +
+      `<button class="btn" id="psPrintBtn" type="button">🖨️ PDF 저장 / 인쇄</button>` +
+      `<button class="btn quiet" id="psSaveTxtBtn" type="button">💾 TXT 파일 저장</button>` +
+      `<button class="btn quiet" id="psSaveHtmlBtn" type="button">💾 HTML 시험지 저장</button>` +
+      `<button class="btn ghost" id="psCopyBtn" type="button">📋 텍스트 복사</button>` +
+      `<button class="btn quiet" id="psCloseBtn" type="button">✕ 닫기</button>` +
+      `<span class="pb-toast" id="psToast" aria-live="polite"></span>` +
+      `<p class="pb-note">인쇄 창에서 대상(프린터)을 <b>"PDF로 저장"</b>으로 선택하면 A4 2단 시험지 PDF로 저장됩니다.${bulkHint}</p>` +
+    `</div>` +
+    `<div class="print-paper">${paperInner}</div>`;
+
+  els("psToggleMode").onclick = () => reopenFn(mode === "qa" ? "q" : "qa");
+  els("psPrintBtn").onclick = () => window.print();
+  els("psSaveTxtBtn").onclick = () => {
+    const txt = buildRoundsPlainText(rounds, scopeTitle, mode);
+    downloadBlobFile(fileBase + ".txt", "\ufeff" + txt, "text/plain;charset=utf-8");
+    els("psToast").textContent = "TXT 저장 시작!";
+  };
+  els("psSaveHtmlBtn").onclick = () => {
+    const doc = buildStandalonePrintHtml(paperInner, fileBase);
+    downloadBlobFile(fileBase + ".html", "\ufeff" + doc, "text/html;charset=utf-8");
+    els("psToast").textContent = "HTML 시험지 저장 시작!";
+  };
+  els("psCopyBtn").onclick = async () => {
+    const txt = buildRoundsPlainText(rounds, scopeTitle, mode);
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; }
+    catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch (e2) {}
+      ta.remove();
+    }
+    els("psToast").textContent = ok ? "복사 완료!" : "복사 실패";
+  };
+  els("psCloseBtn").onclick = closePrintSheet;
+  sh.hidden = false;
+  document.body.classList.add("printing-open");
+  sh.scrollTop = 0;
+}
+function openPrintSheet(rid, mode) {
+  const R = ROUNDS.find(x => x.id === rid);
+  if (!R) return;
+  openPrintRounds([R], roundTitle(R), mode, m => openPrintSheet(rid, m));
+}
+function closePrintSheet() {
+  const sh = els("printSheet");
+  if (!sh || sh.hidden) return;
+  sh.hidden = true;
+  document.body.classList.remove("printing-open");
+  if (_savedDocTitle) { document.title = _savedDocTitle; _savedDocTitle = ""; }
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && els("printSheet") && !els("printSheet").hidden) closePrintSheet();
+  if (e.key === "Escape" && els("aiModal") && !els("aiModal").hidden) closeAIModal();
+});
+
+
+/* ---------- 연습문제 핵심개념서 (암기 체크 · 기출 연계 · AI 질문 · PDF 인쇄) ---------- */
+let C_SUBJ = "all";
+let C_ONLY_UNLEARNED = false;
+let C_QUERY = "";
+
+function getConceptPack() {
+  return window.CBT_CONCEPTS || { period: '', items: [] };
+}
+function getConceptDoneSet() {
+  const arr = lsGet("cbt-concept-done-forklift");
+  return new Set(Array.isArray(arr) ? arr : []);
+}
+function saveConceptDoneSet(setObj) {
+  lsSet("cbt-concept-done-forklift", [...setObj]);
+}
+function toggleConceptDone(cid) {
+  const st = getConceptDoneSet();
+  if (st.has(cid)) st.delete(cid);
+  else st.add(cid);
+  saveConceptDoneSet(st);
+  renderConceptPane();
+}
+function isSectionalSubjMode() {
+  const ids = Object.keys(SUBJ).map(Number).sort((a,b)=>a-b);
+  return !true && ids.some(s => SUBJ[s] && /구간/.test(SUBJ[s].name));
+}
+function getConceptFilterGroups(items) {
+  if (isSectionalSubjMode()) {
+    const tags = [...new Set(items.map(it => it.tag))];
+    return tags.map(t => ({ key: "tag:" + t, label: t }));
+  }
+  const ids = Object.keys(SUBJ).map(Number).sort((a,b)=>a-b);
+  return ids.filter(s => items.some(it => it.s === s)).map(s => ({ key: "s:" + s, label: SUBJ[s] ? SUBJ[s].short : s + "영역" }));
+}
+function getConceptRelatedIds(item) {
+  const r5 = ROUNDS;
+  const kws = (item.keywords || []).map(k => String(k).toLowerCase()).filter(Boolean);
+  if (!kws.length) return [];
+  const scored = [];
+  for (const R of r5) {
+    for (const id of (R.qids || [])) {
+      const it = Q[id];
+      if (!it || it.out) continue;
+      const plain = htmlToPlain((it.q || "") + " " + (it.o || []).join(" ") + " " + (it.ex || "")).toLowerCase();
+      let hits = 0;
+      for (const kw of kws) {
+        if (plain.includes(kw)) hits++;
+      }
+      if (!hits) continue;
+      const sameSubj = (!isSectionalSubjMode() && it.s === item.s) ? 10 : 0;
+      const e = hEntry(id);
+      const wrongBonus = (e && !e[2]) ? 5 : (!e ? 2 : 0);
+      scored.push({ id, score: hits * 3 + sameSubj + wrongBonus });
+    }
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return scored.map(x => x.id);
+}
+function startConceptQuiz(cid) {
+  const pack = getConceptPack();
+  const item = (pack.items || []).find(x => x.id === cid);
+  if (!item) return;
+  const ids = getConceptRelatedIds(item);
+  if (!ids.length) {
+    alert("해당 개념과 일치하는 종합 연습 문항을 찾지 못했어요.");
+    return;
+  }
+  const pick = ids.slice(0, 30);
+  startSession("practice", `필기 핵심개념 · ${item.tag}`, item.title, pick, 0);
+}
+function buildConceptAIPrompt(item, extra) {
+  const cname = "지게차운전기능사";
+  const sname = SUBJ[item.s] ? SUBJ[item.s].name : `${item.s}영역`;
+  const pts = (item.points || []).map((p, i) => `${i + 1}. ${htmlToPlain(p)}`).join("\n");
+  return [
+    `[${cname} 필기 핵심개념 질문]`,
+    `영역: ${sname} · ${item.tag} (${item.freq || "핵심"})`,
+    `주제: ${item.title}`,
+    ``,
+    `[핵심 요약]`,
+    item.summary || "",
+    ``,
+    `[정리 포인트]`,
+    pts,
+    ``,
+    `[자주 틀리는 함정]`,
+    item.trap || "",
+    ``,
+    extra ? `추가 질문: ${extra}` : `이 개념이 최근 기출에서 어떤 보기·함정으로 자주 나오는지, 쉽게 외우는 암기법과 예시 문제 1개를 만들어 쉽게 설명해 줘.`
+  ].join("\n");
+}
+function openAIConcept(cid) {
+  const pack = getConceptPack();
+  const item = (pack.items || []).find(x => x.id === cid);
+  if (!item) return;
+  aiTarget = { kind: "concept", concept: item };
+  aiHistory = [];
+  els("aiMeta").textContent = `${"지게차운전기능사"} · 필기 핵심개념 · ${item.title}`;
+  els("aiExtra").value = "";
+  els("aiPrompt").value = buildConceptAIPrompt(item, "");
+  els("aiToast").textContent = "";
+  els("aiChat").innerHTML = "";
+  if (typeof refreshKeyUI === "function") refreshKeyUI();
+  els("aiModal").hidden = false;
+  if (lsGet(AI_KEY_LS)) {
+    askGeminiNow("");
+  } else {
+    appendAiMsg("bot", "위 칸에 무료 <b>Gemini API 키</b>를 저장하면 이 개념에 대한 암기법·예상문제까지 바로 물어볼 수 있어요.<br>키가 없다면 아래 <b>프롬프트 복사</b> 후 Gemini/Claude/ChatGPT에 붙여넣어 보세요.");
+    els("aiExtra").focus();
+  }
+}
+function renderConceptPane() {
+  const pane = els("pane-concept");
+  if (!pane) return;
+  const pack = getConceptPack();
+  const items = pack.items || [];
+  const tabBtn = els("tab-concept");
+  if (tabBtn) tabBtn.innerHTML = `개념서<small>${items.length}개</small>`;
+  if (!items.length) {
+    pane.innerHTML = `<div class="empty">이 종목의 핵심개념서 데이터를 불러오지 못했습니다.</div>`;
+    return;
+  }
+
+  const doneSet = getConceptDoneSet();
+  const doneCount = items.filter(it => doneSet.has(it.id)).length;
+  const pct = Math.round((doneCount / items.length) * 100);
+  const fGroups = getConceptFilterGroups(items);
+  if (C_SUBJ !== "all" && !fGroups.some(g => g.key === C_SUBJ)) C_SUBJ = "all";
+
+  const kw = C_QUERY.trim().toLowerCase();
+  const filtered = items.filter(it => {
+    if (C_SUBJ.startsWith("s:") && it.s !== +C_SUBJ.slice(2)) return false;
+    if (C_SUBJ.startsWith("tag:") && it.tag !== C_SUBJ.slice(4)) return false;
+    if (C_ONLY_UNLEARNED && doneSet.has(it.id)) return false;
+    if (kw) {
+      const blob = (it.title + " " + it.tag + " " + it.summary + " " + (it.points || []).join(" ") + " " + (it.trap || "")).toLowerCase();
+      if (!blob.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  const filterChips = [
+    `<button class="c-filter" type="button" data-cfilter="all" aria-pressed="${C_SUBJ === "all"}">전체 (${items.length})</button>`,
+    ...fGroups.map(g => `<button class="c-filter" type="button" data-cfilter="${escHtml(g.key)}" aria-pressed="${C_SUBJ === g.key}">${escHtml(g.label)}</button>`),
+    `<button class="c-filter toggle" type="button" id="cOnlyUnlearned" aria-pressed="${C_ONLY_UNLEARNED}">미암기만 (${items.length - doneCount})</button>`
+  ].join("");
+
+  const cardsHtml = filtered.length ? filtered.map(it => {
+    const isDone = doneSet.has(it.id);
+    const relCount = getConceptRelatedIds(it).length;
+    const subjBadge = isSectionalSubjMode() ? it.tag : (SUBJ[it.s] ? SUBJ[it.s].short : `${it.s}영역`);
+    const freqCls = it.freq === "최빈출" ? " freq-high" : " go";
+    const tblHtml = it.table && it.table.rows && it.table.rows.length
+      ? `<div class="concept-tbl"><table><thead><tr>${it.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${it.table.rows.map(rw => `<tr>${rw.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+      : "";
+    return `<article class="concept-card${isDone ? " done" : ""}">` +
+      `<div class="concept-top">` +
+        `<div>` +
+          `<div class="concept-badges"><span class="chip">${escHtml(subjBadge)}</span>${!isSectionalSubjMode() ? `<span class="chip">${escHtml(it.tag)}</span>` : ""}<span class="chip${freqCls}">${escHtml(it.freq || "핵심")}</span></div>` +
+          `<h3 class="concept-title">${escHtml(it.title)}</h3>` +
+        `</div>` +
+        `<button class="c-done-btn" type="button" data-concept-done="${escHtml(it.id)}" aria-pressed="${isDone}">${isDone ? "✓ 암기완료" : "암기 체크"}</button>` +
+      `</div>` +
+      `<p class="concept-sum">${escHtml(it.summary)}</p>` +
+      `<ul class="concept-pts">${(it.points || []).map(p => `<li>${p}</li>`).join("")}</ul>` +
+      tblHtml +
+      (it.trap ? `<div class="concept-trap"><b>⚠ 자주 틀리는 함정 · </b>${escHtml(it.trap)}</div>` : "") +
+      `<div class="concept-acts">` +
+        `<button class="btn" type="button" data-concept-quiz="${escHtml(it.id)}"${relCount ? "" : " disabled"}>🎯 관련 연습문제 풀기 (${Math.min(relCount, 30)} / ${relCount}문항)</button>` +
+        `<button class="btn-ai" type="button" data-ai-concept="${escHtml(it.id)}">✨ 이 개념 AI에게 질문</button>` +
+      `</div>` +
+    `</article>`;
+  }).join("") : `<div class="empty">검색 또는 필터 조건에 맞는 핵심개념이 없습니다.</div>`;
+
+  pane.innerHTML =
+    `<div class="concept-head">` +
+      `<div class="concept-head-top">` +
+        `<div><b>${escHtml("지게차운전기능사")} · 필기 핵심개념서</b><small>작업 원리와 안전 수칙을 익히고 관련 문제로 확인하세요.</small></div>` +
+        `<button class="chip pdf" type="button" id="cPrintBtn">🖨️ 개념서 PDF 저장 / 인쇄</button>` +
+      `</div>` +
+      `<div class="concept-prog"><span>암기 진도 <b class="num">${doneCount} / ${items.length}</b> (${pct}%)</span><div class="meter good"><i style="width:${pct}%"></i></div></div>` +
+    `</div>` +
+    `<div class="concept-tools">` +
+      `<input class="concept-search" id="conceptSearch" type="search" value="${escHtml(C_QUERY)}" placeholder="개념·공식·수치 검색 (예: 접지, 공식, 지정수량, 인화점…)" aria-label="핵심개념 검색">` +
+      `<div class="concept-filters">${filterChips}</div>` +
+    `</div>` +
+    `<div class="concept-list">${cardsHtml}</div>`;
+
+  const sInput = els("conceptSearch");
+  if (sInput) {
+    sInput.oninput = e => {
+      const pos = e.target.selectionStart;
+      C_QUERY = e.target.value;
+      renderConceptPane();
+      const ni = els("conceptSearch");
+      if (ni) { ni.focus(); try { ni.setSelectionRange(pos, pos); } catch (err) {} }
+    };
+  }
+  const unlBtn = els("cOnlyUnlearned");
+  if (unlBtn) unlBtn.onclick = () => { C_ONLY_UNLEARNED = !C_ONLY_UNLEARNED; renderConceptPane(); };
+  const prBtn = els("cPrintBtn");
+  if (prBtn) prBtn.onclick = () => openConceptPrintSheet();
+  for (const fb of pane.querySelectorAll("[data-cfilter]")) {
+    fb.onclick = () => { C_SUBJ = fb.dataset.cfilter; renderConceptPane(); };
+  }
+}
+function openConceptPrintSheet() {
+  const pack = getConceptPack();
+  const items = pack.items || [];
+  if (!items.length) return;
+  const cname = "지게차운전기능사";
+  if (!_savedDocTitle) _savedDocTitle = document.title;
+  const fileBase = `${cname}_필기_핵심개념서`.replace(/\s+/g, "_");
+  document.title = fileBase;
+
+  const bodyHtml = items.map((it, idx) => {
+    const subjBadge = isSectionalSubjMode() ? it.tag : (SUBJ[it.s] ? SUBJ[it.s].short : `${it.s}영역`);
+    const tblHtml = it.table && it.table.rows && it.table.rows.length
+      ? `<table><thead><tr>${it.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${it.table.rows.map(rw => `<tr>${rw.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+      : "";
+    return `<article class="ps-concept">` +
+      `<h4>${idx + 1}. [${escHtml(subjBadge)}] ${escHtml(it.title)}</h4>` +
+      `<p class="ps-csum">${escHtml(it.summary)}</p>` +
+      `<ul>${(it.points || []).map(p => `<li>${p}</li>`).join("")}</ul>` +
+      tblHtml +
+      (it.trap ? `<div class="ps-ctrap"><b>⚠ 함정 포인트:</b> ${escHtml(it.trap)}</div>` : "") +
+    `</article>`;
+  }).join("");
+
+  const paperInner =
+    `<header class="ps-head"><div><h2>${escHtml(cname)} · 연습문제 핵심개념서</h2><p>기준 기간: ${escHtml(pack.period || "종합 연습")} · 총 ${items.length}개 핵심 주제</p></div><p>제작 · 이동현 · pasaeng1592@gmail.com</p></header>` +
+    `<div class="ps-cols">${bodyHtml}</div>`;
+
+  const sh = els("printSheet");
+  sh.innerHTML =
+    `<div class="print-bar">` +
+      `<span class="pb-title">${escHtml(cname)} · 필기 핵심개념서 (${items.length}개)</span>` +
+      `<button class="btn" id="psPrintBtn" type="button">🖨️ PDF 저장 / 인쇄</button>` +
+      `<button class="btn ghost" id="psCopyBtn" type="button">📋 텍스트 복사</button>` +
+      `<button class="btn quiet" id="psCloseBtn" type="button">✕ 닫기</button>` +
+      `<span class="pb-toast" id="psToast" aria-live="polite"></span>` +
+      `<p class="pb-note">인쇄 창에서 대상(프린터)을 <b>"PDF로 저장"</b>으로 선택하면 A4 2단 핵심개념서 PDF로 저장됩니다.</p>` +
+    `</div>` +
+    `<div class="print-paper">${paperInner}</div>`;
+
+  els("psPrintBtn").onclick = () => window.print();
+  els("psCopyBtn").onclick = async () => {
+    const txt = items.map((it, i) => [
+      `${i + 1}. [${it.tag}] ${it.title}`,
+      it.summary,
+      ...(it.points || []).map(p => " - " + htmlToPlain(p)),
+      it.trap ? ` * 함정: ${it.trap}` : ""
+    ].filter(Boolean).join("\n")).join("\n\n");
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; }
+    catch (e) {}
+    els("psToast").textContent = ok ? "복사 완료!" : "복사 실패";
+  };
+  els("psCloseBtn").onclick = closePrintSheet;
+  sh.hidden = false;
+  document.body.classList.add("printing-open");
+  sh.scrollTop = 0;
+}
+
+setTab(["round", "subj", "concept", "mock", "wrong"].includes(TAB) ? TAB : "round");
+setSave(sync.mode);
+renderHome();
+connect();
+</script>
+</body></html>

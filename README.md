@@ -11,9 +11,10 @@
 - **위험물산업기사**: https://pasaeng1592-lang.github.io/hazmat-cbt/ (45회차 · 2,698문항)
 - **용접 (용접기사 · 피복아크용접기능사 · CO2용접기능사)**: https://pasaeng1592-lang.github.io/welding-cbt/ (80회차 · 5,677문항)
 - **산업안전기사**: https://pasaeng1592-lang.github.io/safety-cbt/ (49회차 · 5,805문항)
+- **지게차운전기능사**: https://pasaeng1592-lang.github.io/cbt-hub/forklift-cbt/ (자체 연습 60문항 · [CBT Korea 기출 32회](https://cbtkorea.kr/CBT-list/지게차운전기능사-list.html) 외부 연결)
 
 ## 기타 · AI 자격증 (비 산업인력공단)
 - **AICE Associate (KT AI 활용능력)**: https://pasaeng1592-lang.github.io/aice-associate/
 
 ## 새 자격증 추가 방법
-새로운 자격증 저장소를 만든 뒤 `certs.json`의 `certs` 배열에 `"group": "hrdk"` 또는 `"group": "etc"`를 지정해 항목 하나만 추가하면, 기존 모든 사이트의 상단 이동 바에 새 자격증 버튼이 자동으로 표시됩니다.
+새로운 자격증 저장소나 이 저장소의 하위 폴더에 페이지를 만든 뒤 `certs.json`의 `certs` 배열에 `"group": "hrdk"` 또는 `"group": "etc"`를 지정해 항목 하나만 추가하면, 기존 모든 사이트의 상단 이동 바에 새 자격증 버튼이 자동으로 표시됩니다.

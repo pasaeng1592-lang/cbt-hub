@@ -1,6 +1,6 @@
 {
   "hubUrl": "https://pasaeng1592-lang.github.io/cbt-hub/",
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-26",
   "groups": [
     {
       "id": "hrdk",
@@ -73,6 +73,16 @@
       "count": "5,805문항",
       "questions": 5805,
       "url": "https://pasaeng1592-lang.github.io/safety-cbt/"
+    },
+    {
+      "id": "forklift",
+      "group": "hrdk",
+      "name": "지게차",
+      "title": "지게차운전기능사 기출 풀기",
+      "sub": "2004~2011년 기출 32회 외부 링크 · 해설 포함 자체 연습 60문항",
+      "count": "60문항",
+      "questions": 60,
+      "url": "https://pasaeng1592-lang.github.io/cbt-hub/forklift-cbt/"
     },
     {
       "id": "aice",
