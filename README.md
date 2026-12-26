@@ -11,7 +11,7 @@
 - **위험물산업기사**: https://pasaeng1592-lang.github.io/hazmat-cbt/ (45회차 · 2,698문항)
 - **용접 (용접기사 · 피복아크용접기능사 · CO2용접기능사)**: https://pasaeng1592-lang.github.io/welding-cbt/ (80회차 · 5,677문항)
 - **산업안전기사**: https://pasaeng1592-lang.github.io/safety-cbt/ (49회차 · 5,805문항)
-- **지게차운전기능사**: https://pasaeng1592-lang.github.io/cbt-hub/forklift-cbt/ (자체 연습 60문항 · [CBT Korea 기출 32회](https://cbtkorea.kr/CBT-list/지게차운전기능사-list.html) 외부 연결)
+- **지게차운전기능사**: https://pasaeng1592-lang.github.io/cbt-hub/forklift-cbt/ (2006~2011년 기출 재구성 6개년 · 종합 연습 포함 420문항)
 
 ## 기타 · AI 자격증 (비 산업인력공단)
 - **AICE Associate (KT AI 활용능력)**: https://pasaeng1592-lang.github.io/aice-associate/

@@ -1068,7 +1068,8 @@ html[data-theme="dark"] .ct-diag-badge.lv-warn { color: #ff9f43; background: rgb
     }
   }
 
-  /* ---------- 결과 과목별 강·약점 진단 ---------- */
+  /* ---------- 결과 영역별 강·약점 진단 (페이지가 정한 SUBJ_WORD · EXAM_HAS_CUT을 따른다) ---------- */
+  const partWord = () => (typeof SUBJ_WORD === "string" && SUBJ_WORD) || "과목";
   let lastSess = null;
   function captureSession() {
     if (typeof S !== "undefined" && S && Array.isArray(S.list) && S.list.length) {
@@ -1079,8 +1080,8 @@ html[data-theme="dark"] .ct-diag-badge.lv-warn { color: #ff9f43; background: rgb
   function subjGrade(pct, hasCut) {
     if (pct < 40) return { key: "weak", cls: "lv-weak", label: hasCut ? "많이 약함 · 과락위험" : "많이 약함" };
     if (pct < 60) return { key: "warn", cls: "lv-warn", label: "보완 필요" };
-    if (pct < 80) return { key: "ok", cls: "lv-ok", label: "괜찮은 과목" };
-    return { key: "good", cls: "lv-good", label: "강점 과목" };
+    if (pct < 80) return { key: "ok", cls: "lv-ok", label: `괜찮은 ${partWord()}` };
+    return { key: "good", cls: "lv-good", label: `강점 ${partWord()}` };
   }
   function renderResultDiag() {
     const resEl = $("result");
@@ -1094,13 +1095,15 @@ html[data-theme="dark"] .ct-diag-badge.lv-warn { color: #ff9f43; background: rgb
       : Object.keys(lastAns).filter(id => Q[id]);
     if (!ids.length) return;
 
-    const hasCut = (typeof CERT !== "undefined" && CERT) ? CERT.hasCut !== false : true;
+    const hasCut = typeof EXAM_HAS_CUT === "boolean" ? EXAM_HAS_CUT
+      : (typeof CERT !== "undefined" && CERT) ? CERT.hasCut !== false : true;
+    const W = partWord();
     const bySubj = new Map();
     for (const id of ids) {
       const it = Q[id];
       const s = it.s;
       if (!bySubj.has(s)) {
-        const name = (typeof SUBJ !== "undefined" && SUBJ[s] && SUBJ[s].name) ? SUBJ[s].name : `${s}과목`;
+        const name = (typeof SUBJ !== "undefined" && SUBJ[s] && SUBJ[s].name) ? SUBJ[s].name : `${s}${W}`;
         bySubj.set(s, { s, name, total: 0, ok: 0, wrongIds: [] });
       }
       const row = bySubj.get(s);
@@ -1127,16 +1130,16 @@ html[data-theme="dark"] .ct-diag-badge.lv-warn { color: #ff9f43; background: rgb
 
     const lines = [];
     if (weak.length) {
-      lines.push(`<p>⚠️ <b>많이 약한 과목</b>: ${weak.map(fmt).join(", ")}${hasCut ? " — 40% 미만 과락 위험이 있어 최우선 복습을 추천해요." : " — 기본 개념부터 집중 복습이 필요해요."}</p>`);
+      lines.push(`<p>⚠️ <b>많이 약한 ${W}</b>: ${weak.map(fmt).join(", ")}${hasCut ? " — 40% 미만 과락 위험이 있어 최우선 복습을 추천해요." : " — 기본 개념부터 집중 복습이 필요해요."}</p>`);
     }
     if (warn.length) {
-      lines.push(`<p>📌 <b>보완 필요 과목</b>: ${warn.map(fmt).join(", ")} — 합격선(60%)까지 조금만 더 끌어올리면 좋아요.</p>`);
+      lines.push(`<p>📌 <b>보완 필요 ${W}</b>: ${warn.map(fmt).join(", ")} — 합격선(60%)까지 조금만 더 끌어올리면 좋아요.</p>`);
     }
     if (strong.length) {
-      lines.push(`<p>✅ <b>괜찮은·강점 과목</b>: ${strong.map(r => r.pct >= 80 ? `${escText(r.name)}(${r.pct}% · 강점)` : fmt(r)).join(", ")}</p>`);
+      lines.push(`<p>✅ <b>괜찮은·강점 ${W}</b>: ${strong.map(r => r.pct >= 80 ? `${escText(r.name)}(${r.pct}% · 강점)` : fmt(r)).join(", ")}</p>`);
     }
     if (!weak.length && !warn.length) {
-      lines.push(`<p>🎉 모든 과목이 합격선(60%) 이상이에요! 상대적으로 점수가 낮은 <b>${fmt(rows[0])}</b>만 한 번 더 점검하면 안정적이에요.</p>`);
+      lines.push(`<p>🎉 모든 ${W}이 합격선(60%) 이상이에요! 상대적으로 점수가 낮은 <b>${fmt(rows[0])}</b>만 한 번 더 점검하면 안정적이에요.</p>`);
     } else if (!strong.length) {
       lines.push(`<p>💪 가장 약한 <b>${fmt(rows[0])}</b>부터 아래 틀린 문제 해설을 보며 핵심 개념을 다져 보세요.</p>`);
     }
@@ -1159,15 +1162,15 @@ html[data-theme="dark"] .ct-diag-badge.lv-warn { color: #ff9f43; background: rgb
       actsHtml += `<button class="btn" id="ctDiagWeakBtn" type="button">가장 약한 '${escText(weakest.name)}' 오답 ${weakest.wrongIds.length}문제 바로 풀기</button>`;
     }
     if (canPractice && under60Wrong.length > weakest.wrongIds.length) {
-      actsHtml += `<button class="btn quiet" id="ctDiagAllWeakBtn" type="button">60% 미만 취약 과목 오답 ${under60Wrong.length}문제 모아 풀기</button>`;
+      actsHtml += `<button class="btn quiet" id="ctDiagAllWeakBtn" type="button">60% 미만 취약 ${W} 오답 ${under60Wrong.length}문제 모아 풀기</button>`;
     }
 
     const box = document.createElement("section");
     box.className = "ct-diag";
     box.id = "ctSubjDiag";
-    box.setAttribute("aria-label", "과목별 강·약점 진단");
+    box.setAttribute("aria-label", `${W}별 강·약점 진단`);
     box.innerHTML =
-      `<div class="ct-diag-head"><h3>📊 과목별 강·약점 진단</h3><span class="ct-diag-rule">${hasCut ? "과락 40% · 합격 60%" : "합격 60%"} 기준</span></div>` +
+      `<div class="ct-diag-head"><h3>📊 ${W}별 강·약점 진단</h3><span class="ct-diag-rule">${hasCut ? "과락 40% · 합격 60%" : "합격 60%"} 기준</span></div>` +
       `<div class="ct-diag-sum">${lines.join("")}</div>` +
       `<div class="ct-diag-list">${listHtml}</div>` +
       (actsHtml ? `<div class="ct-diag-acts">${actsHtml}</div>` : "");
@@ -1181,7 +1184,7 @@ html[data-theme="dark"] .ct-diag-badge.lv-warn { color: #ff9f43; background: rgb
       $("ctDiagWeakBtn").onclick = () => startSession("practice", "약점 집중", `${sessTitle}${weakest.name} 오답`, weakest.wrongIds);
     }
     if ($("ctDiagAllWeakBtn")) {
-      $("ctDiagAllWeakBtn").onclick = () => startSession("practice", "약점 집중", `${sessTitle}취약 과목 오답`, under60Wrong);
+      $("ctDiagAllWeakBtn").onclick = () => startSession("practice", "약점 집중", `${sessTitle}취약 ${W} 오답`, under60Wrong);
     }
   }
 
