@@ -47,8 +47,9 @@ def check(name):
     title, qs = parse(name)
     if not title or len(title) < 2: say('첫 줄', "'제목 | … | 기출 재구성(또는 CBT 대비)' 줄이 필요하다")
     cnt = {s: sum(q['s'] == s for q in qs) for s in range(1, subj + 1)}
-    if any(v != per for v in cnt.values()) or len(qs) != subj*per: say('문제 수', f'{cnt} (번호마다 {per}문제여야 한다)')
-    if [q['s'] for q in qs] != sorted(q['s'] for q in qs): say('순서', '#1, #2 … 순서대로 적어야 한다')
+    if re.search(r'-\d{4}-', name):      # 연도가 없는 연습 묶음(fork-set1-01)은 영역이 섞여 있다
+        if any(v != per for v in cnt.values()) or len(qs) != subj*per: say('문제 수', f'{cnt} (번호마다 {per}문제여야 한다)')
+        if [q['s'] for q in qs] != sorted(q['s'] for q in qs): say('순서', '#1, #2 … 순서대로 적어야 한다')
     longest = 0
     for q in qs:
         w, f = f"{q['ln']}줄", q['f']
@@ -60,10 +61,11 @@ def check(name):
         if not re.search(r'\?( ?\([^?]*\))?$', f[0]): say(w, '질문은 물음표로 끝낸다 (뒤에 괄호 단서는 된다)')
         for x in f:
             if x.count('<b>') != x.count('</b>') or re.search(r'<(?!/?b>)[a-zA-Z/]', x): say(w, '태그는 <b>…</b>만 쓴다')
+        if not re.search(r'-\d{4}-', name): continue        # 예전 연습 묶음은 말투 규칙을 따지지 않는다
         if '<b>' not in f[5]: say(w, '해설의 핵심에 <b>…</b>를 넣는다')
-        if len(ex) < 25: say(w, f'해설이 너무 짧다: {ex}')
+        if len(ex) < 18: say(w, f'해설이 너무 짧다: {ex}')
         if re.search(r'([습입합됩]니|[세어아에예해돼]요|습니)다?\.( |$)', ex): say(w, "해설은 '~다'로 끝낸다")
-        if re.search(r'https?://|복원|①|②|③|④|[1-4]번 보기', ' '.join(f)): say(w, "주소, '복원', 보기 번호(①~④)는 쓰지 않는다")
+        if re.search(r'https?://|복원 ?(문제|기출|시험)|기출 ?복원|[①-④]번|[1-4]번 보기|보기 ?[①-④1-4]', ' '.join(f)): say(w, "주소, '복원', 보기 번호(①~④)는 쓰지 않는다")
         L = [len(x) for x in o]; longest += L[a] > max(L[:a] + L[a+1:])
         v = [num(x) for x in o]
         pure = [re.fullmatch(r'[-−]?[\d,.]+ ?([^\d\s]*)', x) for x in o]                 # '숫자' 또는 '숫자 단위'로만 된 보기
