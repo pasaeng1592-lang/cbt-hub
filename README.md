@@ -22,3 +22,8 @@
 
 ## 에너지관리·지게차 문제 추가 방법
 문제는 `energy-cbt/rounds/`와 `forklift-cbt/rounds/`에 회분마다 텍스트 파일 하나로 들어 있습니다. 파일을 더하고 `list.txt`에 이름을 한 줄 적으면 화면에 바로 나옵니다. 형식, 규칙, 남은 회분은 [QUESTION_GUIDE.md](QUESTION_GUIDE.md)에 있고, `python3 check_rounds.py`로 검사합니다.
+
+## 첫 화면 꾸미기 (`index.html`, `screen/`)
+- 머리말의 **화면** 단추에서 기본 화면(라이트·다크)과 금문교(움직임 모드·정지 모드)를 고릅니다. 고른 값은 브라우저에 저장됩니다.
+- 금문교 사진과 영상은 Liemedia의 [Golden Gate Bridge in coastal fog](https://pixabay.com/videos/golden-gate-bridge-san-francisco-17962/)입니다. 2018년 8월 28일에 올라온 자료로, Pixabay 약관에 따라 2019년 1월 9일 전에 올라온 자료는 CC0입니다. 앞 12초에서 흔들림을 없애고 끝과 처음을 겹쳐 10.6초 반복 영상(소리 없음)으로 줄였습니다.
+- `screen/lp.js`는 숨은 기능입니다. 설명은 파일 맨 위 주석에 있습니다.

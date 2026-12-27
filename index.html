@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>자격증 통합 기출 · 실습 모음</title>
+<script>
+/* 저장해 둔 화면 설정을 그리기 전에 적용 (번쩍임 방지) */
+try {
+  const root = document.documentElement, theme = localStorage.getItem("cbt-theme-v1");
+  if (theme === "dark" || theme === "light") root.dataset.theme = theme;
+  if (localStorage.getItem("cbt-screen-v1") === "bridge") root.dataset.screen = "bridge";
+} catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -19,6 +27,8 @@
   --accent-soft: #e2f0f6;
   --good: #23784a;
   --good-soft: #e3f3ea;
+  --glass: rgba(255, 255, 255, .92); --glass-thin: rgba(255, 255, 255, .8);
+  --dusk: none;
   --font-display: "Gowun Batang", "Nanum Myeongjo", serif;
   --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color-scheme: light;
@@ -27,12 +37,14 @@
   :root:not([data-theme="light"]) {
     --paper: #10151b; --card: #18202a; --ink: #e5ebf2; --muted: #9ba7b6; --line: #2a3441;
     --accent: #5fc1e6; --accent-soft: #14303c; --good: #5ccb8d; --good-soft: #15301f;
+    --glass: rgba(17, 24, 33, .9); --glass-thin: rgba(17, 24, 33, .76); --dusk: linear-gradient(rgba(6, 12, 26, .66), rgba(6, 12, 26, .5));
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #10151b; --card: #18202a; --ink: #e5ebf2; --muted: #9ba7b6; --line: #2a3441;
   --accent: #5fc1e6; --accent-soft: #14303c; --good: #5ccb8d; --good-soft: #15301f;
+  --glass: rgba(17, 24, 33, .9); --glass-thin: rgba(17, 24, 33, .76); --dusk: linear-gradient(rgba(6, 12, 26, .66), rgba(6, 12, 26, .5));
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -41,15 +53,33 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 .bar { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: 12px; }
 .brand { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); text-decoration: none; }
-.bar-r { display: flex; align-items: center; gap: 8px; }
+.bar-r { position: relative; display: flex; align-items: center; gap: 8px; }
 .navbtn { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; color: var(--ink); cursor: pointer; font-family: inherit; white-space: nowrap; }
 .navbtn:hover { border-color: var(--accent); color: var(--accent); }
+.navbtn:focus-visible, .me:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.navbtn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.navbtn svg { width: 19px; height: 12px; margin-right: 5px; vertical-align: -1px; }
+/* 화면 고르기 */
+.pick { position: absolute; z-index: 1; top: calc(100% + 10px); right: 0; width: min(316px, calc(100vw - 32px)); padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 34px rgba(10, 20, 32, .22); }
+.pick[hidden] { display: none; }
+.pick fieldset { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+.pick legend { padding: 0; margin-bottom: 6px; font-size: 13.5px; font-weight: 700; }
+.pick .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pick label { position: relative; display: block; cursor: pointer; font-size: 13.5px; text-align: center; color: var(--muted); }
+.pick input { position: absolute; z-index: 1; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+.pick .pv { position: relative; display: block; height: 74px; margin-bottom: 4px; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.pick .pv > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.pick label:hover .pv { border-color: var(--accent); }
+.pick input:checked ~ .pv { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
+.pick input:checked ~ .nm { color: var(--accent); font-weight: 700; }
+.pick input:focus-visible ~ .pv { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pick p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
 .badge { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 main { padding-block: 24px 64px; }
 .crumb { font-size: 13px; color: var(--muted); margin: 0; }
 h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-height: 1.35; }
 .credit { margin: 2px 0 12px; font-size: 13.5px; color: var(--muted); }
-.credit b { color: var(--ink); font-weight: 600; }
+.credit .me { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; border-radius: 3px; }
 .credit .mail { user-select: all; word-break: break-all; }
 .lead { color: var(--muted); margin: 0 0 18px; word-break: keep-all; }
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0 22px; }
@@ -75,7 +105,32 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
 .chip { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 .empty { color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 20px; text-align: center; }
 .foot { color: var(--muted); font-size: 13px; padding: 28px 0 8px; display: grid; gap: 4px; }
+/* 금문교 화면: 실제로 찍은 사진(정지)과 영상(움직임). 좁은 화면은 위쪽 띠, 넓은 화면은 전체 배경 */
+.gg { display: none; }
+[data-screen="bridge"] { --hero: clamp(160px, 36vh, 380px); }
+[data-screen="bridge"] .gg { display: block; position: absolute; z-index: -1; inset: 0 0 auto; height: calc(var(--hero) + 140px); overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+.gg > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 71% 60%; }
+.gg video { opacity: 0; transition: opacity .6s; }
+.gg video.on { opacity: 1; }
+.gg::after { content: ""; position: absolute; inset: 0; background: var(--dusk); }
+[data-screen="bridge"] main { padding-top: var(--hero); }
+[data-screen="bridge"] .bar { background: var(--glass-thin); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
+[data-screen="bridge"] .navbtn:not(:hover, [aria-expanded="true"]) { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+[data-screen="bridge"] .intro { padding: 16px 18px; margin-bottom: 14px; border-radius: 14px; background: var(--glass-thin); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
+[data-screen="bridge"] .intro .lead { margin-bottom: 0; color: var(--ink); }
+[data-screen="bridge"] :is(.crumb, .credit) { color: var(--ink); }
+@media (min-width: 1080px) {   /* 목록을 오른쪽에 두고 왼쪽에 탑과 도로가 보이게 한다 */
+  [data-screen="bridge"] { --side: clamp(20px, 3.4vw, 76px); }
+  [data-screen="bridge"] .wrap { margin-right: var(--side); }
+  [data-screen="bridge"] main { padding-top: 24px; }
+  [data-screen="bridge"] .gg { position: fixed; height: 100vh; -webkit-mask: none; mask: none; }
+  .gg > * { inset: 50% 0 auto auto; width: max(100vw, 177.8vh, calc(1674px + 2.2 * var(--side, 0px))); max-width: none; height: auto; aspect-ratio: 16 / 9; transform: translateY(-50%); }
+  [data-screen="bridge"] :is(.stat, .search, .unit, .empty) { background: var(--glass); }
+  [data-screen="bridge"] .sec-head { padding: 7px 12px; border-radius: 10px; background: var(--glass); }
+  [data-screen="bridge"] .foot { margin-top: 28px; padding: 12px 14px; border-radius: 10px; background: var(--glass); }
+}
 @media (max-width: 480px) {
+  .badge { display: none; }   /* 바로 아래 '수록 자격증'과 같은 숫자라 좁은 화면에서는 단추에 자리를 내준다 */
   h1 { font-size: 24px; }
   .unit { grid-template-columns: 48px minmax(0, 1fr); }
   .no.n3 { font-size: 13px; }
@@ -84,10 +139,31 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
 </style>
 </head>
 <body>
+<div class="gg" id="gg" aria-hidden="true"></div>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="./">자격증 통합 기출 · 실습 모음</a>
     <div class="bar-r">
+      <div class="screen" id="screenBox">
+        <button class="navbtn" id="screenBtn" type="button" aria-expanded="false" aria-controls="screenMenu"><svg viewBox="0 0 38 24" aria-hidden="true"><path d="M1 19h36M9 3v20M29 3v20M1 15Q6 12 9 4q10 20 20 0 3 8 8 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>화면</button>
+        <div class="pick" id="screenMenu" hidden>
+          <fieldset>
+            <legend>기본 화면</legend>
+            <div class="two">
+              <label><input type="radio" name="screenPick" value="light"><span class="pv"><svg viewBox="0 0 136 74" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#f4f6f8" d="M0 0h136v74H0z"/><path fill="#fff" d="M0 0h136v12H0z"/><g fill="#fff" stroke="#dce2ea"><rect x="18" y="30" width="100" height="15" rx="3"/><rect x="18" y="50" width="100" height="15" rx="3"/></g><path fill="#1b2430" d="M18 19h34v5H18z"/><path fill="#0e6a8c" d="M23 35h12v5H23zM23 55h12v5H23z"/></svg></span><span class="nm">라이트</span></label>
+              <label><input type="radio" name="screenPick" value="dark"><span class="pv"><svg viewBox="0 0 136 74" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#10151b" d="M0 0h136v74H0z"/><path fill="#18202a" d="M0 0h136v12H0z"/><g fill="#18202a" stroke="#2a3441"><rect x="18" y="30" width="100" height="15" rx="3"/><rect x="18" y="50" width="100" height="15" rx="3"/></g><path fill="#e5ebf2" d="M18 19h34v5H18z"/><path fill="#5fc1e6" d="M23 35h12v5H23zM23 55h12v5H23z"/></svg></span><span class="nm">다크</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>금문교</legend>
+            <div class="two">
+              <label><input type="radio" name="screenPick" value="motion"><span class="pv"><img src="./screen/bridge-thumb.jpg" alt="" loading="lazy"><svg viewBox="0 0 136 74" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="68" cy="37" r="15" fill="rgba(10,18,28,.55)"/><path fill="#fff" d="M63.5 28.5l13 8.5-13 8.5z"/></svg></span><span class="nm">움직임 모드</span></label>
+              <label><input type="radio" name="screenPick" value="still"><span class="pv"><img src="./screen/bridge-thumb.jpg" alt="" loading="lazy"><svg viewBox="0 0 136 74" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="68" cy="37" r="15" fill="rgba(10,18,28,.55)"/><path fill="#fff" d="M61.5 29.5H66v15h-4.5zM70 29.5h4.5v15H70z"/></svg></span><span class="nm">정지 모드</span></label>
+            </div>
+          </fieldset>
+          <p>실제로 찍은 금문교예요. 다크에서는 어둡게 보여요.<br>촬영 Liemedia · Pixabay (CC0)</p>
+        </div>
+      </div>
       <button class="navbtn" id="themeBtn" type="button" title="색상 반전 (라이트/다크 전환)">☾ 다크</button>
       <span class="badge" id="fieldBadge">9개 자격증</span>
     </div>
@@ -95,10 +171,12 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
 </header>
 
 <main class="wrap">
+  <div class="intro">
   <p class="crumb">국가기술자격 CBT 기출 · AI 실기 코딩 실습 통합 학습장</p>
   <h1>자격증 분야 선택</h1>
-  <p class="credit">제작 · <b>이동현</b> · <span class="mail">pasaeng1592@gmail.com</span></p>
+  <p class="credit">제작 · <button class="me" id="meBtn" type="button">이동현</button> · <span class="mail">pasaeng1592@gmail.com</span></p>
   <p class="lead">한국산업인력공단 국가기술자격과 별도 IT·AI 자격증을 구분해 모았습니다. 원하는 항목을 누르면 바로 이동합니다.</p>
+  </div>
 
   <div class="stats">
     <div class="stat"><b id="statFields">9</b><span>수록 자격증</span></div>
@@ -212,13 +290,76 @@ function applySavedTheme() {
   } catch (e) {}
   syncThemeBtn();
 }
-document.getElementById("themeBtn").onclick = () => {
-  const next = isDarkNow() ? "light" : "dark";
+function setTheme(next) {
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem(THEME_LS, next); } catch (e) {}
   syncThemeBtn();
-};
+}
+document.getElementById("themeBtn").onclick = () => { setTheme(isDarkNow() ? "light" : "dark"); applyScreen(); };
 applySavedTheme();
+
+/* 필요할 때만 불러오는 스크립트 */
+const loaded = {};
+function loadScript(src) {
+  return loaded[src] = loaded[src] || new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = ok; s.onerror = () => { delete loaded[src]; s.remove(); no(new Error(src)); };
+    document.head.append(s);
+  });
+}
+
+/* 화면 고르기: 기본(라이트·다크) / 금문교(움직임·정지) */
+const SCREEN_LS = "cbt-screen-v1", MOTION_LS = "cbt-motion-v1";
+const calm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || !!(navigator.connection && navigator.connection.saveData);
+const view = { bridge: false, motion: !calm };   /* 움직임 줄이기나 데이터 절약을 켠 기기는 정지 모드로 시작 */
+try {
+  view.bridge = localStorage.getItem(SCREEN_LS) === "bridge";
+  const m = localStorage.getItem(MOTION_LS); if (m) view.motion = m === "on";
+} catch (e) {}
+const screenBtn = document.getElementById("screenBtn"), screenMenu = document.getElementById("screenMenu"), gg = document.getElementById("gg");
+let clip = null, seen = true;
+function playClip() {
+  if (!clip) return;
+  if (view.bridge && view.motion && seen) { const p = clip.play(); if (p) p.catch(() => {}); }   /* 자동 재생이 막히면 사진이 그대로 보인다 */
+  else clip.pause();
+}
+function applyScreen() {
+  if (view.bridge) {
+    document.documentElement.dataset.screen = "bridge";
+    if (!gg.firstChild) { const photo = new Image(); photo.alt = ""; photo.src = "./screen/bridge.jpg"; gg.append(photo); }
+    if (view.motion && !clip) {
+      clip = document.createElement("video");
+      clip.muted = clip.loop = clip.playsInline = true; clip.setAttribute("muted", ""); clip.disableRemotePlayback = true;
+      clip.src = innerWidth >= 1080 ? "./screen/bridge.mp4" : "./screen/bridge-small.mp4";
+      clip.addEventListener("playing", () => clip.classList.add("on"));
+      gg.append(clip);
+      if (window.IntersectionObserver) new IntersectionObserver(([e]) => { seen = e.isIntersecting; playClip(); }).observe(gg);   /* 안 보이면 쉰다 */
+    }
+  } else delete document.documentElement.dataset.screen;
+  playClip();
+  const now = view.bridge ? (view.motion ? "motion" : "still") : (isDarkNow() ? "dark" : "light");
+  screenMenu.querySelectorAll("input").forEach(i => { i.checked = i.value === now; });
+}
+screenMenu.addEventListener("change", e => {
+  const v = e.target.value;
+  view.bridge = v === "motion" || v === "still";
+  if (view.bridge) view.motion = v === "motion"; else setTheme(v);
+  try {
+    localStorage.setItem(SCREEN_LS, view.bridge ? "bridge" : "basic");
+    if (view.bridge) localStorage.setItem(MOTION_LS, view.motion ? "on" : "off");
+  } catch (err) {}
+  applyScreen();
+});
+function openMenu(on) { screenMenu.hidden = !on; screenBtn.setAttribute("aria-expanded", String(on)); }
+screenBtn.onclick = () => openMenu(screenMenu.hidden);
+document.addEventListener("pointerdown", e => { if (!screenMenu.hidden && !document.getElementById("screenBox").contains(e.target)) openMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !screenMenu.hidden) { openMenu(false); screenBtn.focus(); } });
+if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { syncThemeBtn(); applyScreen(); });
+applyScreen();
+
+/* 이름을 누르면 숨은 LP 플레이어가 나온다 (누를 때 처음 불러온다) */
+const meBtn = document.getElementById("meBtn");
+meBtn.onclick = () => loadScript("./screen/lp.js").then(() => LP.toggle(meBtn)).catch(() => {});
 </script>
 </body>
 </html>
