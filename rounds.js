@@ -5,8 +5,8 @@ window.CBTRounds = (function () {
   "use strict";
   const UNIT = /(\d) (?=(?:kJ|MJ|GJ|kW|MW|W|kPa|MPa|Pa|K|℃|℉|%|mm|cm²|cm|μm|km|m|L|kg|mg|g|ton|t\/h|kN|N|Nm³|m³|m²|ppm|ppb|rpm|toe|kgoe|kcal|Gcal|J|mV|mA|A|Ah|V|Ω|RT|PS|mol|vol%|wt%|MWh|kWh|Wh|mH₂O|mmHg|mbar|kgf)(?![A-Za-z가-힣]*[A-Za-z]))/g;
   const LAST = /^(셋 모두 같다|모두 같다|전부$|.*관계없이 같다$|모든 곳이 같다|필요 없다|어느 쪽이든|점도와 관계없다)/;   // 맨 뒤에 두는 보기
-  // 문제 파일에서는 <b> 만 태그로 인정하고, 숫자와 단위가 줄 끝에서 떨어지지 않게 붙인다
-  const tidy = t => t.replace(/&(?!(?:amp|lt|gt);)/g, "&amp;").replace(/<(?!\/?b>)/g, "&lt;").replace(UNIT, "$1\u00a0");
+  // 문제 파일에서는 <b>와 <br>만 태그로 인정하고, 숫자와 단위가 줄 끝에서 떨어지지 않게 붙인다
+  const tidy = t => t.replace(/&(?!(?:amp|lt|gt);)/g, "&amp;").replace(/<(?!\/?b>|br>)/g, "&lt;").replace(UNIT, "$1\u00a0");
 
   function seeded(name) {   // 파일 이름이 같으면 언제나 같은 순서가 나오는 난수
     let h = 2166136261;

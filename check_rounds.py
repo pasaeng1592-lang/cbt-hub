@@ -55,12 +55,12 @@ def check(name):
         w, f = f"{q['ln']}줄", q['f']
         if len(f) != 6: say(w, f'칸이 {len(f)}개다 (질문 | 보기 4개 | 해설 = 6칸). {q["raw"][:50]}'); continue
         if any(not x for x in f): say(w, '빈 칸이 있다'); continue
-        o = [x.lstrip('* ') for x in f[1:5]]; star = [x for x in f[1:5] if x.startswith('*')]; a = answer(q); ex = re.sub(r'</?b>', '', f[5])
+        o = [x.lstrip('* ') for x in f[1:5]]; star = [x for x in f[1:5] if x.startswith('*')]; a = answer(q); ex = re.sub(r'</?b>|<br>', ' ', f[5]).strip()
         if len(star) > 1: say(w, "'*'는 정답 하나에만 붙인다")
         if len(set(re.sub(r'\s', '', x) for x in o)) != 4: say(w, f'같은 보기가 있다 {o}')
         if not re.search(r'\?( ?\([^?]*\))?$', f[0]): say(w, '질문은 물음표로 끝낸다 (뒤에 괄호 단서는 된다)')
         for x in f:
-            if x.count('<b>') != x.count('</b>') or re.search(r'<(?!/?b>)[a-zA-Z/]', x): say(w, '태그는 <b>…</b>만 쓴다')
+            if x.count('<b>') != x.count('</b>') or re.search(r'<(?!/?b>|br>)[a-zA-Z/]', x): say(w, '태그는 <b>…</b>와 <br>만 쓴다')
         if not re.search(r'-\d{4}-', name): continue        # 예전 연습 묶음은 말투 규칙을 따지지 않는다
         if '<b>' not in f[5]: say(w, '해설의 핵심에 <b>…</b>를 넣는다')
         if len(ex) < 18: say(w, f'해설이 너무 짧다: {ex}')
