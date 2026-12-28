@@ -55,7 +55,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 .wrap { max-width: 740px; margin: 0 auto; padding-inline: 16px; }
 .bar { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: 12px; }
-.brand { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.brand { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); text-decoration: none; word-break: keep-all; }
 .bar-r { position: relative; display: flex; align-items: center; gap: 8px; }
 .navbtn { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; color: var(--ink); cursor: pointer; font-family: inherit; white-space: nowrap; }
 .navbtn:hover { border-color: var(--accent); color: var(--accent); }
@@ -85,10 +85,43 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
 .credit .me { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; border-radius: 3px; }
 .credit .mail { user-select: all; word-break: break-all; }
 .lead { color: var(--muted); margin: 0 0 18px; word-break: keep-all; }
-.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0 22px; }
+.stats { display: grid; grid-template-columns: 1fr 1.15fr 2fr; gap: 10px; margin: 16px 0 22px; }
 .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
 .stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
 .stat span { font-size: 13px; color: var(--muted); }
+/* 시험 일정: 단추(.plan)를 누르면 바로 아래에 표(.planbox)가 펼쳐진다 */
+.plan { position: relative; scroll-margin-top: 80px; display: flex; flex-direction: column; justify-content: center; padding-right: 36px; border-color: var(--accent); font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.plan b { font-size: 17px; line-height: 1.5; color: var(--accent); }
+.plan span { line-height: 1.5; word-break: keep-all; font-variant-numeric: tabular-nums; }
+.plan::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; margin-top: -7px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.plan[aria-expanded="true"]::after { margin-top: -2px; transform: rotate(225deg); }
+.plan:hover { box-shadow: 0 0 0 1px var(--accent); }
+:is(.plan, .planbox button, .planbox a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.planbox { margin: -12px 0 22px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; word-break: keep-all; }
+.planbox[hidden] { display: none; }
+.planbox p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); white-space: pre-line; }
+.planbox a { color: var(--accent); }
+.pl-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.planbox button { border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; background: none; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.planbox button:hover { border-color: var(--accent); color: var(--ink); }
+.planbox [aria-pressed="true"], .planbox [aria-pressed="true"]:hover { background: var(--accent); border-color: var(--accent); color: var(--card); }
+.pl { width: 100%; margin-top: 8px; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.pl col:first-child { width: 62px; }
+.pl :is(th, td) { padding: 3px 6px 3px 0; text-align: left; vertical-align: top; }
+.pl thead th { padding-bottom: 6px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.pl .pl-h th { padding-top: 9px; border-top: 1px solid var(--line); font-size: 15.5px; }
+.pl tbody th { font-weight: 700; }
+.pl i { white-space: nowrap; font-style: normal; }
+.pl s { text-decoration: none; }
+.pl .past { color: var(--muted); font-weight: 400; }
+.pl .on { color: var(--accent); font-weight: 700; }
+.pl-d { display: inline-block; margin-left: 4px; padding: 1px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 700; }
+.pl .pl-n td { padding: 1px 0; font-size: 12.5px; color: var(--muted); }
+.pl .pl-n:last-child td, .pl tbody tr:last-child > * { padding-bottom: 10px; }
+.pl-tips { margin: 0 0 8px; padding: 10px 0 0 17px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.pl-end { display: flex; align-items: end; justify-content: space-between; gap: 14px; }
+.planbox .pl-end p { font-size: 12.5px; }
+.pl-end button { flex: none; }
 .search { width: 100%; font: inherit; font-size: 15px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); margin-bottom: 18px; }
 .search:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
 /* 필기 · 실기 · 기타 탭 (문제집 안의 종목 탭과 같은 모양) */
@@ -136,9 +169,21 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
   [data-screen="bridge"] main { padding-top: 24px; }
   [data-screen="bridge"] .gg { position: fixed; height: 100vh; -webkit-mask: none; mask: none; }
   .gg > * { object-position: 100% 58%; }
-  [data-screen="bridge"] :is(.stat, .search, .tab, .unit, .empty) { background: var(--glass); }
+  [data-screen="bridge"] :is(.stat, .planbox, .search, .tab, .unit, .empty) { background: var(--glass); }
   [data-screen="bridge"] .sec-head { padding: 7px 12px; border-radius: 10px; background: var(--glass); }
   [data-screen="bridge"] .foot { margin-top: 28px; padding: 12px 14px; border-radius: 10px; background: var(--glass); }
+}
+@media (max-width: 560px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .plan { grid-column: 1 / -1; }
+  .planbox { padding: 12px; }
+  .pl { font-size: 13.5px; }
+  .pl col:first-child { width: 54px; }
+  .pl.c3 i { display: block; }   /* 칸이 좁으니 시작일과 끝나는 날을 두 줄로 */
+  .pl.c3 :is(s, wbr) { display: none; }
+  .planbox button { font-size: 13px; }
+  .pl-tabs { gap: 4px; }
+  .planbox .pl-tabs button { flex: 1 1 auto; padding-inline: 5px; }   /* 360px 휴대폰에서도 한 줄에 다섯 개 */
 }
 @media (max-width: 480px) {
   .badge { display: none; }   /* 바로 아래 '수록 분야'와 같은 숫자라 좁은 화면에서는 단추에 자리를 내준다 */
@@ -194,7 +239,9 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
   <div class="stats">
     <div class="stat"><b id="statFields">10</b><span>수록 분야</span></div>
     <div class="stat"><b id="statQuestions">48,556</b><span>전체 수록 문항</span></div>
+    <button class="stat plan" id="planBtn" type="button" aria-expanded="false" aria-controls="plan"><b>2027년 시험 일정</b><span id="planNext">필기 · 실기 접수일과 시험일</span></button>
   </div>
+  <section class="planbox" id="plan" aria-label="시험 일정" hidden></section>
 
   <input class="search" id="search" type="search" placeholder="자격증 분야 또는 종목 검색 (예: 전기, 기계, 가스, 위험물, 용접, 산업안전, 에너지관리, 지게차, AICE…)" aria-label="자격증 검색">
 
@@ -316,6 +363,80 @@ fetch("./certs.json", { cache: "no-cache" })
     }
   })
   .catch(() => {});
+
+/* 시험 일정. 날짜는 schedule.json 한 곳에만 적고, 남은 날은 한국 시각으로 센다 */
+const planBtn = document.getElementById("planBtn"), planBox = document.getElementById("plan");
+let PLAN = null, planAt = "", planAll = false;
+const dayNo = d => Date.parse(d) / 864e5;
+const dayTxt = d => { const t = new Date(d); return `${t.getUTCMonth() + 1}/${t.getUTCDate()}(${"일월화수목금토"[t.getUTCDay()]})`; };
+
+/* "01-05~01-08"처럼 적힌 기간이 지났는지(past), 하는 중인지(live), 며칠 남았는지(soon) 본다 */
+function phase(txt, kind, g) {
+  if (!/\d/.test(txt || "")) return { html: esc(txt), state: "" };
+  const runs = txt.split(",").map(r => r.split("~").map(d => `${PLAN.year}-${d}`)), ends = runs.map(r => r[r.length - 1]);
+  const kst = new Date(Date.now() + 324e5).toISOString(), now = kst.slice(0, 10), hour = +kst.slice(11, 13);
+  const [open, close] = kind === "접수" && g.hours ? g.hours : [0, 24];
+  const html = runs.map(r => r.map((d, i) => `<i>${dayTxt(d)}${i < r.length - 1 ? "~</i><wbr>" : "</i>"}`).join("")).join(kind === "발표" ? "<s> · </s>" : "<s>, </s>");
+  const to = ends[ends.length - 1], from = kind === "발표" ? ends.find(d => d >= now) || to : runs[0][0], left = dayNo(from) - dayNo(now);
+  if (now > to || (now === to && hour >= close)) return { html, state: "past" };
+  if (left > 0) return { html, state: "soon", left, say: `${kind} D-${left}` };
+  if (left === 0 && hour < open) return { html, state: "soon", left, say: `${kind} 오늘 ${open}시부터` };
+  return { html, state: "live", left: 0, say: kind === "접수" ? `접수 중 · ${now === to ? "오늘" + (close < 24 ? ` ${close}시` : "") : dayTxt(to)}까지` : kind === "시험" ? "시험 기간" : "오늘 발표" };
+}
+const planCols = g => g.cols || ["접수", "시험", "발표"];
+/* 한 묶음의 모든 칸. 하는 중인 칸과 가장 가까운 칸 하나에 표시(on)를 한다. 접을 만큼 긴 목록은 필기와 실기를 따로 센다 */
+function planCells(g) {
+  const all = g.blocks.map(b => b.rows.map(r => planCols(g).map((k, i) => ({ kind: k, row: r[0], block: b.name, ...phase(r[i + 1], k, g) }))));
+  (g.fold ? all.map(b => b.flat()) : [all.flat(2)]).forEach(cells => {
+    const next = cells.filter(c => c.state === "soon").sort((a, b) => a.left - b.left)[0];
+    cells.forEach(c => { c.on = c.state === "live" || c === next; });
+  });
+  return all;
+}
+/* 단추에는 정기 시험에서 가장 가까운 접수를 적는다. 접수가 다 끝나면 남은 시험이나 발표를 적는다 */
+function drawPlanBtn() {
+  const cells = PLAN.groups.filter(g => g.card).flatMap(g => planCells(g).flat(2).map(c => ({ ...c, g }))).filter(c => c.state === "live" || c.state === "soon");
+  const first = list => list.sort((a, b) => (a.state === "live" ? -1 : a.left) - (b.state === "live" ? -1 : b.left))[0];
+  const c = first(cells.filter(c => c.kind === "접수")) || first(cells);
+  planBtn.firstChild.textContent = `${PLAN.year}년 시험 일정`;
+  document.getElementById("planNext").textContent = c ? `${c.g.short || c.g.name} ${c.block} ${c.row} ${c.say}` : `${PLAN.year}년 일정이 모두 끝났어요`;
+  planAt = planAt || (c || { g: PLAN.groups[0] }).g.id;
+}
+function drawPlan() {
+  const g = PLAN.groups.find(x => x.id === planAt) || PLAN.groups[0], cols = planCols(g), cells = planCells(g), wide = cols.length + 1;
+  const body = g.blocks.map((b, bi) => {
+    const rows = cells[bi], begin = rows.findIndex(r => r.some(c => c.state === "live" || c.state === "soon"));
+    const shown = i => !g.fold || planAll || (i >= (begin < 0 ? rows.length - g.fold : begin) && i < (begin < 0 ? rows.length : begin + g.fold));
+    const says = rows.flat().filter(c => c.on).map(c => ` <span class="pl-d">${rows.length > 1 ? esc(c.row) + " " : ""}${esc(c.say)}</span>`).join("");
+    return `<tbody><tr class="pl-h"><th colspan="${wide}" scope="rowgroup"${begin < 0 ? ' class="past"' : ""}>${esc(b.name)}${says}</th></tr>` +
+      rows.map((r, i) => shown(i) ? `<tr><th scope="row"${r.every(c => c.state === "past" || !c.state) ? ' class="past"' : ""}>${esc(b.rows[i][0])}</th>` + r.map(c => `<td class="${c.on ? "on" : c.state}">${c.html}</td>`).join("") + `</tr>` : "").join("") +
+      (b.notes || []).map(n => `<tr class="pl-n"><td colspan="${wide}">${esc(n)}</td></tr>`).join("") + `</tbody>`;
+  }).join("");
+  planBox.innerHTML = `<div class="pl-tabs">` + PLAN.groups.map(x => `<button type="button" data-plan="${esc(x.id)}" aria-pressed="${x === g}">${esc(x.name)}</button>`).join("") + `</div>` +
+    `<p>${esc(g.certs)}</p>` +
+    `<table class="pl c${cols.length}"><colgroup><col>${"<col>".repeat(cols.length)}</colgroup><thead><tr><th scope="col">구분</th>${cols.map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>${body}</table>` +
+    (g.fold ? `<p style="margin:0 0 12px"><button type="button" data-all>${planAll ? "가까운 회차만 보기" : "모든 회차 보기"}</button></p>` : "") +
+    `<ul class="pl-tips">${g.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` +
+    `<div class="pl-end"><p>자료: <a href="${esc(g.source[1])}" target="_blank" rel="noopener">${esc(g.source[0])}</a>, ${esc(PLAN.checked.replace(/-/g, "."))} 확인. 일정은 바뀔 수 있으니 접수 전에 한 번 더 확인하세요.</p><button type="button" data-close>접기</button></div>`;
+}
+const loadPlan = () => fetch("./schedule.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(new Error("schedule"))).then(d => { PLAN = d; drawPlanBtn(); });
+function openPlan(on) {
+  planBox.hidden = !on; planBtn.setAttribute("aria-expanded", String(on));
+  if (!on) return;
+  if (PLAN) return drawPlan();
+  planBox.innerHTML = `<p>일정을 불러오는 중이에요.</p>`;
+  loadPlan().then(drawPlan, () => { planBox.innerHTML = `<p>일정을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.</p>`; });
+}
+planBtn.onclick = () => openPlan(planBox.hidden);
+planBox.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if ("close" in b.dataset) { openPlan(false); planBtn.focus(); return; }
+  if ("all" in b.dataset) planAll = !planAll; else { planAt = b.dataset.plan; planAll = false; }
+  drawPlan();
+  const again = planBox.querySelector("all" in b.dataset ? "[data-all]" : `[data-plan="${planAt}"]`); if (again) again.focus({ preventScroll: true });
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden && PLAN) { drawPlanBtn(); if (!planBox.hidden) drawPlan(); } });   /* 켜 둔 채 날이 바뀌어도 남은 날이 맞게 */
+loadPlan().catch(() => {});
 
 /* 색상 반전 (라이트/다크 모드) 공통 동기화 */
 const THEME_LS = "cbt-theme-v1";
