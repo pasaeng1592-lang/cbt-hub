@@ -1,11 +1,11 @@
 {
   "hubUrl": "https://pasaeng1592-lang.github.io/cbt-hub/",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-28",
   "groups": [
     {
       "id": "hrdk",
       "name": "국가기술자격",
-      "desc": "한국산업인력공단 (큐넷) 필기 기출 · 복원"
+      "desc": "한국산업인력공단 (큐넷) 필기 기출 · 복원 · 실기 실습"
     },
     {
       "id": "etc",
@@ -33,6 +33,16 @@
       "count": "12,700문항",
       "questions": 12700,
       "url": "https://pasaeng1592-lang.github.io/electric-cbt/"
+    },
+    {
+      "id": "elec-prac",
+      "group": "hrdk",
+      "name": "전기 실기",
+      "title": "전기기능사 실기 제어판 배선 실습",
+      "sub": "공개문제 1~18번 · 배선 · 벨시험 · 동작시험 · 자동 채점 · 정답 회로 보기",
+      "count": "18문제",
+      "questions": 0,
+      "url": "https://pasaeng1592-lang.github.io/panel-sim/"
     },
     {
       "id": "gas",
