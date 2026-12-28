@@ -23,7 +23,7 @@
 - **AICE Associate (KT AI 활용능력)**: https://pasaeng1592-lang.github.io/aice-associate/
 
 ## 새 자격증 추가 방법
-새로운 자격증 저장소나 이 저장소의 하위 폴더에 페이지를 만든 뒤 `certs.json`의 `certs` 배열에 `"group": "hrdk"` 또는 `"group": "etc"`를 지정해 항목 하나만 추가하면, 첫 화면과 기존 모든 문제집의 상단 이동 바에 새 자격증이 자동으로 표시됩니다. 실기는 `"group": "hrdk"`에 `"tab": "practical"`도 같이 적으면 첫 화면의 실기 탭에 들어갑니다(적지 않으면 `hrdk`는 필기 탭, `etc`는 기타 · AI 탭).
+새로운 자격증 저장소나 이 저장소의 하위 폴더에 페이지를 만든 뒤 `certs.json`의 `certs` 배열에 `"group": "hrdk"` 또는 `"group": "etc"`를 지정해 항목 하나만 추가하면, 첫 화면과 기존 모든 문제집의 상단 이동 바에 새 자격증이 자동으로 표시됩니다. 실기는 `"group": "hrdk"`에 `"tab": "practical"`도 같이 적으면 첫 화면과 이동 바 모두에서 실기 칸에 들어갑니다(적지 않으면 `hrdk`는 필기, `etc`는 기타 · AI).
 
 ## 에너지관리·지게차 문제 추가 방법
 문제는 `energy-cbt/rounds/`와 `forklift-cbt/rounds/`에 회분마다 텍스트 파일 하나로 들어 있습니다. 파일을 더하고 `list.txt`에 이름을 한 줄 적으면 화면에 바로 나옵니다. 형식, 규칙, 남은 회분은 [QUESTION_GUIDE.md](QUESTION_GUIDE.md)에 있고, `python3 check_rounds.py`로 검사합니다.
