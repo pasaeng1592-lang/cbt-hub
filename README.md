@@ -24,6 +24,6 @@
 문제는 `energy-cbt/rounds/`와 `forklift-cbt/rounds/`에 회분마다 텍스트 파일 하나로 들어 있습니다. 파일을 더하고 `list.txt`에 이름을 한 줄 적으면 화면에 바로 나옵니다. 형식, 규칙, 남은 회분은 [QUESTION_GUIDE.md](QUESTION_GUIDE.md)에 있고, `python3 check_rounds.py`로 검사합니다.
 
 ## 첫 화면 꾸미기 (`index.html`, `screen/`)
-- 머리말의 **화면** 단추에서 기본 화면(라이트·다크)과 금문교(움직임 모드·정지 모드)를 고릅니다. 고른 값은 브라우저에 저장됩니다.
+- 머리말의 **화면** 단추에서 기본 화면(라이트·다크)과 금문교(움직임 모드·정지 모드)를 고릅니다. 고른 값은 브라우저에 저장됩니다. 고른 적이 없으면 라이트 금문교(움직임 모드)로 시작합니다.
 - 금문교 사진과 영상은 KEHN HERMANO의 [Sunrise at Golden Gate Bridge](https://www.pexels.com/video/sunrise-at-golden-gate-bridge-6657004/)입니다. CC0는 아니고 [Pexels 라이선스](https://www.pexels.com/license/)를 따릅니다(무료로 쓰고 고칠 수 있으며 출처 표시는 의무가 아님). 해가 비치는 5.6초 구간에서 탑을 화면에 고정하고, 천천히 갔다 돌아오게 이어 19초 반복 영상(소리 없음)으로 만들었습니다. 다크에서는 CSS로 노을빛을 곱해 더 짙게 보입니다.
 - `screen/lp.js`는 숨은 기능입니다. 설명은 파일 맨 위 주석에 있습니다.
