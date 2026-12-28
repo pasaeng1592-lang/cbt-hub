@@ -37,14 +37,14 @@ try {
   :root:not([data-theme="light"]) {
     --paper: #10151b; --card: #18202a; --ink: #e5ebf2; --muted: #9ba7b6; --line: #2a3441;
     --accent: #5fc1e6; --accent-soft: #14303c; --good: #5ccb8d; --good-soft: #15301f;
-    --glass: rgba(17, 24, 33, .9); --glass-thin: rgba(17, 24, 33, .76); --dusk: linear-gradient(rgba(6, 12, 26, .66), rgba(6, 12, 26, .5));
+    --glass: rgba(17, 24, 33, .9); --glass-thin: rgba(17, 24, 33, .76); --dusk: radial-gradient(circle at var(--sun), #fff3df, rgba(255, 226, 184, .75) 7%, transparent 24%), linear-gradient(#5d6796, #f0a271 42%, #c27d5e 70%, #8d6058);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #10151b; --card: #18202a; --ink: #e5ebf2; --muted: #9ba7b6; --line: #2a3441;
   --accent: #5fc1e6; --accent-soft: #14303c; --good: #5ccb8d; --good-soft: #15301f;
-  --glass: rgba(17, 24, 33, .9); --glass-thin: rgba(17, 24, 33, .76); --dusk: linear-gradient(rgba(6, 12, 26, .66), rgba(6, 12, 26, .5));
+  --glass: rgba(17, 24, 33, .9); --glass-thin: rgba(17, 24, 33, .76); --dusk: radial-gradient(circle at var(--sun), #fff3df, rgba(255, 226, 184, .75) 7%, transparent 24%), linear-gradient(#5d6796, #f0a271 42%, #c27d5e 70%, #8d6058);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -107,24 +107,24 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
 .foot { color: var(--muted); font-size: 13px; padding: 28px 0 8px; display: grid; gap: 4px; }
 /* 금문교 화면: 실제로 찍은 사진(정지)과 영상(움직임). 좁은 화면은 위쪽 띠, 넓은 화면은 전체 배경 */
 .gg { display: none; }
-[data-screen="bridge"] { --hero: clamp(160px, 36vh, 380px); }
+[data-screen="bridge"] { --hero: clamp(160px, 36vh, 380px); --sun: 73% 37%; }
 [data-screen="bridge"] .gg { display: block; position: absolute; z-index: -1; inset: 0 0 auto; height: calc(var(--hero) + 140px); overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
-.gg > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 71% 60%; }
+.gg > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 97% 50%; }
 .gg video { opacity: 0; transition: opacity .6s; }
 .gg video.on { opacity: 1; }
-.gg::after { content: ""; position: absolute; inset: 0; background: var(--dusk); }
+.gg::after { content: ""; position: absolute; inset: 0; background: var(--dusk); mix-blend-mode: multiply; }   /* 다크: 빛을 곱해 더 짙은 노을로 */
 [data-screen="bridge"] main { padding-top: var(--hero); }
 [data-screen="bridge"] .bar { background: var(--glass-thin); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
 [data-screen="bridge"] .navbtn:not(:hover, [aria-expanded="true"]) { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
-[data-screen="bridge"] .intro { padding: 16px 18px; margin-bottom: 14px; border-radius: 14px; background: var(--glass-thin); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
+[data-screen="bridge"] .intro { --px: 18px; --py: 16px; padding: 16px 18px; margin-bottom: 14px; border-radius: 14px; background: var(--glass-thin); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
 [data-screen="bridge"] .intro .lead { margin-bottom: 0; color: var(--ink); }
 [data-screen="bridge"] :is(.crumb, .credit) { color: var(--ink); }
-@media (min-width: 1080px) {   /* 목록을 오른쪽에 두고 왼쪽에 탑과 도로가 보이게 한다 */
-  [data-screen="bridge"] { --side: clamp(20px, 3.4vw, 76px); }
-  [data-screen="bridge"] .wrap { margin-right: var(--side); }
+@media (min-width: 1080px) {   /* 목록을 왼쪽에 두고 오른쪽에 탑과 해가 보이게 한다 */
+  [data-screen="bridge"] { --side: clamp(20px, 3.4vw, 76px); --sun: 85% 34%; }
+  [data-screen="bridge"] .wrap { margin-left: var(--side); }
   [data-screen="bridge"] main { padding-top: 24px; }
   [data-screen="bridge"] .gg { position: fixed; height: 100vh; -webkit-mask: none; mask: none; }
-  .gg > * { inset: 50% 0 auto auto; width: max(100vw, 177.8vh, calc(1674px + 2.2 * var(--side, 0px))); max-width: none; height: auto; aspect-ratio: 16 / 9; transform: translateY(-50%); }
+  .gg > * { object-position: 100% 58%; }
   [data-screen="bridge"] :is(.stat, .search, .unit, .empty) { background: var(--glass); }
   [data-screen="bridge"] .sec-head { padding: 7px 12px; border-radius: 10px; background: var(--glass); }
   [data-screen="bridge"] .foot { margin-top: 28px; padding: 12px 14px; border-radius: 10px; background: var(--glass); }
@@ -161,7 +161,7 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
               <label><input type="radio" name="screenPick" value="still"><span class="pv"><img src="./screen/bridge-thumb.jpg" alt="" loading="lazy"><svg viewBox="0 0 136 74" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="68" cy="37" r="15" fill="rgba(10,18,28,.55)"/><path fill="#fff" d="M61.5 29.5H66v15h-4.5zM70 29.5h4.5v15H70z"/></svg></span><span class="nm">정지 모드</span></label>
             </div>
           </fieldset>
-          <p>실제로 찍은 금문교예요. 다크에서는 어둡게 보여요.<br>촬영 Liemedia · Pixabay (CC0)</p>
+          <p>해 뜰 무렵에 실제로 찍은 금문교예요. 다크에서는 더 짙은 노을빛이 돼요.<br>촬영 KEHN HERMANO · Pexels</p>
         </div>
       </div>
       <button class="navbtn" id="themeBtn" type="button" title="색상 반전 (라이트/다크 전환)">☾ 다크</button>
@@ -357,7 +357,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !screenMen
 if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { syncThemeBtn(); applyScreen(); });
 applyScreen();
 
-/* 이름을 누르면 숨은 LP 플레이어가 나온다 (누를 때 처음 불러온다) */
+/* 이름을 누르면 제목 옆에 작은 턴테이블이 나온다 (누를 때 처음 불러온다) */
 const meBtn = document.getElementById("meBtn");
 meBtn.onclick = () => loadScript("./screen/lp.js").then(() => LP.toggle(meBtn)).catch(() => {});
 </script>

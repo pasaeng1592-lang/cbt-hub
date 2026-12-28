@@ -25,5 +25,5 @@
 
 ## 첫 화면 꾸미기 (`index.html`, `screen/`)
 - 머리말의 **화면** 단추에서 기본 화면(라이트·다크)과 금문교(움직임 모드·정지 모드)를 고릅니다. 고른 값은 브라우저에 저장됩니다.
-- 금문교 사진과 영상은 Liemedia의 [Golden Gate Bridge in coastal fog](https://pixabay.com/videos/golden-gate-bridge-san-francisco-17962/)입니다. 2018년 8월 28일에 올라온 자료로, Pixabay 약관에 따라 2019년 1월 9일 전에 올라온 자료는 CC0입니다. 앞 12초에서 흔들림을 없애고 끝과 처음을 겹쳐 10.6초 반복 영상(소리 없음)으로 줄였습니다.
+- 금문교 사진과 영상은 KEHN HERMANO의 [Sunrise at Golden Gate Bridge](https://www.pexels.com/video/sunrise-at-golden-gate-bridge-6657004/)입니다. CC0는 아니고 [Pexels 라이선스](https://www.pexels.com/license/)를 따릅니다(무료로 쓰고 고칠 수 있으며 출처 표시는 의무가 아님). 해가 비치는 5.6초 구간에서 탑을 화면에 고정하고, 천천히 갔다 돌아오게 이어 19초 반복 영상(소리 없음)으로 만들었습니다. 다크에서는 CSS로 노을빛을 곱해 더 짙게 보입니다.
 - `screen/lp.js`는 숨은 기능입니다. 설명은 파일 맨 위 주석에 있습니다.
