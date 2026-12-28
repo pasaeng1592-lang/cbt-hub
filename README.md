@@ -4,10 +4,11 @@
 
 각 자격증 페이지 상단의 **분야 이동 바**가 공통으로 참조하는 목록(`certs.json`) 및 통합 포털 페이지입니다.
 
-## 국가기술자격 (한국산업인력공단)
+첫 화면은 **국가기술자격 필기 · 국가기술자격 실기 · 기타 · AI** 세 탭으로 나뉩니다.
+
+## 국가기술자격 필기 (한국산업인력공단)
 - **기계**: https://pasaeng1592-lang.github.io/mechanical-engineer-quiz/
 - **전기**: https://pasaeng1592-lang.github.io/electric-cbt/ (149회차 · 12,700문항)
-- **전기기능사 실기**: https://pasaeng1592-lang.github.io/panel-sim/ (제어판 배선 실습 · 공개문제 1~18번)
 - **가스**: https://pasaeng1592-lang.github.io/gas-cbt/
 - **위험물산업기사**: https://pasaeng1592-lang.github.io/hazmat-cbt/ (45회차 · 2,698문항)
 - **용접 (용접기사 · 피복아크용접기능사 · CO2용접기능사)**: https://pasaeng1592-lang.github.io/welding-cbt/ (80회차 · 5,677문항)
@@ -15,11 +16,14 @@
 - **에너지관리 (에너지관리기사 · 산업기사 · 기능사)**: https://pasaeng1592-lang.github.io/cbt-hub/energy-cbt/ (기사·산업기사 2017~2026년 10개년, 기능사 2011~2016년 6회분 기출 재구성 · 1,960문항)
 - **지게차운전기능사**: https://pasaeng1592-lang.github.io/cbt-hub/forklift-cbt/ (2006~2011년 기출 재구성 24회분 · 종합 연습 포함 1,500문항)
 
-## 기타 · AI 자격증 (비 산업인력공단)
+## 국가기술자격 실기 (한국산업인력공단)
+- **전기기능사 실기**: https://pasaeng1592-lang.github.io/panel-sim/ (제어판 배선 실습 · 공개문제 1~18번)
+
+## 기타 · AI (비 산업인력공단)
 - **AICE Associate (KT AI 활용능력)**: https://pasaeng1592-lang.github.io/aice-associate/
 
 ## 새 자격증 추가 방법
-새로운 자격증 저장소나 이 저장소의 하위 폴더에 페이지를 만든 뒤 `certs.json`의 `certs` 배열에 `"group": "hrdk"` 또는 `"group": "etc"`를 지정해 항목 하나만 추가하면, 기존 모든 사이트의 상단 이동 바에 새 자격증 버튼이 자동으로 표시됩니다.
+새로운 자격증 저장소나 이 저장소의 하위 폴더에 페이지를 만든 뒤 `certs.json`의 `certs` 배열에 `"group": "hrdk"` 또는 `"group": "etc"`를 지정해 항목 하나만 추가하면, 첫 화면과 기존 모든 문제집의 상단 이동 바에 새 자격증이 자동으로 표시됩니다. 실기는 `"group": "hrdk"`에 `"tab": "practical"`도 같이 적으면 첫 화면의 실기 탭에 들어갑니다(적지 않으면 `hrdk`는 필기 탭, `etc`는 기타 · AI 탭).
 
 ## 에너지관리·지게차 문제 추가 방법
 문제는 `energy-cbt/rounds/`와 `forklift-cbt/rounds/`에 회분마다 텍스트 파일 하나로 들어 있습니다. 파일을 더하고 `list.txt`에 이름을 한 줄 적으면 화면에 바로 나옵니다. 형식, 규칙, 남은 회분은 [QUESTION_GUIDE.md](QUESTION_GUIDE.md)에 있고, `python3 check_rounds.py`로 검사합니다.
