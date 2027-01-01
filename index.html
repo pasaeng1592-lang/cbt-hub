@@ -31,7 +31,6 @@
   --good: #23784a;
   --good-soft: #e3f3ea;
   --glass: rgba(255, 255, 255, .92); --glass-thin: rgba(255, 255, 255, .8);
-  --dusk: none;
   --font-display: "Gowun Batang", "Nanum Myeongjo", serif;
   --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color-scheme: light;
@@ -40,14 +39,14 @@
   :root:not([data-theme="light"]) {
     --paper: #10151b; --card: #18202a; --ink: #e5ebf2; --muted: #9ba7b6; --line: #2a3441;
     --accent: #5fc1e6; --accent-soft: #14303c; --good: #5ccb8d; --good-soft: #15301f;
-    --glass: rgba(17, 24, 33, .9); --glass-thin: rgba(17, 24, 33, .76); --dusk: radial-gradient(circle at var(--sun), #fff3df, rgba(255, 226, 184, .75) 7%, transparent 24%), linear-gradient(#5d6796, #f0a271 42%, #c27d5e 70%, #8d6058);
+    --glass: rgba(17, 24, 33, .9); --glass-thin: rgba(17, 24, 33, .76);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #10151b; --card: #18202a; --ink: #e5ebf2; --muted: #9ba7b6; --line: #2a3441;
   --accent: #5fc1e6; --accent-soft: #14303c; --good: #5ccb8d; --good-soft: #15301f;
-  --glass: rgba(17, 24, 33, .9); --glass-thin: rgba(17, 24, 33, .76); --dusk: radial-gradient(circle at var(--sun), #fff3df, rgba(255, 226, 184, .75) 7%, transparent 24%), linear-gradient(#5d6796, #f0a271 42%, #c27d5e 70%, #8d6058);
+  --glass: rgba(17, 24, 33, .9); --glass-thin: rgba(17, 24, 33, .76);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -181,26 +180,33 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
 .work .tbd { color: var(--muted); background: none; box-shadow: inset 0 0 0 1px var(--line); }
 .w-note { margin: 14px 2px 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
 .foot { color: var(--muted); font-size: 13px; padding: 28px 0 8px; display: grid; gap: 4px; }
-/* 금문교 화면: 실제로 찍은 사진(정지)과 영상(움직임). 좁은 화면은 위쪽 띠, 넓은 화면은 전체 배경 */
+/* 배경 화면: 금문교 사진(정지) 또는 금문교·한강 일출·여의도 영상(움직임). 좁은 화면은 위쪽 띠, 넓은 화면은 전체 배경 */
 .gg { display: none; }
-[data-screen="bridge"] { --hero: clamp(160px, 36vh, 380px); --sun: 73% 37%; }
+[data-screen="bridge"] { --hero: clamp(160px, 36vh, 380px); }
 [data-screen="bridge"] .gg { display: block; position: absolute; z-index: -1; inset: 0 0 auto; height: calc(var(--hero) + 140px); overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
-.gg > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 97% 50%; }
-.gg video { opacity: 0; transition: opacity .6s; }
-.gg video.on { opacity: 1; }
-.gg::after { content: ""; position: absolute; inset: 0; background: var(--dusk); mix-blend-mode: multiply; }   /* 다크: 빛을 곱해 더 짙은 노을로 */
+.sc { --at: 97% 50%; --sun: ellipse 170% 80% at 68% 37%; --tone: #5d6796, #f0a271 42%, #c27d5e 70%, #8d6058; position: absolute; inset: 0; isolation: isolate; opacity: 0; }   /* --at: 보여 줄 자리, --sun: 해가 비치는 자리, --tone: 다크에서 곱할 빛 */
+.sc.on { opacity: 1; }
+.sc.top { z-index: 1; transition: opacity 1.2s ease-in-out; }   /* 다음 장면이 위에서 서서히 나타난다 (스크립트의 FADE와 같은 시간) */
+.sc > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at); }
+.sc img + video { opacity: 0; transition: opacity .6s; }
+.sc img + video.on { opacity: 1; }
+[data-sc="sunrise"] { --at: 36% 50%; --sun: circle at 23% 39%; }
+[data-sc="yeouido"] { --at: 28% 50%; --sun: circle at -100% -100%; --tone: #4b5a92, #8f8fc0 45%, #6d719c 72%, #4d5170; }
+[data-theme="dark"] .sc::after { content: ""; position: absolute; inset: 0; background: radial-gradient(var(--sun), #fff3df, rgba(255, 226, 184, .75) 7%, transparent 24%), linear-gradient(var(--tone)); mix-blend-mode: multiply; }   /* 다크: 빛을 곱해 더 짙은 노을로 */
 [data-screen="bridge"] main { padding-top: var(--hero); }
 [data-screen="bridge"] .bar { background: var(--glass-thin); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
 [data-screen="bridge"] .navbtn:not(:hover, [aria-expanded="true"]) { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
 [data-screen="bridge"] .intro { --px: 18px; --py: 16px; padding: 16px 18px; margin-bottom: 14px; border-radius: 14px; background: var(--glass-thin); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
 [data-screen="bridge"] .intro .lead { margin-bottom: 0; color: var(--ink); }
 [data-screen="bridge"] :is(.crumb, .credit) { color: var(--ink); }
-@media (min-width: 1080px) {   /* 목록을 왼쪽에 두고 오른쪽에 탑과 해가 보이게 한다 */
-  [data-screen="bridge"] { --side: clamp(20px, 3.4vw, 76px); --sun: 85% 34%; }
+@media (min-width: 1080px) {   /* 목록을 왼쪽에 두고 오른쪽에 탑과 해, 스카이라인이 보이게 한다 */
+  [data-screen="bridge"] { --side: clamp(20px, 3.4vw, 76px); }
   [data-screen="bridge"] .wrap { margin-left: var(--side); }
   [data-screen="bridge"] main { padding-top: 24px; }
   [data-screen="bridge"] .gg { position: fixed; height: 100vh; -webkit-mask: none; mask: none; }
-  .gg > * { object-position: 100% 58%; }
+  .sc { --at: 100% 58%; --sun: ellipse 125% 95% at 83% 36%; }
+  [data-sc="sunrise"] { --at: 100% 100%; --sun: circle at 65% 49%; }
+  [data-sc="yeouido"] { --at: 100% 50%; --sun: circle at -100% -100%; }
   [data-screen="bridge"] :is(.stat, .planbox, .search, .tab, .unit, .work, .empty) { background: var(--glass); }
   [data-screen="bridge"] .w-note { margin-inline: 0; padding: 8px 12px; border-radius: 10px; background: var(--glass); }
   [data-screen="bridge"] .sec-head { padding: 7px 12px; border-radius: 10px; background: var(--glass); }
@@ -231,7 +237,7 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
 </style>
 </head>
 <body>
-<div class="gg" id="gg" aria-hidden="true"></div>
+<div class="gg" id="gg" aria-hidden="true"><div class="sc on" data-sc="bridge"></div><div class="sc" data-sc="sunrise"></div><div class="sc" data-sc="yeouido"></div></div>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="./">자격증 통합 기출 · 실습 모음</a>
@@ -247,13 +253,13 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
             </div>
           </fieldset>
           <fieldset>
-            <legend>금문교</legend>
+            <legend>금문교 · 서울</legend>
             <div class="two">
-              <label><input type="radio" name="screenPick" value="motion"><span class="pv"><img src="./screen/bridge-thumb.jpg" alt="" loading="lazy"><svg viewBox="0 0 136 74" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="68" cy="37" r="15" fill="rgba(10,18,28,.55)"/><path fill="#fff" d="M63.5 28.5l13 8.5-13 8.5z"/></svg></span><span class="nm">움직임 모드</span></label>
+              <label><input type="radio" name="screenPick" value="motion"><span class="pv"><img src="./screen/scenes-thumb.jpg" alt="" loading="lazy"><svg viewBox="0 0 136 74" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="68" cy="37" r="15" fill="rgba(10,18,28,.55)"/><path fill="#fff" d="M63.5 28.5l13 8.5-13 8.5z"/></svg></span><span class="nm">움직임 모드</span></label>
               <label><input type="radio" name="screenPick" value="still"><span class="pv"><img src="./screen/bridge-thumb.jpg" alt="" loading="lazy"><svg viewBox="0 0 136 74" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="68" cy="37" r="15" fill="rgba(10,18,28,.55)"/><path fill="#fff" d="M61.5 29.5H66v15h-4.5zM70 29.5h4.5v15H70z"/></svg></span><span class="nm">정지 모드</span></label>
             </div>
           </fieldset>
-          <p>해 뜰 무렵에 실제로 찍은 금문교예요. 다크에서는 더 짙은 노을빛이 돼요.<br>촬영 KEHN HERMANO · Pexels</p>
+          <p>움직임 모드는 금문교 → 한강 일출 → 여의도 순서로 이어져요. 다크에서는 빛깔이 더 짙어져요.<br>촬영 KEHN HERMANO (Pexels) · YeonMedia, YounStudios (Pixabay)</p>
         </div>
       </div>
       <button class="navbtn" id="themeBtn" type="button" title="색상 반전 (라이트/다크 전환)">☾ 다크</button>
@@ -634,7 +640,7 @@ function loadScript(src) {
   });
 }
 
-/* 화면 고르기: 기본(라이트·다크) / 금문교(움직임·정지). 처음 온 사람은 라이트 금문교로 시작 */
+/* 화면 고르기: 기본(라이트·다크) / 금문교·서울(움직임·정지). 처음 온 사람은 라이트 금문교로 시작 */
 const SCREEN_LS = "cbt-screen-v1", MOTION_LS = "cbt-motion-v1";
 const calm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || !!(navigator.connection && navigator.connection.saveData);
 const view = { bridge: true, motion: !calm };   /* 움직임 줄이기나 데이터 절약을 켠 기기는 정지 모드로 시작 */
@@ -643,24 +649,65 @@ try {
   const m = localStorage.getItem(MOTION_LS); if (m) view.motion = m === "on";
 } catch (e) {}
 const screenBtn = document.getElementById("screenBtn"), screenMenu = document.getElementById("screenMenu"), gg = document.getElementById("gg");
-let clip = null, seen = true;
-function playClip() {
-  if (!clip) return;
-  if (view.bridge && view.motion && seen) { const p = clip.play(); if (p) p.catch(() => {}); }   /* 자동 재생이 막히면 사진이 그대로 보인다 */
-  else clip.pause();
+
+/* 움직임 모드: 금문교 → 한강 일출 → 여의도 → 다시 금문교. 모두 앞으로만 재생하고, 끝나 갈 때 다음 장면을 위에 서서히 겹친다 */
+const scenes = [...gg.children], wide = window.matchMedia("(min-width: 1080px)");
+const FADE = 1.2, PHOTO_AT = 3.6;   /* 초. 사진은 금문교 영상의 3.6초 장면이라, 처음에는 거기서 이어진다 */
+let clips = [], at = 0, want = 0, seen = true, fade = 0;   /* at: 지금 보이는 장면, want: 부른 장면 */
+const after = i => { let n = i; do n = (n + 1) % scenes.length; while (n !== i && clips[n] && clips[n].error); return n; };   /* 못 불러온 장면은 건너뛴다 */
+function clipOf(i) {   /* 영상은 차례가 다가올 때 하나씩 불러온다 */
+  if (clips[i]) return clips[i];
+  const v = clips[i] = document.createElement("video"), on = (type, fn) => v.addEventListener(type, () => { if (clips[i] === v) fn(); });
+  v.muted = v.playsInline = true; v.setAttribute("muted", ""); v.disableRemotePlayback = true; v.preload = "auto";
+  if (!i) on("loadedmetadata", () => { v.currentTime = PHOTO_AT; });
+  on("playing", () => showScene(i));
+  on("timeupdate", () => { if (i === at && v.duration - v.currentTime < FADE + .4 && after(i) !== i) callScene(after(i)); });
+  on("ended", () => { if (i === at) callScene(after(i)); });
+  on("error", () => { if (i === want && after(i) !== i) callScene(after(i)); });
+  v.src = `./screen/scene-${scenes[i].dataset.sc}${wide.matches ? "" : "-small"}.mp4`;
+  scenes[i].append(v);
+  return v;
 }
+function callScene(i) {
+  if (i === want && i !== at) return;   /* 이미 부른 장면 */
+  want = i;
+  const v = clipOf(i); if (v.currentTime) v.currentTime = 0;
+  playClip();
+}
+function showScene(i) {   /* 부른 장면이 실제로 움직이기 시작하면 그때 화면을 넘긴다. 그 전까지는 앞 장면이 남아 있다 */
+  if (i !== want) return;
+  clips[i].classList.add("on");
+  if (i !== at) {
+    at = i; scenes[i].classList.add("on", "top");
+    clearTimeout(fade); fade = setTimeout(rest, FADE * 1000 + 60);
+  }
+  clipOf(after(i));
+}
+function rest() {   /* 다 겹쳐져 가려진 앞 장면은 거두고 처음으로 감아 둔다 */
+  scenes.forEach((s, n) => {
+    s.classList.remove("top"); if (n === at) return;
+    s.classList.remove("on"); if (clips[n] && n !== want) { clips[n].pause(); clips[n].currentTime = 0; }
+  });
+}
+function toPhoto() {   /* 금문교 사진으로 되돌린다 */
+  clearTimeout(fade); at = want = 0;
+  scenes.forEach((s, n) => { s.classList.remove("top"); s.classList.toggle("on", !n); });
+  clips.forEach(v => { v.pause(); v.classList.remove("on"); });
+  if (clips[0] && clips[0].readyState) clips[0].currentTime = PHOTO_AT;
+}
+function playClip() {
+  if (view.bridge && view.motion && seen) { const p = clipOf(want).play(); if (p) p.catch(() => {}); }   /* 자동 재생이 막히면 사진이 그대로 보인다 */
+  else clips.forEach(v => v.pause());
+}
+wide.onchange = () => { toPhoto(); clips.forEach(v => { v.removeAttribute("src"); v.load(); v.remove(); }); clips = []; playClip(); };   /* 기기를 돌려 배치가 바뀌면 그 크기에 맞는 영상으로 다시 시작 */
 function applyScreen() {
   if (view.bridge) {
     document.documentElement.dataset.screen = "bridge";
-    if (!gg.firstChild) { const photo = new Image(); photo.alt = ""; photo.src = "./screen/bridge.jpg"; gg.append(photo); }
-    if (view.motion && !clip) {
-      clip = document.createElement("video");
-      clip.muted = clip.loop = clip.playsInline = true; clip.setAttribute("muted", ""); clip.disableRemotePlayback = true;
-      clip.src = innerWidth >= 1080 ? "./screen/bridge.mp4" : "./screen/bridge-small.mp4";
-      clip.addEventListener("playing", () => clip.classList.add("on"));
-      gg.append(clip);
+    if (!gg.querySelector("img")) {
+      const photo = new Image(); photo.alt = ""; photo.src = "./screen/bridge.jpg"; scenes[0].prepend(photo);
       if (window.IntersectionObserver) new IntersectionObserver(([e]) => { seen = e.isIntersecting; playClip(); }).observe(gg);   /* 안 보이면 쉰다 */
     }
+    if (!view.motion) toPhoto();
   } else delete document.documentElement.dataset.screen;
   playClip();
   const now = view.bridge ? (view.motion ? "motion" : "still") : (isDarkNow() ? "dark" : "light");

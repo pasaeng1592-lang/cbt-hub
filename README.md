@@ -47,6 +47,12 @@
 - 이 탭은 `certs.json`의 `tabs`에 넣지 않습니다. 그 목록은 문제집 이동 바도 함께 읽습니다.
 
 ## 첫 화면 꾸미기 (`index.html`, `screen/`)
-- 머리말의 **화면** 단추에서 기본 화면(라이트·다크)과 금문교(움직임 모드·정지 모드)를 고릅니다. 고른 값은 브라우저에 저장됩니다. 고른 적이 없으면 라이트 금문교(움직임 모드)로 시작합니다.
-- 금문교 사진과 영상은 KEHN HERMANO의 [Sunrise at Golden Gate Bridge](https://www.pexels.com/video/sunrise-at-golden-gate-bridge-6657004/)입니다. CC0는 아니고 [Pexels 라이선스](https://www.pexels.com/license/)를 따릅니다(무료로 쓰고 고칠 수 있으며 출처 표시는 의무가 아님). 해가 비치는 5.6초 구간에서 탑을 화면에 고정하고, 천천히 갔다 돌아오게 이어 19초 반복 영상(소리 없음)으로 만들었습니다. 다크에서는 CSS로 노을빛을 곱해 더 짙게 보입니다.
+- 머리말의 **화면** 단추에서 기본 화면(라이트·다크)과 금문교·서울(움직임 모드·정지 모드)을 고릅니다. 고른 값은 브라우저에 저장됩니다. 고른 적이 없으면 라이트 금문교(움직임 모드)로 시작합니다.
+- 움직임 모드는 금문교 → 한강 일출 → 여의도 → 다시 금문교 순서입니다. 세 영상(소리 없음)을 앞으로만 재생하고, 끝나 갈 때 다음 장면을 1.2초 동안 겹쳐 넘깁니다. 다음 영상은 앞 장면이 시작된 뒤에 불러오고, 못 불러온 장면은 건너뜁니다.
+- 처음에는 사진 `bridge.jpg`가 먼저 보이고, 금문교 영상의 같은 장면(3.6초)에서 이어집니다. 정지 모드는 이 사진만 씁니다. 사진이나 금문교 영상을 바꾸면 `index.html`의 `PHOTO_AT`도 맞춥니다.
+- 영상은 `screen/scene-*.mp4`(1920×1080, 창 너비 1080px 이상)와 `screen/scene-*-small.mp4`(1280×720, 그보다 좁은 화면)입니다. 넓은 화면에서는 목록이 왼쪽을 덮으므로 한강 일출과 여의도는 그림을 오른쪽으로 옮기고, 빈 왼쪽은 가장자리를 흐리게 이어 채웠습니다. 다크에서는 CSS로 빛을 곱해 더 짙게 보입니다.
+- 출처(셋 다 CC0는 아니지만 무료로 쓰고 고칠 수 있으며 출처 표시는 의무가 아님. 영상만 따로 다시 배포하거나 파는 것은 안 됨)
+  - 금문교: KEHN HERMANO, [Sunrise at Golden Gate Bridge](https://www.pexels.com/video/sunrise-at-golden-gate-bridge-6657004/) · [Pexels 라이선스](https://www.pexels.com/license/)
+  - 한강 일출: YeonMedia, [Pixabay 321203](https://pixabay.com/videos/seoul-south-korea-han-river-sunrise-321203/) · [Pixabay 콘텐츠 라이선스](https://pixabay.com/service/license-summary/)
+  - 여의도: YounStudios, [Pixabay 380253](https://pixabay.com/videos/yeouido-seoul-south-korea-han-river-380253/) · [Pixabay 콘텐츠 라이선스](https://pixabay.com/service/license-summary/)
 - `screen/lp.js`는 숨은 기능입니다. 설명은 파일 맨 위 주석에 있습니다.
