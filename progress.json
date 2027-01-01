@@ -1,0 +1,91 @@
+{
+  "note": "첫 화면 '현재 개선 작업' 탭에 나오는 내용이에요. 담당(who)·상태(state)·설명(about)만 고치면 돼요. 문항 수와 최근 반영은 화면이 깃허브에서 바로 읽어요.",
+  "checked": "2027-01-01",
+  "works": [
+    {
+      "id": "safety-notes",
+      "state": "doing",
+      "name": "산업안전기사",
+      "job": "문항별 상세해설",
+      "who": "GPT",
+      "about": "최신 회차부터 과거 회차 순으로 쓰고 있어요.",
+      "repo": "safety-cbt",
+      "url": "https://pasaeng1592-lang.github.io/safety-cbt/",
+      "bars": [
+        {
+          "name": "산업안전기사",
+          "total": 5805,
+          "n": 4109,
+          "base": 0,
+          "files": "^review-data.*\\.js$",
+          "each": "\"\\d{4}-\\d\\d-\\d\\d:\\d+\"(?=\\s*:)",
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "weld-notes",
+      "state": "doing",
+      "name": "용접기능사",
+      "job": "문항별 상세해설",
+      "who": "제미나이",
+      "about": "최신 회차부터 과거 회차 순으로 쓰고 있어요.",
+      "repo": "welding-cbt",
+      "dir": "review",
+      "url": "https://pasaeng1592-lang.github.io/welding-cbt/",
+      "bars": [
+        {
+          "name": "피복아크",
+          "total": 2340,
+          "n": 1160,
+          "base": 201,
+          "files": "^\\d{4}-.*\\.js$",
+          "each": "\\bsign\"?\\s*:\\s*\\d+"
+        },
+        {
+          "name": "CO₂",
+          "total": 1140,
+          "n": 1080,
+          "base": 200,
+          "files": "^co2-.*\\.js$",
+          "each": "\\bsign\"?\\s*:\\s*\\d+"
+        }
+      ]
+    },
+    {
+      "id": "safety-text",
+      "state": "doing",
+      "name": "산업안전기사",
+      "job": "깨져 보이는 해설 글자 고치기",
+      "who": "Claude",
+      "about": "해설에 그대로 보이던 \\n, 수식 기호, 그림 좌표를 읽기 쉬운 글로 바꾸고 있어요. 약 1,180문항이에요."
+    },
+    {
+      "id": "recent-rounds",
+      "state": "wait",
+      "name": "산업안전기사 · 피복아크",
+      "job": "2026년 1·2회 해설 더 자세히 쓰기",
+      "about": "360문항의 해설이 300자 안팎이라 다른 회차보다 짧아요."
+    },
+    {
+      "id": "weld-compare",
+      "state": "wait",
+      "name": "용접기능사",
+      "job": "비교 학습 표 채우기",
+      "who": "제미나이",
+      "about": "최근에 쓴 해설에 비교 학습 표가 빠져 있어요. 남은 문항을 다 쓴 뒤에 시작해요."
+    },
+    {
+      "id": "safety-source",
+      "state": "wait",
+      "name": "산업안전기사",
+      "job": "문제에 남은 깨진 기호 고치기",
+      "about": "문제와 기본 해설에 '≤ft(' 같은 글자가 9문항 남아 있어요."
+    }
+  ],
+  "last": {"safety-cbt": ["416c301", "2026-12-31T21:41:21+09:00", "산업안전기사 2014.08.17 55~66번 보기별 해설 및 캐시 버전 갱신"], "welding-cbt": ["152a4e2", "2027-01-01T10:26:50+09:00", "CO₂ 2012.04.08 46~60번 완료 및 피복아크 2017년 1회 1~20번 상세해설 추가"]},
+  "counted": {
+    "safety-cbt": {"b38dc3c0e75afc4362fd185147cd3117f3cd01a6": 303, "1d08bacda935859df915100ae59afaf613973998": 3806},
+    "welding-cbt": {"a0139ab2e09cdb84ddf35318bee26e741effc7b7": 20, "b8649bc6bfee5420a317666a5294a2d5f8420e03": 60, "dcddbd02df82e5b394247abc76679d62403058d5": 60, "1c59510278cf0c708a4dc662d6ecf57deda0973d": 60, "fc0128737955eaddc57efe17201b34db1760361f": 60, "e3d98e543842a84e400b2e36dc2b750a766c4f80": 60, "f2010fa50b9286018d9e88b72ab422c42d50ddd1": 60, "8e5b4ecb4b24fa7a1a7cb83fac33731a691b5385": 59, "80a154bfef1f1eefb0b622a9692d980bfc9a8283": 60, "392f50e8bdf497e4d2f4b8a3061b7894804f7152": 60, "dee9f4d7dfa5a1a8180046cd06230c4af751f4cb": 60, "3ae67dbb7bc9b116bce1278e86cfbce9769ef626": 60, "738293e2259c74f409aec1f496f8b14b28432e00": 60, "edbde2ee4e10c9d85267b2b36c9b8718c580f212": 60, "35d6d20de15121929b1f2dcf7d073b63a1d4b8cc": 60, "6ea49a7be1c351cd67fe8ccd90171f25ca159a6f": 60, "c7ab491918eec6cfcf6f0a0b32e9dba0d442b342": 40, "fe08867fc1f4738117296861fb0d716f45e1c727": 60, "f6f57534b2311546d0088fd4cc81feb5dc39a32d": 60, "2a5b8ab4a82572b978f40add71563b480ef31445": 60, "3a54ee172fc0ab604c997d53a3e7bee2a0e3fafb": 60, "acd3a9655d5f0659523cf30380c166b8477d7632": 60, "014b24de6027510d8383be29d6e6c8f885164a3b": 60, "6842dd5a585420cfd268ebda70e3de04810edafe": 60, "bfe545be7a278e39489d275ecfe1ba897585aaae": 60, "e33bdd9f033f52acce99782cbc36209d1a53514b": 60, "0368d291512cc258e706cd3fff231c0be73b1cb8": 60, "1238b1a64a2dc21e09678f6676a4107749d088ce": 60, "549141a4f2588db35b3d3d636af28145de335bcd": 60, "f5fda2296672023e2d534a2159725d81900fd50a": 60, "c58467e3a6b55b106db6fabe11f067a1ca571e7c": 60, "856d073e5aa13a80df0940fe87c934924abfbaad": 40}
+  }
+}
