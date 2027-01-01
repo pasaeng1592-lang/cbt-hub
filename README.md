@@ -46,6 +46,39 @@
 - `tally`는 미리 세어 둔 값(파일 내용의 sha → 문항 수)이라 그대로 두어도 됩니다. 목록에 없는 파일은 화면이 새로 세어 브라우저에 기억합니다. 3MB가 넘는 파일이 바뀌면 이 값을 새로 적어야 합니다.
 - 이 탭은 `certs.json`의 `tabs`에 넣지 않습니다. 그 목록은 문제집 이동 바도 함께 읽습니다.
 
+## 학습 기록 합치기 (`sync.js`, `sync-panel.js`)
+PC와 휴대폰에서 푼 기록을 구글 계정으로 합치는 기능입니다. 모든 문제집의 `index.html` 맨 아래에서 `sync.js` 하나를 같이 불러옵니다.
+- **켜는 방법**: 기기마다 한 번 `https://pasaeng1592-lang.github.io/cbt-hub/?sync`를 열면 첫 화면에 '학습 기록 합치기' 칸이 생기고, 거기서 구글로 로그인합니다. 켜지 않은 기기에서는 아무 일도 하지 않고 화면도 그대로입니다.
+- **지금은 만든 사람 계정만** 쓸 수 있습니다(아래 규칙). 모두에게 열려면 규칙에서 메일 조건을 빼기 전에 개인정보 안내문과 '내 기록 지우기' 단추를 먼저 만들어야 합니다.
+- **Firebase 프로젝트 `cbt-records`**: 무료(Spark) 요금제이고 결제 계정을 잇지 않았습니다. 구글 로그인(Authentication)과 Cloud Firestore(서울)만 씁니다. 무료 한도를 넘으면 합치기만 쉬고 기록은 기기에 그대로 남습니다.
+- `sync.js`의 `apiKey`는 Firebase 웹 앱 번호라 공개되어도 됩니다. 각자 넣는 Gemini 키와는 다른 것이고, Gemini 키는 합치지도 내려받지도 않습니다.
+- **합치는 규칙**: 같은 문제는 나중에 푼 기록이 남고 푼 횟수는 큰 쪽을 씁니다. 모의고사 결과는 두 기기 것을 더해 최근 30개를 남깁니다. 북마크·형광펜·개념 확인·AICE 답안·제어판 연습 기록은 지난번에 합친 모습과 견주어 지운 것까지 맞춥니다.
+- **합치지 않는 것**: 이어서 풀기 위치, 타이머, 화면 설정, 제어판 배선·회로도 그림, Gemini 키.
+- **저장 모양**: `users/{uid}/keys/{기록 이름}` 문서에 `p`(조각)와 `s`(올린 시각)만 있습니다. 푼 기록은 회차마다 한 조각이라 달라진 회차만 올립니다.
+- **새 문제집을 만들 때**: 기록 이름을 `<종목>-quiz-h-v1`, `<종목>-quiz-mock-v1`, `cbt-tools-v1-…`, `cbt-concept-done-…`으로 맞추고 `sync.js`를 불러오면 됩니다. 종목 이름은 `sync-panel.js`의 `NAMES`에 적습니다. 다른 모양으로 저장하면 `sync.js`의 `KINDS`와 `RULES`에 합치는 방법을 더합니다.
+- Firestore 규칙(메일 주소만 가렸습니다):
+```
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function mine(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email == '만든 사람 메일'
+        && request.auth.token.email_verified == true;
+    }
+    match /users/{uid}/keys/{key} {
+      allow read: if mine(uid);
+      allow create, update: if mine(uid)
+        && request.resource.data.keys().hasOnly(['p', 's'])
+        && request.resource.data.p is map
+        && request.resource.data.s == request.time;
+    }
+  }
+}
+```
+
 ## 첫 화면 꾸미기 (`index.html`, `screen/`)
 - 머리말의 **화면** 단추에서 기본 화면(라이트·다크)과 금문교·서울(움직임 모드·정지 모드)을 고릅니다. 고른 값은 브라우저에 저장됩니다. 고른 적이 없으면 라이트 금문교(움직임 모드)로 시작합니다.
 - 움직임 모드는 금문교 → 한강 일출 → 여의도 → 다시 금문교 순서입니다. 세 영상(소리 없음)을 앞으로만 재생하고, 끝나 갈 때 다음 장면을 1.2초 동안 겹쳐 넘깁니다. 다음 영상은 앞 장면이 시작된 뒤에 불러오고, 못 불러온 장면은 건너뜁니다.
