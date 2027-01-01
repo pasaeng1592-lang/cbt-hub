@@ -1,6 +1,6 @@
 {
   "hubUrl": "https://pasaeng1592-lang.github.io/cbt-hub/",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2027-01-02",
   "groups": [
     {
       "id": "hrdk",
@@ -90,9 +90,9 @@
       "group": "hrdk",
       "name": "용접",
       "title": "용접 자격증 통합 기출 풀기",
-      "sub": "용접기사(2010~2021) · 피복아크용접기능사(2012~2026) · CO2용접기능사(2012~2016)",
-      "count": "5,677문항",
-      "questions": 5677,
+      "sub": "용접기사(2010~2021) · 피복아크용접기능사(2012~2026) · CO2용접기능사(2012~2026)",
+      "count": "5,757문항",
+      "questions": 5757,
       "url": "https://pasaeng1592-lang.github.io/welding-cbt/"
     },
     {

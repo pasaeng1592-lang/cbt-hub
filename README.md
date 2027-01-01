@@ -11,7 +11,7 @@
 - **전기**: https://pasaeng1592-lang.github.io/electric-cbt/ (149회차 · 12,700문항)
 - **가스**: https://pasaeng1592-lang.github.io/gas-cbt/
 - **위험물산업기사**: https://pasaeng1592-lang.github.io/hazmat-cbt/ (45회차 · 2,698문항)
-- **용접 (용접기사 · 피복아크용접기능사 · CO2용접기능사)**: https://pasaeng1592-lang.github.io/welding-cbt/ (80회차 · 5,677문항)
+- **용접 (용접기사 · 피복아크용접기능사 · CO2용접기능사)**: https://pasaeng1592-lang.github.io/welding-cbt/ (80회차 · 기출 5,677문항 + 2027년 시험 대비 연습 80문항)
 - **산업안전기사**: https://pasaeng1592-lang.github.io/safety-cbt/ (49회차 · 5,805문항)
 - **에너지관리 (에너지관리기사 · 산업기사 · 기능사)**: https://pasaeng1592-lang.github.io/cbt-hub/energy-cbt/ (기사·산업기사 2017~2026년 10개년, 기능사 2011~2016년 6회분 기출 재구성 · 1,960문항)
 - **지게차운전기능사**: https://pasaeng1592-lang.github.io/cbt-hub/forklift-cbt/ (2006~2011년 기출 재구성 24회분 · 종합 연습 포함 1,500문항)
