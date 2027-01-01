@@ -148,7 +148,7 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
 .s { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; word-break: keep-all; }
 .chip { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 .empty { color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 20px; text-align: center; }
-/* 개선 작업 탭: 종목마다 담당, 몇 문항까지 했는지, 최근에 올라온 내용 */
+/* 개선 작업 탭: 종목마다 담당, 몇 문항까지 했는지, 작업 내용, 최근에 올린 것 */
 .work { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 .w-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .work h3 { margin: 0; font-size: 17px; line-height: 1.4; word-break: keep-all; }
@@ -164,7 +164,19 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
 .w-track { height: 8px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
 .w-track span { display: block; height: 100%; min-width: 4px; border-radius: inherit; background: var(--accent); transition: width .4s; }
 .work p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
-.work p a { color: var(--accent); }
+.work :is(p, li) a { color: var(--accent); }
+.work h4 { margin: 14px 0 5px; font-size: 13.5px; line-height: 1.5; }
+.w-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 13.5px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.w-list li { position: relative; padding-left: 20px; }
+.w-list li::before { content: ""; position: absolute; left: 1px; top: .42em; width: 10px; height: 10px; box-sizing: border-box; border: 1.5px solid var(--muted); border-radius: 50%; }
+.w-list .doing { font-weight: 700; }
+.w-list .doing::before { border-color: var(--accent); background: var(--accent); }
+.w-list .done::before { content: "✓"; top: 0; width: auto; height: auto; border: 0; color: var(--good); font-weight: 700; }
+.w-list .todo { color: var(--muted); }
+.w-list .log { padding-left: 0; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 10px; }
+.w-list .log::before { content: none; }
+.w-list time { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .work .ok { color: var(--good); background: var(--good-soft); }
 .work .tbd { color: var(--muted); background: none; box-shadow: inset 0 0 0 1px var(--line); }
 .w-note { margin: 14px 2px 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
@@ -300,7 +312,7 @@ const FALLBACK = [
 const WORK_TAB = { id: "works", name: "현재 개선 작업", desc: "" };
 let TABS = [...FALLBACK_TABS, WORK_TAB];
 let CERTS = FALLBACK.slice();
-let JOBS = null, worksSay = "";
+let JOBS = null, NEWS = {}, worksSay = "";
 const tabsBox = document.getElementById("tabs"), listBox = document.getElementById("list"), searchBox = document.getElementById("search");
 
 function esc(s) {
@@ -358,21 +370,39 @@ function render() {
   if (JOBS) freshWorks();
 }
 
-/* ── 개선 작업 ── 내용은 progress.json, 문항 수와 최근 반영은 깃허브에서 바로 읽는다.
+/* ── 개선 작업 ── 내용은 progress.json, 문항 수와 최근에 올린 것은 깃허브에서 바로 읽는다.
    깃허브에 닿지 않으면 progress.json에 적어 둔 숫자를 그대로 보여 준다 */
 const num = n => Number(n).toLocaleString("ko-KR");
-const whenKo = iso => new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
+const whenKo = iso => { const t = new Date(Date.parse(iso) + 9 * 36e5).toISOString(); return `${+t.slice(5, 7)}.${+t.slice(8, 10)} ${t.slice(11, 16)}`; };   /* 한국 시각 12.31 21:41 */
+/* 작업 내용 한 줄은 [상태, 글]이다 */
+const STEP = { done: "끝남", doing: "하는 중", todo: "남음" };
+/* 최신 회차부터 차례로 쓰는 일은 끝낸 문항 수를 보면 지금 어느 회차인지 알 수 있다 */
+function roundSteps(b, name) {
+  const rs = b.rounds || [], span = a => a[0][0] + (a.length > 1 ? " ~ " + a[a.length - 1][0] : "");
+  let i = 0, n = b.n;
+  while (i < rs.length && n >= rs[i][1]) n -= rs[i++][1];
+  const past = rs.slice(0, i), now = rs[i], rest = rs.slice(i + 1);
+  return [
+    past.length && ["done", `${name}끝낸 ${past.length}회차: ${span(past)}`],
+    now && ["doing", `${name}지금 쓰는 회차: ${now[0]} (${n} / ${now[1]}문항)`],
+    rest.length && ["todo", `${name}남은 ${rest.length}회차: ${span(rest)}`]
+  ].filter(Boolean);
+}
 function workCard(w) {
-  const last = w.repo && JOBS.last[w.repo], repo = `https://github.com/pasaeng1592-lang/${w.repo}`;
+  const many = (w.bars || []).length > 1, repo = `https://github.com/pasaeng1592-lang/${w.repo}`;
+  const steps = [...(w.steps || []), ...(w.bars || []).flatMap(b => roundSteps(b, many ? b.name + " " : ""))];
+  /* 한 저장소에서 여럿이 일하므로 Claude가 올린 것과 다른 AI가 올린 것을 나눠 보여 준다 */
+  const logs = !w.repo ? [] : (NEWS[w.repo] || [JOBS.last[w.repo]]).filter(c => c && (!c[3] || (c[3] === "Claude") === (w.who === "Claude"))).slice(0, 3);
   const bars = (w.bars || []).map(b => {
     const pct = Math.floor(b.n / b.total * 1000) / 10;
     return `<div class="w-bar"><div class="w-num">${w.bars.length > 1 ? `<span>${esc(b.name)}</span>` : ""}<b>${num(b.n)} / ${num(b.total)}문항</b><span>${b.n < b.total ? `남은 ${num(b.total - b.n)}문항` : "모두 끝났어요"}</span><i>${pct}%</i></div>` +
-      `<div class="w-track" role="progressbar" aria-label="${esc(b.name)} 상세해설" aria-valuemin="0" aria-valuemax="${b.total}" aria-valuenow="${b.n}"><span style="width:${pct}%"></span></div></div>`;
+      `<div class="w-track" role="progressbar" aria-label="${esc(b.name + " " + w.job)}" aria-valuemin="0" aria-valuemax="${b.total}" aria-valuenow="${b.n}"><span style="width:${pct}%"></span></div></div>`;
   }).join("");
   return `<article class="work"><div class="w-top"><h3>${w.url ? `<a href="${esc(w.url)}">${esc(w.name)}</a>` : esc(w.name)}<small>${esc(w.job)}</small></h3>` +
     (w.state === "done" ? `<span class="chip ok">끝났어요</span>` : w.who ? `<span class="chip">담당 ${esc(w.who)}</span>` : `<span class="chip tbd">담당 미정</span>`) + `</div>` + bars +
     `<p>${esc(w.about)}</p>` +
-    (last ? `<p>최근 반영 ${whenKo(last[1])} · <a href="${repo}/commit/${esc(last[0])}" target="_blank" rel="noopener">${esc(last[2])}</a></p>` : "") + `</article>`;
+    (steps.length ? `<h4>작업 내용</h4><ul class="w-list">${steps.map(([s, t]) => `<li class="${esc(s)}"><span class="sr">${STEP[s] || ""}: </span>${esc(t)}</li>`).join("")}</ul>` : "") +
+    (logs.length ? `<h4>최근에 올린 것</h4><ul class="w-list">${logs.map(c => `<li class="log"><time datetime="${esc(c[1])}">${whenKo(c[1])}</time><a href="${repo}/commit/${esc(c[0])}" target="_blank" rel="noopener">${esc(c[2])}</a></li>`).join("")}</ul>` : "") + `</article>`;
 }
 function worksHtml() {
   if (!JOBS) return `<div class="empty">작업 현황을 불러오는 중이에요.</div>`;
@@ -416,15 +446,15 @@ async function freshWorks() {
   if (Date.now() - freshAt < 3e5) return;
   freshAt = Date.now();
   const list = JOBS.works.filter(w => w.repo && w.bars), seen = await Promise.allSettled(list.map(async w => {
-    const head = await gitHub(`${w.repo}/commits?per_page=1`, d => [d[0].sha, d[0].commit.author.date, d[0].commit.message.split("\n")[0]]);
-    JOBS.last[w.repo] = head;
+    const news = await gitHub(`${w.repo}/commits?per_page=20`, d => d.map(c => [c.sha, c.commit.author.date, c.commit.message.split("\n")[0], c.commit.author.name]));
+    NEWS[w.repo] = news;
     const files = await gitHub(`${w.repo}/git/trees/main${w.dir ? ":" + w.dir : ""}`, d => d.tree.filter(f => f.type === "blob").map(f => ({ path: f.path, sha: f.sha, size: f.size })));
-    const ns = await Promise.all(w.bars.map(b => countBar(w, b, files, head[0])));
+    const ns = await Promise.all(w.bars.map(b => countBar(w, b, files, news[0][0])));
     w.bars.forEach((b, i) => { b.n = ns[i]; });
   }));
   const bad = seen.filter(r => r.status === "rejected").length;
   if (bad) freshAt = 0;
-  worksSay = bad ? `깃허브에서 지금 숫자를 읽지 못해, ${JOBS.checked.replace(/-/g, ".")}에 센 숫자가 섞여 있어요. 잠시 뒤에 다시 열어 보세요.` : "문항 수와 최근 반영은 깃허브에서 지금 센 숫자예요. 새로 올라오면 자동으로 바뀌어요.";
+  worksSay = bad ? `깃허브에서 지금 숫자를 읽지 못해, ${JOBS.checked.replace(/-/g, ".")}에 센 숫자가 섞여 있어요. 잠시 뒤에 다시 열어 보세요.` : "문항 수, 지금 쓰는 회차, 최근에 올린 것은 깃허브에서 방금 읽었어요. 나머지 작업 내용은 단계가 바뀔 때마다 적어요.";
   if (!searchBox.value.trim() && curTab() === WORK_TAB.id) listBox.innerHTML = worksHtml();
 }
 fetch("./progress.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(new Error("progress"))).then(d => { JOBS = d; redraw(); }).catch(() => {
