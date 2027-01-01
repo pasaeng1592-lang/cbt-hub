@@ -37,7 +37,7 @@
         {
           "name": "피복아크",
           "total": 2340,
-          "n": 1260,
+          "n": 1980,
           "base": 201,
           "files": "^\\d{4}-.*\\.js$",
           "each": "\\bsign\"?\\s*:\\s*\\d+"
@@ -61,6 +61,13 @@
       "about": "해설에 그대로 보이던 \\n, 수식 기호, 그림 좌표를 읽기 쉬운 글로 바꿨어요. 1월 1일에 1,174문항을 고쳐 올렸어요."
     },
     {
+      "id": "safety-basic",
+      "state": "wait",
+      "name": "산업안전기사",
+      "job": "정답 상자에 원래 기본 해설 되돌리기",
+      "about": "558문항은 원래 기본 해설 대신 보충 글이 나와요. 둘이 함께 보이게 고칠 차례예요."
+    },
+    {
       "id": "recent-rounds",
       "state": "wait",
       "name": "산업안전기사 · 피복아크",
@@ -77,15 +84,16 @@
     },
     {
       "id": "safety-source",
-      "state": "wait",
+      "state": "done",
       "name": "산업안전기사",
       "job": "문제에 남은 깨진 기호 고치기",
-      "about": "문제와 기본 해설에 '≤ft(' 같은 글자가 9문항 남아 있어요."
+      "about": "문제와 기본 해설의 '≤ft(' 같은 글자 9문항을 화면에서 바르게 보이게 했어요. 원문은 그대로 뒀어요.",
+      "who": "Claude"
     }
   ],
-  "last": {"safety-cbt": ["579a829d20bfec6f7b3ffc30ed850daf4f1fb5e0", "2027-01-01T10:35:21+09:00", "산업안전기사 해설 1,174문항: 그대로 보이던 \\n·수식 기호·그림 좌표를 읽기 쉬운 글로 정리"], "welding-cbt": ["4e0c1989da874356ec65c0df8fb3702d802c76cc", "2027-01-01T10:34:33+09:00", "피복아크 2016.07.10 21~60번 상세해설 완료(1,260/2,340) 및 캐시 갱신"]},
+  "last": {"safety-cbt": ["56139474df5e01138a5661569c7ebd0f48cdf0be", "2027-01-01T11:10:51+09:00", "산업안전기사 문제 9문항: 깨진 수식 기호를 화면에서 바르게 표시"], "welding-cbt": ["4a0cf0424b5c109dfa7874c22515a4a2b0c85374", "2027-01-01T11:06:20+09:00", "피복아크 2013-07-21 1~60번 상세해설 추가 (compare 포함)"]},
   "counted": {
-    "safety-cbt": {"d4f2a447fee264584a4feae5827e0aae5f38c494": 303, "73da55286a1cd30f11ffae085330d1300fae12ab": 3806},
-    "welding-cbt": {"311702b685707e45348f6f60dbdd013954753575": 60, "ca2d63f6f1b08a7b2bca129c3ff4ed9e9593b07c": 60, "b8649bc6bfee5420a317666a5294a2d5f8420e03": 60, "dcddbd02df82e5b394247abc76679d62403058d5": 60, "1c59510278cf0c708a4dc662d6ecf57deda0973d": 60, "fc0128737955eaddc57efe17201b34db1760361f": 60, "e3d98e543842a84e400b2e36dc2b750a766c4f80": 60, "f2010fa50b9286018d9e88b72ab422c42d50ddd1": 60, "8e5b4ecb4b24fa7a1a7cb83fac33731a691b5385": 59, "80a154bfef1f1eefb0b622a9692d980bfc9a8283": 60, "392f50e8bdf497e4d2f4b8a3061b7894804f7152": 60, "dee9f4d7dfa5a1a8180046cd06230c4af751f4cb": 60, "3ae67dbb7bc9b116bce1278e86cfbce9769ef626": 60, "738293e2259c74f409aec1f496f8b14b28432e00": 60, "edbde2ee4e10c9d85267b2b36c9b8718c580f212": 60, "35d6d20de15121929b1f2dcf7d073b63a1d4b8cc": 60, "6ea49a7be1c351cd67fe8ccd90171f25ca159a6f": 60, "c7ab491918eec6cfcf6f0a0b32e9dba0d442b342": 40, "052308b70f82ce9b356b0e67ae0529737f31c0b6": 60, "fe08867fc1f4738117296861fb0d716f45e1c727": 60, "f6f57534b2311546d0088fd4cc81feb5dc39a32d": 60, "2a5b8ab4a82572b978f40add71563b480ef31445": 60, "3a54ee172fc0ab604c997d53a3e7bee2a0e3fafb": 60, "acd3a9655d5f0659523cf30380c166b8477d7632": 60, "014b24de6027510d8383be29d6e6c8f885164a3b": 60, "6842dd5a585420cfd268ebda70e3de04810edafe": 60, "bfe545be7a278e39489d275ecfe1ba897585aaae": 60, "e33bdd9f033f52acce99782cbc36209d1a53514b": 60, "0368d291512cc258e706cd3fff231c0be73b1cb8": 60, "1238b1a64a2dc21e09678f6676a4107749d088ce": 60, "549141a4f2588db35b3d3d636af28145de335bcd": 60, "f5fda2296672023e2d534a2159725d81900fd50a": 60, "c58467e3a6b55b106db6fabe11f067a1ca571e7c": 60, "856d073e5aa13a80df0940fe87c934924abfbaad": 40}
+    "safety-cbt": {"d4f2a447fee264584a4feae5827e0aae5f38c494": 303, "6279168af70a600272ee3f59cb67dc19496718ba": 3806},
+    "welding-cbt": {"be8448b4d8c313e371854130e760046b627a1963": 60, "8b39b35a458db3e9acc37f0efdbd5d31533c5177": 60, "23e8dd484171427c613fed663dfa565cc838bc2b": 60, "ab779e5f7069c4df7a36351bcce5216126d2fcab": 60, "3e74526d6f0cb5bd42ea37ac817fe4b8ae8ccfee": 60, "210c0158212a5c4c0c54092142c231f967407a53": 60, "b12772e91d86de52c663d3cefcf2b40ec488af02": 60, "07401b713ec87f13bf382ccf444a8c69fb6f7cdf": 60, "4fa28769d9ffefabb99b8b75c7d66283d7ad80d5": 60, "60316b79dc85304cdf9ae6147eb95674f735a9ec": 60, "cbbd2ee372858000d4d08ec0f497331e70761c2b": 60, "f70dd595901943e36bda25077742ef215195dda8": 60, "311702b685707e45348f6f60dbdd013954753575": 60, "ca2d63f6f1b08a7b2bca129c3ff4ed9e9593b07c": 60, "b8649bc6bfee5420a317666a5294a2d5f8420e03": 60, "dcddbd02df82e5b394247abc76679d62403058d5": 60, "1c59510278cf0c708a4dc662d6ecf57deda0973d": 60, "fc0128737955eaddc57efe17201b34db1760361f": 60, "e3d98e543842a84e400b2e36dc2b750a766c4f80": 60, "f2010fa50b9286018d9e88b72ab422c42d50ddd1": 60, "8e5b4ecb4b24fa7a1a7cb83fac33731a691b5385": 59, "80a154bfef1f1eefb0b622a9692d980bfc9a8283": 60, "392f50e8bdf497e4d2f4b8a3061b7894804f7152": 60, "dee9f4d7dfa5a1a8180046cd06230c4af751f4cb": 60, "3ae67dbb7bc9b116bce1278e86cfbce9769ef626": 60, "738293e2259c74f409aec1f496f8b14b28432e00": 60, "edbde2ee4e10c9d85267b2b36c9b8718c580f212": 60, "35d6d20de15121929b1f2dcf7d073b63a1d4b8cc": 60, "6ea49a7be1c351cd67fe8ccd90171f25ca159a6f": 60, "c7ab491918eec6cfcf6f0a0b32e9dba0d442b342": 40, "052308b70f82ce9b356b0e67ae0529737f31c0b6": 60, "fe08867fc1f4738117296861fb0d716f45e1c727": 60, "f6f57534b2311546d0088fd4cc81feb5dc39a32d": 60, "2a5b8ab4a82572b978f40add71563b480ef31445": 60, "3a54ee172fc0ab604c997d53a3e7bee2a0e3fafb": 60, "acd3a9655d5f0659523cf30380c166b8477d7632": 60, "014b24de6027510d8383be29d6e6c8f885164a3b": 60, "6842dd5a585420cfd268ebda70e3de04810edafe": 60, "bfe545be7a278e39489d275ecfe1ba897585aaae": 60, "e33bdd9f033f52acce99782cbc36209d1a53514b": 60, "0368d291512cc258e706cd3fff231c0be73b1cb8": 60, "1238b1a64a2dc21e09678f6676a4107749d088ce": 60, "549141a4f2588db35b3d3d636af28145de335bcd": 60, "f5fda2296672023e2d534a2159725d81900fd50a": 60, "c58467e3a6b55b106db6fabe11f067a1ca571e7c": 60, "856d073e5aa13a80df0940fe87c934924abfbaad": 40}
   }
 }
