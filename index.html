@@ -380,18 +380,22 @@ const stateOf = w => full(w) ? "done" : w.state === "wait" && (live(w).some(b =>
 const doingSay = () => `진행 중 ${JOBS.works.filter(w => stateOf(w) === "doing").length}건`;
 /* 작업 내용 한 줄은 [상태, 글]이다 */
 const STEP = { done: "끝남", doing: "하는 중", todo: "남음" };
-/* 최신 회차부터 차례로 쓰는 일은 끝낸 문항 수를 보면 지금 어느 회차인지 알 수 있다 */
+/* 회차마다 얼마나 했는지: 센 값(by는 끝낸 문항, left는 남은 문항)이 있으면 그대로 쓰고, 없으면 적힌 순서대로 끝냈다고 본다 */
 function roundSteps(b, name, state) {
-  const rs = b.rounds || [], span = a => a[0][0] + (a.length > 1 ? " ~ " + a[a.length - 1][0] : "");
-  if (state === "wait") return rs.length ? [["todo", `${name}${rs.length}회차: ${span(rs)}`]] : [];
-  let i = 0, n = b.n;
-  while (i < rs.length && n >= rs[i][1]) n -= rs[i++][1];
-  const past = rs.slice(0, i), now = rs[i], rest = rs.slice(i + 1);
+  const rs = b.rounds || []; let n = b.n;
+  const got = rs.map(([, all, id]) => {
+    if (b.left) return all - Math.min(all, b.left[id] || 0);
+    if (b.by) return Math.min(all, b.by[id] || 0);
+    const g = Math.min(all, n); n -= g; return g;
+  });
+  const at = f => rs.map((r, i) => i).filter(i => f(got[i], rs[i][1]));
+  const say = a => a.length > 2 && a[a.length - 1] - a[0] === a.length - 1 ? `${rs[a[0]][0]} ~ ${rs[a[a.length - 1]][0]}` : a.slice(0, 6).map(i => rs[i][0]).join(", ") + (a.length > 6 ? ` 외 ${a.length - 6}개` : "");
+  const line = (kind, word, a) => a.length ? [[kind, `${name}${word} ${a.length}회차: ${say(a)}`]] : [];
   return [
-    past.length && ["done", `${name}끝낸 ${past.length}회차: ${span(past)}`],
-    now && ["doing", `${name}지금 하는 회차: ${now[0]} (${n} / ${now[1]}문항)`],
-    rest.length && ["todo", `${name}남은 ${rest.length}회차: ${span(rest)}`]
-  ].filter(Boolean);
+    ...line("done", "끝낸", at((g, all) => g >= all)),
+    ...at((g, all) => g > 0 && g < all).map(i => ["doing", `${name}하고 있는 회차: ${rs[i][0]} (${got[i]} / ${rs[i][1]}문항)`]),
+    ...line("todo", state === "wait" ? "할 일" : "남은", at(g => !g))
+  ];
 }
 function workCard(w) {
   const state = stateOf(w), many = (w.bars || []).length > 1, repo = `https://github.com/pasaeng1592-lang/${w.repo}`;
@@ -433,22 +437,27 @@ async function askGitHub(path, pick) {
 const COUNT_LS = "cbt-count-v1";
 async function countBar(w, b, files, head) {
   let mine = {}; try { mine = JSON.parse(localStorage.getItem(COUNT_LS)) || {}; } catch (e) {}
-  const known = { ...mine, ...(JOBS.counted[w.repo] || {}) }, want = files.filter(f => new RegExp(b.files).test(f.path));
+  const known = { ...mine, ...((JOBS.tally || {})[w.repo] || {}) }, want = files.filter(f => new RegExp(b.files).test(f.path));
   const counts = await Promise.all(want.map(async f => {
     const key = f.sha + (b.except ? "~" : "");
     if (key in known) return known[key];
     if (f.size > 3e6) throw new Error("too big");   /* 몇 MB짜리 파일은 받지 않고 적어 둔 숫자를 쓴다 */
     const r = await fetch(`https://raw.githubusercontent.com/pasaeng1592-lang/${w.repo}/${head}/${w.dir ? w.dir + "/" : ""}${f.path}`);
     if (!r.ok) throw new Error("raw " + r.status);
-    const text = await r.text(), hits = text.match(new RegExp(b.each, "g")) || [];
-    return mine[key] = (b.once ? new Set(hits).size : hits.length) - (b.except ? (text.match(new RegExp(b.except, "g")) || []).length : 0);
+    const text = await r.text(), hits = text.match(new RegExp(b.each, "g")) || [], list = b.once ? [...new Set(hits)] : hits;
+    if (!b.byRound) return mine[key] = list.length - (b.except ? (text.match(new RegExp(b.except, "g")) || []).length : 0);
+    const by = {}; list.forEach(h => { const id = h.match(/\d{4}-\d\d-\d\d/)[0]; by[id] = (by[id] || 0) + 1; });   /* 문항 번호에서 회차를 읽어 회차별로 센다 */
+    return mine[key] = by;
   }));
   try {   /* 지금 쓰는 파일의 값만 남겨 쌓이지 않게 한다 */
     const old = JSON.parse(localStorage.getItem(COUNT_LS)) || {}, keep = {};
     Object.entries({ ...old, ...mine }).slice(-200).forEach(([k, v]) => { keep[k] = v; });
     localStorage.setItem(COUNT_LS, JSON.stringify(keep));
   } catch (e) {}
-  const sum = counts.reduce((x, y) => x + y, b.base || 0);
+  const each = counts.flatMap((v, i) => typeof v === "number" ? [[want[i].path.replace(/\.js$/, ""), v]] : Object.entries(v)), per = {};
+  each.forEach(([id, n]) => { per[id] = (per[id] || 0) + n; });
+  if (b.except) b.left = per; else if (b.byRound) b.by = per;
+  const sum = each.reduce((x, [, n]) => x + n, b.base || 0);
   return Math.max(0, Math.min(b.total, b.except ? b.total - sum : sum));
 }
 let freshAt = 0;
@@ -464,7 +473,7 @@ async function freshWorks() {
   }));
   const bad = seen.filter(r => r.status === "rejected").length;
   if (bad) freshAt = 0;
-  worksSay = bad ? `깃허브에서 지금 숫자를 읽지 못해, ${JOBS.checked.replace(/-/g, ".")}에 센 숫자가 섞여 있어요. 잠시 뒤에 다시 열어 보세요.` : "문항 수, 지금 하는 회차, 최근에 올린 것은 깃허브에서 방금 읽었어요. 나머지 작업 내용은 단계가 바뀔 때마다 적어요.";
+  worksSay = bad ? `깃허브에서 지금 숫자를 읽지 못해, ${JOBS.checked.replace(/-/g, ".")}에 센 숫자가 섞여 있어요. 잠시 뒤에 다시 열어 보세요.` : "문항 수, 회차별 진행, 최근에 올린 것은 깃허브에서 방금 읽었어요. 나머지 작업 내용은 단계가 바뀔 때마다 적어요.";
   document.querySelector("#tab-works small").textContent = doingSay();
   if (!searchBox.value.trim() && curTab() === WORK_TAB.id) listBox.innerHTML = worksHtml();
 }
