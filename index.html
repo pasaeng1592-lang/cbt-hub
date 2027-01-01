@@ -190,8 +190,8 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
 .sc > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at); }
 .sc img + video { opacity: 0; transition: opacity .6s; }
 .sc img + video.on { opacity: 1; }
-[data-sc="sunrise"] { --at: 36% 50%; --sun: circle at 23% 39%; }
-[data-sc="yeouido"] { --at: 28% 50%; --sun: circle at -100% -100%; --tone: #4b5a92, #8f8fc0 45%, #6d719c 72%, #4d5170; }
+[data-sc="sunrise"] { --at: 55% 50%; --sun: circle at 46% 39%; }
+[data-sc="yeouido"] { --at: 81% 50%; --sun: circle at -100% -100%; --tone: #4b5a92, #8f8fc0 45%, #6d719c 72%, #4d5170; }
 [data-theme="dark"] .sc::after { content: ""; position: absolute; inset: 0; background: radial-gradient(var(--sun), #fff3df, rgba(255, 226, 184, .75) 7%, transparent 24%), linear-gradient(var(--tone)); mix-blend-mode: multiply; }   /* 다크: 빛을 곱해 더 짙은 노을로 */
 [data-screen="bridge"] main { padding-top: var(--hero); }
 [data-screen="bridge"] .bar { background: var(--glass-thin); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
@@ -199,14 +199,14 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
 [data-screen="bridge"] .intro { --px: 18px; --py: 16px; padding: 16px 18px; margin-bottom: 14px; border-radius: 14px; background: var(--glass-thin); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
 [data-screen="bridge"] .intro .lead { margin-bottom: 0; color: var(--ink); }
 [data-screen="bridge"] :is(.crumb, .credit) { color: var(--ink); }
-@media (min-width: 1080px) {   /* 목록을 왼쪽에 두고 오른쪽에 탑과 해, 스카이라인이 보이게 한다 */
+@media (min-width: 1080px) {   /* 목록을 왼쪽에 두고 오른쪽에 탑과 해, 빌딩이 보이게 한다 */
   [data-screen="bridge"] { --side: clamp(20px, 3.4vw, 76px); }
   [data-screen="bridge"] .wrap { margin-left: var(--side); }
   [data-screen="bridge"] main { padding-top: 24px; }
   [data-screen="bridge"] .gg { position: fixed; height: 100vh; -webkit-mask: none; mask: none; }
   .sc { --at: 100% 58%; --sun: ellipse 125% 95% at 83% 36%; }
-  [data-sc="sunrise"] { --at: 100% 100%; --sun: circle at 65% 49%; }
-  [data-sc="yeouido"] { --at: 100% 50%; --sun: circle at -100% -100%; }
+  [data-sc="sunrise"] { --at: 100% 50%; --sun: circle at 65% 39%; }
+  [data-sc="yeouido"] { --at: 100% 40%; --sun: circle at -100% -100%; }
   [data-screen="bridge"] :is(.stat, .planbox, .search, .tab, .unit, .work, .empty) { background: var(--glass); }
   [data-screen="bridge"] .w-note { margin-inline: 0; padding: 8px 12px; border-radius: 10px; background: var(--glass); }
   [data-screen="bridge"] .sec-head { padding: 7px 12px; border-radius: 10px; background: var(--glass); }
@@ -259,7 +259,7 @@ h1 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 6px; line-
               <label><input type="radio" name="screenPick" value="still"><span class="pv"><img src="./screen/bridge-thumb.jpg" alt="" loading="lazy"><svg viewBox="0 0 136 74" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="68" cy="37" r="15" fill="rgba(10,18,28,.55)"/><path fill="#fff" d="M61.5 29.5H66v15h-4.5zM70 29.5h4.5v15H70z"/></svg></span><span class="nm">정지 모드</span></label>
             </div>
           </fieldset>
-          <p>움직임 모드는 금문교 → 한강 일출 → 여의도 순서로 이어져요. 다크에서는 빛깔이 더 짙어져요.<br>촬영 KEHN HERMANO (Pexels) · YeonMedia, YounStudios (Pixabay)</p>
+          <p>움직임 모드는 금문교 → 한강 일출 → 여의도 순서로 이어져요. 다크에서는 빛깔이 더 짙어져요.<br>촬영 KEHN HERMANO (Pexels) · YounStudios (Pixabay)</p>
         </div>
       </div>
       <button class="navbtn" id="themeBtn" type="button" title="색상 반전 (라이트/다크 전환)">☾ 다크</button>
