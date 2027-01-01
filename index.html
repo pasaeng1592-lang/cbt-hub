@@ -338,7 +338,7 @@ function drawTabs() {
   document.getElementById("statFields").textContent = CERTS.length.toLocaleString("ko-KR");
   document.getElementById("statQuestions").textContent = total.toLocaleString("ko-KR");
   tabsBox.innerHTML = TABS.map(t => {
-    if (t === WORK_TAB) return `<button class="tab" role="tab" type="button" id="tab-works" data-tab="works" aria-controls="list">${t.name}<small>${JOBS ? `진행 중 ${JOBS.works.filter(w => w.state === "doing").length}건` : "진행 상황 보기"}</small></button>`;
+    if (t === WORK_TAB) return `<button class="tab" role="tab" type="button" id="tab-works" data-tab="works" aria-controls="list">${t.name}<small>${JOBS ? doingSay() : "진행 상황 보기"}</small></button>`;
     const items = inTab(t.id), sum = items.reduce((a, c) => a + (Number(c.questions) || 0), 0);
     const amount = items.length === 1 ? items[0].count : sum ? sum.toLocaleString("ko-KR") + "문항" : "";
     return `<button class="tab" role="tab" type="button" id="tab-${esc(t.id)}" data-tab="${esc(t.id)}" aria-controls="list">${esc(t.name)}<small>${items.length}개${amount ? " · " + esc(amount) : ""}</small></button>`;
@@ -374,32 +374,37 @@ function render() {
    깃허브에 닿지 않으면 progress.json에 적어 둔 숫자를 그대로 보여 준다 */
 const num = n => Number(n).toLocaleString("ko-KR");
 const whenKo = iso => { const t = new Date(Date.parse(iso) + 9 * 36e5).toISOString(); return `${+t.slice(5, 7)}.${+t.slice(8, 10)} ${t.slice(11, 16)}`; };   /* 한국 시각 12.31 21:41 */
+/* 깃허브에서 센 막대가 다 차면 끝난 일로 옮긴다. 앞일(after)이 끝나거나 문항이 늘기 시작하면 다음에 할 일을 지금 하는 일로 옮긴다 */
+const live = w => (w.bars || []).filter(b => b.files), full = w => live(w).length > 0 && live(w).every(b => b.n >= b.total);
+const stateOf = w => full(w) ? "done" : w.state === "wait" && (live(w).some(b => b.n > 0) || JOBS.works.some(x => x.id === w.after && full(x))) ? "doing" : w.state;
+const doingSay = () => `진행 중 ${JOBS.works.filter(w => stateOf(w) === "doing").length}건`;
 /* 작업 내용 한 줄은 [상태, 글]이다 */
 const STEP = { done: "끝남", doing: "하는 중", todo: "남음" };
 /* 최신 회차부터 차례로 쓰는 일은 끝낸 문항 수를 보면 지금 어느 회차인지 알 수 있다 */
-function roundSteps(b, name) {
+function roundSteps(b, name, state) {
   const rs = b.rounds || [], span = a => a[0][0] + (a.length > 1 ? " ~ " + a[a.length - 1][0] : "");
+  if (state === "wait") return rs.length ? [["todo", `${name}${rs.length}회차: ${span(rs)}`]] : [];
   let i = 0, n = b.n;
   while (i < rs.length && n >= rs[i][1]) n -= rs[i++][1];
   const past = rs.slice(0, i), now = rs[i], rest = rs.slice(i + 1);
   return [
     past.length && ["done", `${name}끝낸 ${past.length}회차: ${span(past)}`],
-    now && ["doing", `${name}지금 쓰는 회차: ${now[0]} (${n} / ${now[1]}문항)`],
+    now && ["doing", `${name}지금 하는 회차: ${now[0]} (${n} / ${now[1]}문항)`],
     rest.length && ["todo", `${name}남은 ${rest.length}회차: ${span(rest)}`]
   ].filter(Boolean);
 }
 function workCard(w) {
-  const many = (w.bars || []).length > 1, repo = `https://github.com/pasaeng1592-lang/${w.repo}`;
-  const steps = [...(w.steps || []), ...(w.bars || []).flatMap(b => roundSteps(b, many ? b.name + " " : ""))];
+  const state = stateOf(w), many = (w.bars || []).length > 1, repo = `https://github.com/pasaeng1592-lang/${w.repo}`;
+  const steps = [...(w.steps || []), ...(w.bars || []).flatMap(b => roundSteps(b, many ? b.name + " " : "", state))];
   /* 한 저장소에서 여럿이 일하므로 Claude가 올린 것과 다른 AI가 올린 것을 나눠 보여 준다 */
-  const logs = !w.repo ? [] : (NEWS[w.repo] || [JOBS.last[w.repo]]).filter(c => c && (!c[3] || (c[3] === "Claude") === (w.who === "Claude"))).slice(0, 3);
+  const logs = !w.repo || state !== "doing" ? [] : (NEWS[w.repo] || [JOBS.last[w.repo]]).filter(c => c && (!c[3] || (c[3] === "Claude") === (w.who === "Claude"))).slice(0, 3);
   const bars = (w.bars || []).map(b => {
     const pct = Math.floor(b.n / b.total * 1000) / 10;
     return `<div class="w-bar"><div class="w-num">${w.bars.length > 1 ? `<span>${esc(b.name)}</span>` : ""}<b>${num(b.n)} / ${num(b.total)}문항</b><span>${b.n < b.total ? `남은 ${num(b.total - b.n)}문항` : "모두 끝났어요"}</span><i>${pct}%</i></div>` +
       `<div class="w-track" role="progressbar" aria-label="${esc(b.name + " " + w.job)}" aria-valuemin="0" aria-valuemax="${b.total}" aria-valuenow="${b.n}"><span style="width:${pct}%"></span></div></div>`;
   }).join("");
   return `<article class="work"><div class="w-top"><h3>${w.url ? `<a href="${esc(w.url)}">${esc(w.name)}</a>` : esc(w.name)}<small>${esc(w.job)}</small></h3>` +
-    (w.state === "done" ? `<span class="chip ok">끝났어요</span>` : w.who ? `<span class="chip">담당 ${esc(w.who)}</span>` : `<span class="chip tbd">담당 미정</span>`) + `</div>` + bars +
+    (state === "done" ? `<span class="chip ok">끝났어요</span>` : w.who ? `<span class="chip">담당 ${esc(w.who)}</span>` : `<span class="chip tbd">담당 미정</span>`) + `</div>` + bars +
     `<p>${esc(w.about)}</p>` +
     (steps.length ? `<h4>작업 내용</h4><ul class="w-list">${steps.map(([s, t]) => `<li class="${esc(s)}"><span class="sr">${STEP[s] || ""}: </span>${esc(t)}</li>`).join("")}</ul>` : "") +
     (logs.length ? `<h4>최근에 올린 것</h4><ul class="w-list">${logs.map(c => `<li class="log"><time datetime="${esc(c[1])}">${whenKo(c[1])}</time><a href="${repo}/commit/${esc(c[0])}" target="_blank" rel="noopener">${esc(c[2])}</a></li>`).join("")}</ul>` : "") + `</article>`;
@@ -407,12 +412,14 @@ function workCard(w) {
 function worksHtml() {
   if (!JOBS) return `<div class="empty">작업 현황을 불러오는 중이에요.</div>`;
   return [["doing", "지금 하고 있는 일"], ["wait", "다음에 할 일"], ["done", "최근에 끝난 일"]].map(([state, title]) => {
-    const items = JOBS.works.filter(w => w.state === state);
+    const items = JOBS.works.filter(w => stateOf(w) === state);
     return items.length ? `<section class="sec"><div class="sec-head"><h2>${title}</h2><span class="sec-cnt">${items.length}건</span></div><div class="units">${items.map(workCard).join("")}</div></section>` : "";
   }).join("") + `<p class="w-note" role="status">${esc(worksSay || "깃허브에서 지금 숫자를 세는 중이에요.")}</p>`;
 }
 /* 같은 요청은 5분 동안 다시 보내지 않는다 (로그인하지 않으면 깃허브가 한 시간에 60번까지만 받아 준다) */
-async function gitHub(path, pick) {
+const asking = {};
+const gitHub = (path, pick) => asking[path] = asking[path] || askGitHub(path, pick).finally(() => { delete asking[path]; });
+async function askGitHub(path, pick) {
   const key = "cbt-gh:" + path;
   try { const c = JSON.parse(sessionStorage.getItem(key)); if (c && Date.now() - c.at < 3e5) return c.data; } catch (e) {}
   const r = await fetch("https://api.github.com/repos/pasaeng1592-lang/" + path);
@@ -421,25 +428,28 @@ async function gitHub(path, pick) {
   try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch (e) {}
   return data;
 }
-/* 해설 파일마다 문항 수를 세어 더한다. 이미 세어 둔 파일(내용이 같은 것)은 다시 받지 않는다 */
+/* 해설 파일마다 문항 수를 세어 더한다. 이미 세어 둔 파일(내용이 같은 것)은 다시 받지 않는다.
+   except를 적은 막대는 each만 있고 except가 없는 문항, 곧 아직 안 된 문항을 세어 전체에서 뺀다 */
 const COUNT_LS = "cbt-count-v1";
 async function countBar(w, b, files, head) {
   let mine = {}; try { mine = JSON.parse(localStorage.getItem(COUNT_LS)) || {}; } catch (e) {}
   const known = { ...mine, ...(JOBS.counted[w.repo] || {}) }, want = files.filter(f => new RegExp(b.files).test(f.path));
   const counts = await Promise.all(want.map(async f => {
-    if (f.sha in known) return known[f.sha];
+    const key = f.sha + (b.except ? "~" : "");
+    if (key in known) return known[key];
     if (f.size > 3e6) throw new Error("too big");   /* 몇 MB짜리 파일은 받지 않고 적어 둔 숫자를 쓴다 */
     const r = await fetch(`https://raw.githubusercontent.com/pasaeng1592-lang/${w.repo}/${head}/${w.dir ? w.dir + "/" : ""}${f.path}`);
     if (!r.ok) throw new Error("raw " + r.status);
-    const hits = (await r.text()).match(new RegExp(b.each, "g")) || [];
-    return mine[f.sha] = b.once ? new Set(hits).size : hits.length;
+    const text = await r.text(), hits = text.match(new RegExp(b.each, "g")) || [];
+    return mine[key] = (b.once ? new Set(hits).size : hits.length) - (b.except ? (text.match(new RegExp(b.except, "g")) || []).length : 0);
   }));
   try {   /* 지금 쓰는 파일의 값만 남겨 쌓이지 않게 한다 */
     const old = JSON.parse(localStorage.getItem(COUNT_LS)) || {}, keep = {};
-    Object.entries({ ...old, ...mine }).slice(-80).forEach(([k, v]) => { keep[k] = v; });
+    Object.entries({ ...old, ...mine }).slice(-200).forEach(([k, v]) => { keep[k] = v; });
     localStorage.setItem(COUNT_LS, JSON.stringify(keep));
   } catch (e) {}
-  return Math.min(b.total, counts.reduce((x, y) => x + y, b.base || 0));
+  const sum = counts.reduce((x, y) => x + y, b.base || 0);
+  return Math.max(0, Math.min(b.total, b.except ? b.total - sum : sum));
 }
 let freshAt = 0;
 async function freshWorks() {
@@ -454,7 +464,8 @@ async function freshWorks() {
   }));
   const bad = seen.filter(r => r.status === "rejected").length;
   if (bad) freshAt = 0;
-  worksSay = bad ? `깃허브에서 지금 숫자를 읽지 못해, ${JOBS.checked.replace(/-/g, ".")}에 센 숫자가 섞여 있어요. 잠시 뒤에 다시 열어 보세요.` : "문항 수, 지금 쓰는 회차, 최근에 올린 것은 깃허브에서 방금 읽었어요. 나머지 작업 내용은 단계가 바뀔 때마다 적어요.";
+  worksSay = bad ? `깃허브에서 지금 숫자를 읽지 못해, ${JOBS.checked.replace(/-/g, ".")}에 센 숫자가 섞여 있어요. 잠시 뒤에 다시 열어 보세요.` : "문항 수, 지금 하는 회차, 최근에 올린 것은 깃허브에서 방금 읽었어요. 나머지 작업 내용은 단계가 바뀔 때마다 적어요.";
+  document.querySelector("#tab-works small").textContent = doingSay();
   if (!searchBox.value.trim() && curTab() === WORK_TAB.id) listBox.innerHTML = worksHtml();
 }
 fetch("./progress.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(new Error("progress"))).then(d => { JOBS = d; redraw(); }).catch(() => {
